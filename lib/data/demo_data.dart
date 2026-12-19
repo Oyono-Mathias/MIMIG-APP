@@ -1,0 +1,3 @@
+class AudioItem{final String title,category,url;const AudioItem(this.title,this.category,this.url);}
+const cats=['Enseignements','Louange et Adoration','Jeûne et Prière','Communion','Témoignages'];
+const audios=[AudioItem('Marcher dans la foi',cats[0],'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'),AudioItem('Un cœur reconnaissant',cats[1],'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'),AudioItem('La puissance de la prière',cats[2],'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'),AudioItem('Grandir dans la communion',cats[3],'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'),AudioItem('Dieu agit encore',cats[4],'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3')];
