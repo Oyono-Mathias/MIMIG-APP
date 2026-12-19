@@ -1,21 +1,17 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Étape suivante : faire tester le prototype APK par le client
+## Étape suivante : recevoir le vrai logo du ministère
 
-Ne pas commencer une nouvelle fonctionnalité et ne pas connecter Firebase pendant cette étape.
+Le dépôt ne contient pas le logo officiel MIMIG. La bannière affiche donc une marque typographique temporaire « MIMIG », et non le logo définitif.
 
-### Ce qu'il faut faire
+### Ce que le client doit faire
 
-1. Ouvrir le run GitHub Actions n°26 : https://github.com/Oyono-Mathias/MIMIG-APP/actions/runs/50465602226
-2. Dans la section Artifacts, télécharger mimig-android-apk.
-3. Extraire l'archive sur le téléphone Android et installer l'APK.
-4. Tester les écrans principaux et écouter l'audio de démonstration.
-5. Envoyer les problèmes observés ou confirmer que le prototype peut passer à la suite.
+Depuis son téléphone, joindre directement dans cette conversation le fichier image du logo (PNG de préférence, avec fond transparent si possible; JPG accepté aussi).
 
-### Comment saura-t-on que c'est terminé ?
+### Ce que je ferai ensuite
 
-Le client aura installé l'application sur son téléphone, testé le parcours principal (accueil → catégorie → audio → lecteur) et donné son retour. Le résultat du test sera ajouté au journal et à l'état d'avancement.
+Intégrer ce fichier sur l'écran Accueil, remplacer la marque provisoire, puis relancer la compilation Android.
 
 ### Important
 
-L'APK a été généré par GitHub Actions, mais cela ne prouve pas à lui seul que toutes les fonctions marchent sur un vrai téléphone. Ne pas commencer l'étape 2 (Firebase/Cloudinary) sans validation du client.
+Ne pas brancher Firebase ni Cloudinary pendant cette étape. Ne pas commencer d'autres améliorations non demandées.

@@ -2,6 +2,22 @@
 
 Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer les anciennes entrées; corriger une erreur en ajoutant une note datée.
 
+## 19 décembre 2026 — Corrections visuelles demandées après test sur téléphone
+
+- Le client confirme que l'APK précédente est installée sur son téléphone Android et qu'elle s'ouvre sur l'écran Accueil.
+- Vérification du dépôt : le chemin docs/MEMOIRE-PROJET.md demandé n'existait pas; lecture du guide obligatoire docs/00_LIRE_EN_PREMIER.md puis des sept documents canoniques 01 à 07.
+- Vérification des exécutions GitHub Actions : run n°27 encore en cours au moment du contrôle; run n°26 terminé avec succès.
+- Vérification de l'arbre GitHub : aucun fichier du logo officiel MIMIG présent.
+- Commit code : 514767898393721fa686c4a9450e23a40ff128b3.
+- Fichiers modifiés : lib/data/demo_data.dart, lib/screens/home_screen.dart, lib/screens/audio_list_screen.dart.
+- Ajout de visuels de couverture distants, de durées indicatives et de boutons Lecture dorés sur les cartes audio de l'accueil et des listes.
+- Réduction de la taille et de la visibilité du cadenas Admin.
+- Remplacement de l'icône étoilée par une marque typographique MIMIG temporaire; le logo officiel reste à recevoir.
+- Les durées sont indicatives pour les audios de démonstration; elles ne sont pas mesurées.
+- Run n°28 lancé pour le commit de code; compilation en cours au moment de cette entrée. Résultat et artifact à vérifier avant livraison.
+- Aucune connexion Firebase ou Cloudinary ajoutée.
+- Prochaine étape unique : le client joint le fichier image du vrai logo MIMIG.
+
 ## 19 décembre 2026 — Réorganisation complète de la mémoire
 
 - Le client a demandé une mémoire GitHub structurée en huit fichiers nommés précisément.
@@ -40,4 +56,4 @@ Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer
 
 ## Historique des versions de la mémoire
 
-Cette série de huit documents devient la référence documentaire unique. Les anciens fichiers documentaires redondants ont été remplacés après migration de leurs informations. L'historique utile est conservé ici.
+Cette série de huit documents est la référence documentaire canonique. Le fichier docs/MEMOIRE-PROJET.md est conservé comme résumé de reprise demandé par le client; les documents 00 à 07 restent la référence détaillée.

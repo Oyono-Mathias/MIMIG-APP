@@ -22,6 +22,7 @@ docs/04_PROCHAINE_ETAPE.md
 docs/05_JOURNAL.md
 docs/06_REGLES_POUR_IA.md
 docs/07_TECHNIQUE.md
+docs/MEMOIRE-PROJET.md
 lib/main.dart
 lib/app.dart
 lib/data/demo_data.dart
@@ -44,14 +45,29 @@ Les fichiers Android sont générés dans le workflow avec flutter create --plat
 
 - lib/main.dart : démarrage.
 - lib/app.dart : application et navigation.
-- lib/data/demo_data.dart : catégories et audios temporaires de démonstration.
+- lib/data/demo_data.dart : catégories et audios temporaires de démonstration, avec URL de média, image de couverture et durée indicative.
 - lib/screens/ : écrans publics et maquette admin.
+- lib/screens/home_screen.dart : accueil et cartes des nouveaux audios.
+- lib/screens/audio_list_screen.dart : liste filtrée par catégorie, recherche et commandes de lecture.
 - test/widget_test.dart : test widget de base.
 - pubspec.yaml : dépendances et configuration Flutter.
 
 Dépendances utilisées ou mentionnées dans le prototype : just_audio (lecture), dio (téléchargement), path_provider (chemins locaux), share_plus (partage), url_launcher (liens/appels). Vérifier les versions réellement présentes dans pubspec.yaml avant de les modifier.
 
-## Modèle de données proposé
+## Cartes des audios de démonstration
+
+Le modèle AudioItem contient actuellement :
+- title : titre.
+- category : catégorie.
+- url : URL de l'audio de démonstration.
+- imageUrl : URL distante de l'image de couverture.
+- durationLabel : durée affichée à titre indicatif.
+
+Les images de démonstration sont hébergées à l'extérieur et demandent une connexion internet. Une image de remplacement s'affiche si le chargement échoue. Les durées préfixées par « ≈ » sont des estimations de démonstration; elles doivent être remplacées par les durées réelles des audios du ministère.
+
+Le bouton Lecture des cartes ouvre le lecteur audio existant. Le cadenas Admin dans l'AppBar de l'accueil reste accessible, mais sa taille et sa visibilité sont réduites.
+
+## Modèle de données proposé pour Firebase
 
 ### Audio — document audios/{audioId}
 
@@ -105,10 +121,11 @@ Workflow : .github/workflows/android-apk.yml.
 - Étapes : génération plateforme Android, flutter pub get, flutter analyze --no-fatal-infos, flutter build apk --release, publication de l'artifact mimig-android-apk.
 - Conservation configurée : 30 jours.
 
-Dernier build confirmé lors de cette mise à jour : run n°26, https://github.com/Oyono-Mathias/MIMIG-APP/actions/runs/50465602226. Vérifier la présence de l'artifact avant toute nouvelle livraison.
+Dernier build terminé avec succès avant les corrections visuelles : run n°26. La correction du 19 décembre 2026 a lancé le run n°28; consulter l'état GitHub Actions avant d'annoncer le résultat ou donner le lien APK.
 
 ## Évolutions à planifier plus tard
 
+- Intégrer le fichier du logo officiel MIMIG quand le client l'aura transmis.
 - Firebase Core, Firestore et Auth admin.
 - Cloudinary avec téléversement sécurisé.
 - Gestion complète audio et guides depuis l'admin.
