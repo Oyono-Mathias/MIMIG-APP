@@ -76,3 +76,10 @@ Administrateur de test autorisé : `oyonomathias@gmail.com`. Aucun autre e-mail 
 ## Connexion Firebase activée dans le code — 19 décembre 2026
 
 Le propriétaire a fourni la configuration de son application Web Firebase et confirmé avoir créé l'utilisateur administrateur `oyonomathias@gmail.com` dans Authentication > Users. La configuration complète est intégrée dans `site/client.js` : Project ID `studio-7350049333-61c31`, Auth domain `studio-7350049333-61c31.firebaseapp.com`, Storage bucket `studio-7350049333-61c31.firebasestorage.app`, Messaging Sender ID `401053589774`, App ID `1:401053589774:web:72c079db32e61f2f76f75f`. L'adresse de test reste l'unique adresse autorisée côté interface. Le propriétaire a choisi et conserve son mot de passe. Ne jamais l'enregistrer dans GitHub ni le demander.
+
+
+## Test Android de l'espace client et diagnostic MTN/WARP — 19 décembre 2026
+
+Le propriétaire confirme un test réussi sur son téléphone Android : connexion avec `oyonomathias@gmail.com`, affichage du tableau de bord et de ses trois boutons, puis déconnexion avec retour à la page de connexion. Le test a été effectué avec Cloudflare WARP activé. Sans WARP, sa connexion MTN n'accède pas correctement à GitHub Pages et le site reste en chargement. Le dépôt, le code et l'hébergement ne sont pas modifiés pour ce motif; le propriétaire demande de conserver GitHub Pages pour le moment, car le client final est à Bangui. Revoir l'hébergement ultérieurement avec son accord.
+
+Le chantier espace client reprend par les règles Firestore, puis uniquement après leur installation confirmée par le propriétaire, le formulaire Guides. Les annonces et photos restent reportées.

@@ -98,3 +98,16 @@ Le code des deux pages a été inspecté. L'accueil est statique et ne dépend p
 Le workflow GitHub Pages a été renforcé : après le déploiement, un second job ouvre réellement les URL publiques avec Chromium/Playwright en format mobile (393 px) et ordinateur. Il vérifie le code HTTP, le contenu visible, le titre H1, l'absence d'erreur JavaScript non interceptée, l'absence de débordement horizontal, la section Activités et les champs du formulaire de l'espace client. En cas d'échec, le workflow devient rouge et conserve captures d'écran ainsi qu'un fichier JSON dans l'artifact mimig-site-smoke-test (14 jours). Il s'agit d'une simulation de navigateur mobile, pas d'un vrai téléphone Android ni d'un test sur le réseau MTN.
 
 Fichier du test : tests/site-smoke-test.cjs. L'espace client utilise aussi des URL versionnées pour ses CSS et JavaScript afin de réduire les problèmes de cache. Le run précédent 50513999308 avait uniquement confirmé le déploiement, pas le rendu dans un navigateur.
+
+
+## Validation Android et incident réseau — 19 décembre 2026
+
+Le propriétaire confirme que, sur son Android avec Cloudflare WARP activé, l'espace client fonctionne : connexion `oyonomathias@gmail.com`, tableau de bord et trois boutons visibles, déconnexion puis retour à la connexion. Sans WARP, MTN ne rejoint pas correctement GitHub Pages. Ce résultat indique fortement un problème de routage/accès réseau vers GitHub Pages; il ne prouve pas un défaut du code. L'hébergement reste inchangé à la demande du propriétaire, le client final étant à Bangui. Une décision d'hébergement sera prise plus tard.
+
+### Étape 3 — sécurité Firestore puis Guides
+
+- Code actuel : Firebase Authentication fonctionne; les trois boutons du tableau de bord sont encore des placeholders; aucun formulaire de guide ni lecture Firestore n'est activé.
+- Première action : le propriétaire colle et publie les règles Firestore strictes fournies dans la conversation. Elles autorisent la lecture publique uniquement des documents `guides` publiés; seul `oyonomathias@gmail.com` peut lire les brouillons et écrire; toutes les autres collections/opérations restent refusées.
+- Attendre la confirmation que les règles sont publiées avant d'écrire/activer le formulaire Guides.
+- Après cette confirmation seulement : formulaire guide (titre, mois/période, résumé, texte complet), sauvegarde en brouillon ou publication; liste admin pour modifier/supprimer; page publique ne lit que les guides publiés.
+- Annonces et photos non commencées. Aucun fichier Flutter modifié.

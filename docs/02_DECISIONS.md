@@ -102,3 +102,10 @@ Le propriétaire demande maintenant uniquement les instructions Firebase, bouton
 ## 19 décembre 2026 — Administrateur de test
 
 Le seul administrateur autorisé pendant les tests est `oyonomathias@gmail.com`. `mimigmission@gmail.com` n'est pas autorisé. Lorsque le client confirmera son adresse, elle remplacera l'adresse de test, qui sera retirée; le client deviendra l'unique administrateur. L'espace client vérifie l'e-mail après Firebase Authentication et déconnecte tout autre compte, même avec un mot de passe valide. Ce contrôle navigateur ne remplace pas les règles Firestore côté serveur, obligatoires avant les données.
+
+
+## 19 décembre 2026 — Test Android et accès MTN via WARP
+
+Le propriétaire valide la connexion Firebase sur Android avec `oyonomathias@gmail.com`, l'affichage du tableau de bord et des trois boutons, puis la déconnexion. Le test réussit lorsque Cloudflare WARP est activé; sans WARP, la connexion MTN n'accède pas correctement à GitHub Pages. Conclusion opérationnelle : problème de chemin réseau/routage probable, pas de preuve d'un défaut du site. Aucun changement d'hébergement maintenant; réévaluer plus tard avec l'accord du propriétaire et en tenant compte du client à Bangui.
+
+Ordre de travail validé : (1) installer les règles Firestore strictes, (2) après confirmation de leur publication, activer uniquement le formulaire Guides, (3) tester avant toute autre fonction. Annonces et photos restent reportées.

@@ -191,3 +191,12 @@ Le propriétaire a envoyé la configuration complète Firebase Web et confirmé 
 - Ajout de paramètres de version sur CSS/JS de l'espace client pour contourner le cache navigateur.
 - Ce test simule une fenêtre mobile Chromium; il ne certifie pas un vrai appareil Android, le navigateur exact du client ou le réseau MTN.
 - Le nouveau run doit être examiné avant de conclure. Le workflow précédent 50513999308 était vert uniquement pour la publication, sans contrôle du rendu.
+
+
+# 19 décembre 2026 — Test espace client Android et début de l'étape 3
+
+- Le propriétaire confirme un test Android réussi avec `oyonomathias@gmail.com` : connexion, tableau de bord et trois boutons visibles, puis déconnexion et retour à la page de connexion.
+- Le test a été réalisé avec Cloudflare WARP activé. Sans WARP, la connexion MTN n'accède pas correctement à GitHub Pages. Le problème est noté comme un problème probable de routage réseau opérateur vers GitHub Pages, sans preuve d'un défaut du code.
+- À la demande du propriétaire, aucun changement d'hébergement maintenant; le client final est à Bangui et la question sera réévaluée plus tard.
+- Étape 3, ordre confirmé : sécurité Firestore d'abord; attendre la confirmation de publication des règles; ensuite activer uniquement le formulaire Guides et sa liste de gestion. Annonces et photos ne sont pas commencées.
+- À ce stade, aucun formulaire ni aucune opération Firestore n'est encore activé dans `site/client.js`.

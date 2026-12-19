@@ -247,3 +247,31 @@ Le workflow .github/workflows/publish-site.yml comprend maintenant deux jobs :
 Le script tests/site-smoke-test.cjs vérifie HTTP, titre, corps visible/non vide, H1, erreurs JavaScript de page, absence de débordement horizontal, section Activités et formulaire de connexion. Les captures d'écran et resultats.json sont téléversés dans l'artifact mimig-site-smoke-test pour 14 jours, y compris quand le test échoue. Une coche verte globale exige désormais que publication ET test navigateur réussissent. Cette émulation Chromium ne garantit pas le comportement sur chaque téléphone Android, ni le cache ou le réseau opérateur; le test réel reste nécessaire.
 
 La page site/espace-client.html utilise des paramètres de version sur styles.css, client.css et client.js pour éviter de réutiliser les anciens fichiers en cache. Le Project ID Firebase correct fourni par le propriétaire est studio-7350049333-61c31 (attention aux anciennes mentions erronées sans le troisième chiffre 3).
+
+
+## Règles Firestore — étape 3.1 (à coller par le propriétaire)
+
+Projet : `studio-735004933-61c31`. Administrateur unique : `oyonomathias@gmail.com`.
+
+```firestore
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'oyonomathias@gmail.com';
+    }
+
+    match /guides/{guideId} {
+      allow get, list: if isAdmin() || resource.data.status == 'published';
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+```
+
+Les visiteurs non connectés ne lisent que les guides publiés; les requêtes publiques de liste doivent filtrer `status == 'published'`. L'administrateur peut lire les brouillons et tous les guides. La règle générale refuse toutes les autres collections et opérations. Ces règles ne sont pas encore installées tant que le propriétaire n'a pas confirmé le clic sur Publish. Lors du remplacement, supprimer toute ancienne règle permissive du fichier.
