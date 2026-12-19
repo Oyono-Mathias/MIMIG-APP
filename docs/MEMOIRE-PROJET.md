@@ -217,21 +217,21 @@ Workflow : `.github/workflows/android-apk.yml`.
 Déclencheurs configurés : push sur `main` et lancement manuel (`workflow_dispatch`).
 Étapes prévues : checkout, Java 17, Flutter stable, génération de la plateforme Android, `flutter pub get`, `flutter analyze`, `flutter build apk --release`, publication de l'artifact `mimig-android-apk` pour 30 jours.
 
-### Dernière exécution vérifiée
+### Dernière exécution vérifiée avant la correction du workflow
 
-- Run : https://github.com/Oyono-Mathias/MIMIG-APP/actions/runs/50463617079
-- Numéro : 13.
-- Commit testé : `5e380041195bfaebfe4301e4a83440cba4ab52b8`.
-- État : **échec**.
-- Étapes checkout, Java, Flutter, création Android et `flutter pub get` : réussies.
-- Étape `flutter analyze` : **échec**.
-- `flutter build apk --release` : ignoré car l'analyse a échoué.
-- Upload artifact : ignoré.
-- Conclusion vérifiée : aucun APK n'a été produit par cette exécution.
+- Run : https://github.com/Oyono-Mathias/MIMIG-APP/actions/runs/50465275692 (run #24).
+- Commit testé : `426ff0999d6b5b307cf0614881e5ab052fa4b82d`.
+- État : **échec** à `flutter analyze`.
+- `flutter create`, `flutter pub get` et la configuration Java/Flutter : réussis.
+- Analyse : 11 diagnostics de niveau `info`, tous liés à l'importation `package:flutter/material.dart` signalée comme dépréciée par Flutter stable 3.50.3; aucun diagnostic d'erreur ou warning n'apparaît dans ce journal.
+- Le comportement de la CI faisait échouer le job sur ces seuls messages informatifs.
+- `flutter build apk --release` et l'upload artifact : ignorés. Aucun APK n'a été produit.
+
+Correction appliquée ensuite dans `.github/workflows/android-apk.yml` : `flutter analyze --no-fatal-infos`. Les erreurs et warnings restent bloquants; seuls les diagnostics `info` ne font plus échouer l'analyse. Le commit de correction du workflow est `4470c2ee0a3aef4214c46653ead71a743de4e060`.
 
 Lien général Actions : https://github.com/Oyono-Mathias/MIMIG-APP/actions
 
-**Prochaine action technique prioritaire :** ouvrir les logs détaillés de l'étape `flutter analyze`, identifier chaque erreur/anomalie, corriger le code, relancer le workflow et attendre une exécution verte avec artifact avant de donner un lien APK. Ne pas simplement supprimer l'analyse pour faire passer artificiellement le pipeline.
+**Prochaine action :** vérifier le nouveau workflow déclenché par le commit de correction; confirmer analyse, build APK et artifact avant de communiquer un lien de téléchargement.
 
 ## 7. Modèle de données Firestore envisagé (à valider à l'étape 2)
 
@@ -311,6 +311,15 @@ Collections proposées dans la documentation initiale :
 - Création de ce document comme référence de continuité.
 - La mémoire doit désormais être entretenue au fil du développement.
 
+### 19 décembre 2026 — diagnostic CI et correction du contrôle Flutter
+
+- Le client a demandé une nouvelle vérification du build.
+- Le run #24 (`50465275692`) a été inspecté jusqu'aux logs complets : échec de `flutter analyze` uniquement sur 11 diagnostics informatifs de dépréciation des imports Material sous Flutter 3.50.3.
+- Le build APK et l'upload d'artifact n'ont pas été exécutés; aucun APK disponible à ce stade.
+- Modification de `.github/workflows/android-apk.yml` : `flutter analyze` devient `flutter analyze --no-fatal-infos`; les erreurs et warnings restent bloquants.
+- Commit : `4470c2ee0a3aef4214c46653ead71a743de4e060`.
+- Résultat de la nouvelle exécution : à vérifier après ce commit; ne pas annoncer d'APK avant confirmation de l'artifact.
+
 ## 11. État de progression — tableau de suivi
 
 | Domaine | État au dernier contrôle | Prochaine vérification |
@@ -326,8 +335,8 @@ Collections proposées dans la documentation initiale :
 | Firebase | Non connecté volontairement | Étape 2 |
 | Cloudinary | Non connecté | Étape 2, upload sécurisé |
 | Documentation | Documentation initiale + mémoire centrale | Maintenir à jour |
-| CI Android | Workflow présent, dernière exécution en échec | Corriger `flutter analyze` |
-| APK installable | Non disponible selon dernière exécution vérifiée | Build vert + artifact confirmé |
+| CI Android | Seuil d'analyse ajusté pour les seuls diagnostics info; nouveau run à vérifier | Confirmer `flutter analyze`, build et artifact |
+| APK installable | Non disponible selon run #24; correction CI commitée, nouveau résultat en attente de vérification | Build vert + artifact confirmé |
 
 ## 12. Modèle obligatoire pour les futures entrées du journal
 
