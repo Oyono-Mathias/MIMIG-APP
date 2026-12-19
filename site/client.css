@@ -22,3 +22,5 @@
 .guide-item-actions button{min-height:40px;padding:8px 13px;border:1px solid #c8b783;border-radius:9px;background:#fff;font-weight:750}
 .guide-item-actions .danger{border-color:#d8aaa5;color:#9b332b}
 @media(max-width:420px){.guide-admin-panel,.guide-list-panel{padding:16px}.guide-admin-heading,.guide-list-heading{align-items:flex-start}}
+
+.announcement-admin-panel{scroll-margin-top:16px}.announcement-admin-panel input[type=date]{min-height:54px}
