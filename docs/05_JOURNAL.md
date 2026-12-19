@@ -2,6 +2,18 @@
 
 Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer les anciennes entrées.
 
+## 19 décembre 2026 — Dépôt public et lancement du déploiement GitHub Pages
+
+- Le client a lui-même rendu public le dépôt unique Oyono-Mathias/MIMIG-APP pour tester gratuitement GitHub Pages; aucun nouveau dépôt ne doit être créé.
+- Le client sait que si le dépôt redevient privé, le site gratuit sera coupé.
+- Avant livraison au client, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré.
+- Sécurité : ne jamais ajouter de mot de passe, clé privée, jeton ou secret au dépôt public.
+- Le workflow .github/workflows/publish-site.yml lance maintenant la publication sur push vers main si site/** ou le workflow change; déclenchement manuel conservé. Seul site/ est publié.
+- Commit : 769f1ca2828393ddb58bcd9f18bc0bd94746c53d.
+- Run Pages n°1, ID 50488241967, observé queued; publication pas encore réussie ni vérifiée.
+- Aucun fichier Flutter modifié.
+- Prochaine étape unique : contrôler la fin du workflow et vérifier l'ouverture publique du site sur téléphone.
+
 ## 19 décembre 2026 — Nouvelle priorité : site internet MIMIG
 
 - Le client confirme que la page Facebook professionnelle du ministère est déjà créée.
