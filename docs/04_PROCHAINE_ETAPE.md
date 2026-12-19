@@ -1,7 +1,7 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-Le propriétaire a validé complètement le module Annonces sur Android. Ne pas toucher aux guides ni aux annonces pendant le chantier Photos.
+Le compte Cloudflare du propriétaire est créé et accessible sans carte bancaire. Le code du Worker est prêt dans le dépôt : `worker/mimig-photo-signature.js`.
 
-**Étape actuelle : création du compte Cloudflare uniquement.** Depuis le téléphone, ouvrir https://dash.cloudflare.com/sign-up et créer le compte avec l'adresse administrateur `oyonomathias@gmail.com`. Choisir le plan Free / Workers Free à 0 $. Ne créer encore aucun Worker, ne saisir aucune clé Cloudinary et ne communiquer aucun secret. Si Cloudflare demande une carte bancaire ou propose une souscription payante obligatoire, s'arrêter et nous signaler le message exact.
+**Étape actuelle : créer le Worker dans Cloudflare et y coller le code, sans ajouter de secret pour l'instant.** Depuis le tableau de bord Cloudflare : Workers & Pages > Create > Create Worker; nommer `mimig-photo-signature`; créer/déployer le Worker initial; ouvrir Edit code; remplacer tout le code par le contenu intégral du fichier GitHub `worker/mimig-photo-signature.js`; enregistrer et déployer. Si Cloudflare propose d'ajouter des variables, ignorer pour le moment. Le Worker affichera une erreur de configuration tant que les variables/secrets ne sont pas ajoutés; c'est attendu.
 
-Après confirmation de la création du compte et de l'accès au tableau de bord Free, guider le propriétaire pour créer le Worker sécurisé. Une seule étape à la fois.
+Après publication, le propriétaire transmet uniquement l'URL publique `https://...workers.dev`. Ne jamais demander ni transmettre la valeur du secret Cloudinary.
