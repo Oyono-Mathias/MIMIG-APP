@@ -1,5 +1,12 @@
 
 
+## Worker Cloudflare — code préparé, déploiement en attente
+
+Compte Cloudflare créé par le propriétaire avec `oyonomathias@gmail.com`, sans carte bancaire. Code enregistré dans `worker/mimig-photo-signature.js`, commit `ca804a5582a5b5811fcdcc6372203ca9cc7e0061`. Le Worker vérifie le Firebase ID token (signature cryptographique et claims), autorise uniquement `oyonomathias@gmail.com`, limite CORS à l'origine du site MIMIG et génère une signature Cloudinary pour le dossier fixe `mimig/photos`.
+
+État : fichier GitHub disponible; Worker Cloudflare pas encore créé/collé/publié; variables non configurées; aucun secret Cloudinary stocké. Le propriétaire doit d'abord créer le Worker nommé `mimig-photo-signature` et coller le contenu complet du fichier. Ensuite seulement, ajouter les variables et le secret directement dans Cloudflare puis déployer/tester.
+
+
 ## Étape Guides — intégration initiale (19 décembre 2026)
 
 Après confirmation du propriétaire que les règles Firestore ont été publiées, le code de gestion des guides est ajouté : formulaire avec titre, mois/période, résumé et texte complet; sauvegarde en `draft` ou publication en `published`; liste admin avec modification et suppression; page publique filtrée par `status == 'published'`. Les brouillons restent privés. Le déploiement GitHub Pages et le contrôle automatique Playwright mobile/ordinateur sont terminés avec succès (run 50520811304, 19 décembre 2026). Le test fonctionnel réel sur Android reste requis. Annonces et photos non activées; Flutter non modifié.
