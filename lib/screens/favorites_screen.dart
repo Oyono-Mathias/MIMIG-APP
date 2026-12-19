@@ -1,0 +1,2 @@
+import 'package:flutter/material.dart';
+class FavoritesScreen extends StatelessWidget{const FavoritesScreen({super.key});@override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('Favoris')),body:const Center(child:Column(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.favorite_border,size:54,color:Color(0xFFD4AF37)),Text('Vos audios favoris apparaîtront ici.'),Text('Persistance activée à l’étape 2')])));}
