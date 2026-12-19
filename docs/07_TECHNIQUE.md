@@ -148,3 +148,10 @@ Modifications ajoutées à la fin de `site/styles.css` uniquement :
 - `.home-footer` et `.site-footer` : padding inférieur augmenté en tenant compte de `safe-area-inset-bottom` pour dégager les contenus du bouton WhatsApp flottant.
 
 Aucun HTML, texte, couleur de thème, numéro, lien de navigation ou fichier Flutter n'a été modifié pour ces trois corrections.
+
+
+### Publication des correctifs du 19 décembre 2026
+
+- Run GitHub Actions `Publish MIMIG website` : **50495807237**, statut `completed / success`.
+- Étapes de configuration Pages, préparation de l'artifact et publication réussies.
+- Commit déployé : `eae5df42450a8d997f11df4045c9b67f67671bfb`.

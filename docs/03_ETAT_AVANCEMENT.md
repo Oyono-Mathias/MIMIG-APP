@@ -56,3 +56,8 @@ Trois défauts signalés par le client ont été corrigés dans le CSS, sans mod
 Éléments encore manquants : photos réelles du ministère, URL Facebook exacte, textes officiels des guides, adresse précise à Bangui.
 
 La seule prochaine étape après la publication réussie est d'envoyer le lien du site au client.
+
+
+### Publication des trois corrections CSS — 19 décembre 2026
+
+Le workflow `Publish MIMIG website`, run **50495807237**, est terminé avec `completed / success`. GitHub Actions confirme le succès des étapes de configuration GitHub Pages, préparation de l'artifact et publication du site. Le déploiement correspond au commit `eae5df42450a8d997f11df4045c9b67f67671bfb`.

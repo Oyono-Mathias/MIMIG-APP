@@ -1,3 +1,10 @@
+# 19 décembre 2026 — Publication des trois corrections visuelles
+
+- Workflow `Publish MIMIG website`, run 50495807237 : `completed / success`.
+- Les étapes « Configurer GitHub Pages », « Préparer le site » et « Publier le site » ont réussi.
+- Déploiement correspondant au commit `eae5df42450a8d997f11df4045c9b67f67671bfb`.
+- Prochaine étape unique : envoyer le lien du site au client.
+
 # 19 décembre 2026 — Trois corrections visuelles finales demandées sur Android
 
 - Lecture de la mémoire officielle `docs/00` à `docs/07` avant intervention.
