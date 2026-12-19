@@ -155,3 +155,14 @@ Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer
 - Définition de l'identité MIMIG et création du dépôt.
 - Démarrage du prototype Flutter sans Firebase.
 - Création des écrans, données de démonstration, lecteur et workflow Android.
+
+
+## 19 décembre 2026 — Plan validé et démarrage de l'étape Firebase
+
+- Le propriétaire valide le plan de l'espace client et demande une progression étape par étape depuis son téléphone.
+- Firebase déjà créé : Project ID `studio-735004933-61c31`, Auth domain `studio-735004933-61c31.firebaseapp.com`, Web App ID `1:401053589774:web:72c079db32e61f2f76f75f`.
+- Cloudinary déjà créé : cloud name `dk3gqt62e`.
+- Le propriétaire ne communiquera jamais la clé secrète Cloudinary; ne jamais la demander ni l'ajouter au dépôt public.
+- Condition : solution de signature d'upload gratuite sans carte bancaire. Piste à vérifier : Cloudflare Workers gratuit; un preset Cloudinary non signé ne protège pas réellement l'accès admin.
+- Étape actuelle : le propriétaire active Email/Password dans Firebase Authentication. Ensuite, création Firestore en mode production, avec validation de la région à partir d'une capture d'écran.
+- Aucun code d'espace client écrit. Aucun changement Flutter.

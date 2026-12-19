@@ -210,3 +210,24 @@ Le formulaire enregistre d'abord le contenu en brouillon. Le bouton « Publier �
 - GitHub Pages reste statique : les données dynamiques sont chargées depuis Firebase côté navigateur. Les fonctions serveur sont hébergées séparément (Firebase Functions ou autre service compatible).
 
 **Statut : plan technique uniquement. Aucun Firebase, Cloudinary, espace client, fonction serveur ou formulaire n'est implémenté. Attendre la validation du propriétaire avant de coder. Flutter reste en pause.**
+
+
+## Mise à jour — plan validé et contrainte d'hébergement gratuit (19 décembre 2026)
+
+### Configuration déjà existante
+
+- Firebase Project ID : `studio-735004933-61c31`.
+- Firebase Auth domain : `studio-735004933-61c31.firebaseapp.com`.
+- Firebase Web App ID : `1:401053589774:web:72c079db32e61f2f76f75f`.
+- Cloudinary cloud name : `dk3gqt62e`.
+- La clé secrète Cloudinary n'a pas été fournie et ne doit jamais être demandée ni commitée.
+
+### Signature Cloudinary sans carte bancaire — point à valider
+
+La solution privilégiée à étudier est un Cloudflare Worker sur le plan gratuit, qui vérifie le jeton Firebase de l'utilisateur et l'UID admin autorisé, puis génère une signature Cloudinary. Le secret Cloudinary serait stocké uniquement comme secret serveur dans le Worker, jamais dans le dépôt GitHub ni dans le JavaScript public. Vérifier les conditions de création du compte, limites du plan gratuit, déploiement et possibilité d'ajouter des secrets sans moyen de paiement avant tout développement. Si une carte bancaire est exigée, arrêter et demander l'accord du propriétaire avant de poursuivre.
+
+Un preset Cloudinary unsigned peut téléverser sans serveur, mais son nom est visible dans le code et toute personne qui le découvre peut tenter des envois. Les formats autorisés et transformations réduisent certains abus, mais ne prouvent pas que l'utilisateur est l'administrateur. Il ne répond donc pas à l'exigence de protection admin.
+
+### Étape de configuration actuelle
+
+Le plan est validé. Le propriétaire configure lui-même Firebase depuis Android : activer le fournisseur Email/Password dans Authentication, sans formulaire d'inscription publique dans le site. Ensuite créer Firestore en mode production. Ne pas sélectionner de région sans examiner les options affichées au propriétaire. Aucun code de l'espace client n'est encore écrit; Flutter reste en pause.

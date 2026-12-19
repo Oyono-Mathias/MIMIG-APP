@@ -36,3 +36,11 @@
 31. Le dépôt est public : aucun mot de passe, secret Admin Firebase, clé privée Cloudinary ni jeton ne doit être ajouté au dépôt. Protéger Firestore par règles strictes et signer les envois Cloudinary côté serveur après authentification.
 32. L'espace client doit être Android-first : gros boutons, textes lisibles, une colonne, formulaires courts et images compressées.
 33. Ne pas modifier le code Flutter; l'application reste en pause.
+
+
+34. Le plan de l'espace client est validé par le propriétaire le 19 décembre 2026; avancer petit pas par petit pas, depuis son téléphone, sans lui demander de créer un compte.
+35. Comptes existants : Firebase Project ID `studio-735004933-61c31`, Auth domain `studio-735004933-61c31.firebaseapp.com`, Web App ID `1:401053589774:web:72c079db32e61f2f76f75f`; Cloudinary cloud name `dk3gqt62e`.
+36. Ces valeurs sont des identifiants/configurations publiques. Ne jamais demander la clé secrète Cloudinary, ne jamais la placer dans GitHub, et ne jamais demander le mot de passe du client.
+37. Condition absolue : pas de carte bancaire. Avant tout code d'upload Cloudinary, vérifier une solution serveur signée gratuite sans carte. Étudier Cloudflare Workers gratuit; si carte requise, arrêter et prévenir le propriétaire. Ne pas présenter un upload Cloudinary non signé comme protégé contre les tiers.
+38. Étape en cours : Étape 1, activation Email/Password dans Firebase Authentication, puis création Firestore en mode production. Attendre le retour/capture du propriétaire avant de passer à la suite.
+39. Pas de code espace client avant retour de l'étape Firebase; pas de modification Flutter.

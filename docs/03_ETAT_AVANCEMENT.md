@@ -72,3 +72,12 @@ Les informations fixes restent codées dans le site existant : logo, nom, devise
 Technologies décidées en principe : Firebase Authentication, Firestore (autorisation et textes), Cloudinary (photos). Le dépôt GitHub étant public, aucun secret ne sera ajouté au dépôt. Les règles de sécurité Firebase et une signature Cloudinary côté serveur sont obligatoires avant ouverture des publications.
 
 **État : plan seulement. Aucun code ni service Firebase/Cloudinary n'a été créé ou connecté. Le développement attend la validation explicite du plan par le propriétaire.** Flutter reste en pause.
+
+
+## Validation du plan et comptes existants — 19 décembre 2026
+
+Le propriétaire valide le plan de l'espace client et confirme que Firebase et Cloudinary sont déjà créés. Configuration publique reçue : Firebase Project ID `studio-735004933-61c31`, Auth domain `studio-735004933-61c31.firebaseapp.com`, Web App ID `1:401053589774:web:72c079db32e61f2f76f75f`; Cloudinary cloud name `dk3gqt62e`. Aucun secret ni mot de passe communiqué. La clé secrète Cloudinary ne doit jamais être demandée ni placée dans GitHub.
+
+Condition : pas de carte bancaire. Une solution de signature Cloudinary sécurisée et gratuite sans carte doit être validée avant d'écrire le moindre code. Piste envisagée : Cloudflare Workers gratuit; à vérifier au moment de l'implémentation. Les uploads Cloudinary non signés ne sont pas considérés comme une sécurité suffisante pour un espace admin.
+
+**Étape en cours : Étape 1 — configuration Firebase par le propriétaire depuis son téléphone.** Instructions envoyées pour activer le fournisseur E-mail/Mot de passe dans Authentication. Ensuite, création Firestore en mode production; attendre une capture des régions proposées avant de choisir la région. Aucun code d'espace client, aucune règle Firestore et aucune connexion Cloudinary n'ont encore été implémentés. Flutter reste en pause.

@@ -88,3 +88,12 @@ Le site statique existant reste réservé aux informations stables : logo, nom, 
 Architecture envisagée : Firebase Authentication pour la connexion, Firestore pour la clé d'autorisation et les textes/contenus, Cloudinary pour les photos. Le dépôt GitHub reste public : aucun mot de passe, secret Firebase Admin, clé API privée Cloudinary ou jeton ne doit être commité. Les règles Firestore et la fonction serveur de signature Cloudinary devront limiter toute écriture à l'utilisateur admin autorisé. Les téléchargements Cloudinary devront être signés côté serveur après vérification de son identité.
 
 **Statut : décision enregistrée, plan à faire valider par le client avant tout développement. Aucun code n'a été écrit pour cette fonctionnalité.** L'application Flutter reste en pause.
+
+
+## 19 décembre 2026 — Validation du plan et choix sans carte bancaire
+
+Le propriétaire valide le plan de l'espace client et demande un déroulement en petites étapes. Les comptes Firebase et Cloudinary existent déjà. Informations publiques communiquées : Firebase Project ID `studio-735004933-61c31`, Auth domain `studio-735004933-61c31.firebaseapp.com`, Web App ID `1:401053589774:web:72c079db32e61f2f76f75f`; Cloudinary cloud name `dk3gqt62e`. Ces valeurs de configuration publiques ne sont pas des mots de passe. Ne jamais demander ni enregistrer la clé secrète Cloudinary.
+
+Condition impérative : solution gratuite sans carte bancaire pour signer de façon sécurisée les uploads Cloudinary. Ne pas utiliser un preset Cloudinary non signé comme protection d'un espace réservé à l'administrateur : le nom du preset peut être découvert et réutilisé par des tiers. Piste à vérifier avant codage : Cloudflare Workers sur offre gratuite sans carte, avec vérification du jeton Firebase et secret Cloudinary conservé dans les secrets du Worker. Si une carte est nécessaire, arrêter et informer le propriétaire avant tout code.
+
+Le propriétaire demande maintenant uniquement les instructions Firebase, bouton par bouton : activer E-mail/Mot de passe sans formulaire d'inscription publique, puis créer Firestore. Le plan est validé; aucun développement n'est encore autorisé avant son retour sur l'étape Firebase.
