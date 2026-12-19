@@ -1,13 +1,9 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Recevoir les éléments officiels du ministère
+## Retester la dernière publication sur Android
 
-Le site est publié sur GitHub Pages et le client confirme qu'il s'ouvre et s'affiche sur son téléphone Android.
+Le client confirme que le site s'ouvre sur son téléphone Android. La dernière publication GitHub Pages, run **50492154297**, s'est terminée avec succès le 19 décembre 2026.
 
-**Seule prochaine action :** transmettre au développeur, dans un même envoi si possible :
-1. Les vraies photos du ministère (louange, Bible/enseignement, prière et communion).
-2. Le lien exact de la page Facebook professionnelle.
-3. Les textes officiels des guides de méditation.
-4. L'adresse précise du lieu de rencontre à Bangui.
+**Action unique :** ouvrir https://oyono-mathias.github.io/MIMIG-APP/ sur le téléphone Android, actualiser la page (ou fermer puis rouvrir l'onglet), puis contrôler le logo entier, les quatre activités, les guides, les horaires et le bouton WhatsApp flottant.
 
-Ces éléments remplaceront les photos Unsplash et les contenus de démonstration. En attendant, le site reste en ligne dans son état actuel. L'application Flutter reste en pause et son code ne doit pas être modifié.
+Après ce contrôle, l'étape suivante sera de remplacer les contenus provisoires par les éléments officiels attendus : photos réelles, lien Facebook exact, textes des guides et adresse précise à Bangui. L'application Flutter reste en pause.

@@ -128,3 +128,12 @@ Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-git
 - Le client confirme que la version précédente du site s'ouvre sur son téléphone Android; après le nouveau déploiement, il doit simplement actualiser la page pour contrôler les derniers ajustements.
 - Éléments en attente : photos réelles, URL Facebook exacte, vrais textes des guides et adresse précise à Bangui.
 - Flutter reste en pause; aucun fichier Flutter n'a été modifié.
+
+
+### Dernière publication vérifiée par GitHub Actions
+
+- Run GitHub Actions `Publish MIMIG website` : **50492154297**.
+- Statut : `completed / success` le 19 décembre 2026.
+- Configuration Pages, upload de l'artifact et déploiement : succès.
+- Le client confirme que le site s'ouvre sur son téléphone Android. Après ce dernier déploiement, il doit actualiser la page pour contrôler les dernières modifications.
+- L'outil web de l'assistant ne peut pas ouvrir l'URL GitHub Pages dans son environnement; la validation visuelle finale de cette version revient donc au client sur son Android.

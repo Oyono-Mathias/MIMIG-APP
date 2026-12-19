@@ -1,3 +1,14 @@
+# 19 décembre 2026 — Publication finale de la refonte et confirmation Android
+
+- Le client confirme que le site MIMIG s'ouvre et s'affiche sur son téléphone Android.
+- Derniers ajustements : logo officiel non recadré, cartes d'activités plus lisibles, menu et cibles tactiles renforcés, images de démonstration redimensionnées pour les connexions mobiles.
+- Le workflow GitHub Pages `Publish MIMIG website`, run **50492154297**, est terminé avec le statut `completed / success`.
+- Les étapes de configuration Pages, préparation de l'artifact et publication ont réussi. Le dossier publié est `site/`.
+- L'outil de navigation web de l'assistant ne parvient pas à charger le domaine GitHub Pages; cela ne contredit pas la confirmation d'affichage fournie par le client.
+- Le client doit actualiser le site sur son Android pour contrôler la toute dernière version.
+- Photos Unsplash toujours provisoires; URL Facebook exacte, textes des guides et adresse précise à Bangui encore attendus.
+- Flutter n'a pas été modifié.
+
 # 19 décembre 2026 — Confirmation Android et ajustements finaux
 
 - Le client confirme explicitement que le site GitHub Pages s'ouvre et s'affiche bien sur son téléphone Android.

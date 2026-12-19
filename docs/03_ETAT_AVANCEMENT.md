@@ -27,7 +27,7 @@ Le client confirme avoir ouvert le site GitHub Pages sur son téléphone Android
 
 ## Publication
 
-Le workflow GitHub Actions `.github/workflows/publish-site.yml` publie automatiquement le dossier `site/` à chaque push sur `main`. Le déploiement précédent a réussi; les changements récents déclenchent une nouvelle publication. Le client devra recharger le site après le succès du dernier workflow.
+Le workflow GitHub Actions `.github/workflows/publish-site.yml` publie automatiquement le dossier `site/` à chaque push sur `main`. Le dernier workflow `Publish MIMIG website`, run **50492154297**, s'est terminé avec `completed / success` le 19 décembre 2026. GitHub Actions confirme la publication du dossier `site/`. L'outil web de l'assistant ne peut pas charger l'URL GitHub Pages, mais le client avait déjà confirmé l'ouverture sur Android. Il doit maintenant actualiser le site pour contrôler la toute dernière version.
 
 ## Application Android
 
