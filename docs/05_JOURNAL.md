@@ -1,3 +1,13 @@
+# 19 décembre 2026 — Préparation du déploiement automatique Cloudflare Workers Builds
+
+- Le propriétaire confirme que le Worker Cloudflare `mimig-photo-signature` est créé et communique son URL : `https://mimig-photo-signature.oyonomathias.workers.dev`.
+- L'édition manuelle du code dans Cloudflare étant difficile depuis son téléphone Android, décision de connecter le Worker existant au dépôt GitHub avec Workers Builds.
+- Création à la racine de `wrangler.toml` : Worker `mimig-photo-signature`, entrée `worker/mimig-photo-signature.js`, compatibilité datée du 19 décembre 2026.
+- Aucun secret, API Secret Cloudinary ou variable runtime ajouté à GitHub.
+- Réglages recommandés Workers Builds : branche `main`; Build command vide; Deploy command `npx wrangler deploy`; Root directory vide (racine `/`).
+- La connexion Cloudflare-GitHub et le déploiement issu du dépôt restent à faire et à vérifier.
+- Prochaine étape unique : le propriétaire connecte le dépôt `Oyono-Mathias/MIMIG-APP` depuis le Worker > Settings > Builds.
+
 # 19 décembre 2026 — Compte Cloudflare créé et code Worker préparé
 
 - Le propriétaire confirme avoir créé son compte Cloudflare avec `oyonomathias@gmail.com`, être dans le tableau de bord, sans demande de carte bancaire.
