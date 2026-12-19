@@ -25,13 +25,15 @@ Le site internet vient en premier. L'application Flutter déjà commencée reste
 
 Raison : le client a précisé que sa page Facebook professionnelle est déjà créée et qu'il a demandé un site internet et une page professionnelle, mais n'a pas confirmé les audios.
 
-## Hébergement GitHub Pages — condition à respecter
+## Hébergement GitHub Pages — décision du client du 19 décembre 2026
 
-Le dépôt Oyono-Mathias/MIMIG-APP est actuellement privé. Selon la documentation GitHub, GitHub Pages est disponible avec GitHub Free pour les dépôts publics; un dépôt privé nécessite un plan compatible comme GitHub Pro. Rendre le dépôt public exposerait tout son contenu, y compris le code Flutter et les documents. **Ne jamais changer la visibilité du dépôt sans autorisation explicite du client.**
+Le client a lui-même rendu le dépôt unique Oyono-Mathias/MIMIG-APP public pour tester gratuitement le site avec GitHub Pages. Il sait que si le dépôt redevient privé, le site gratuit sera coupé. Cette décision expose également les sources Flutter et les documents du dépôt.
 
-La publication attend donc soit la confirmation d'un plan GitHub compatible avec Pages depuis un dépôt privé, soit l'autorisation explicite de rendre le dépôt public. Le workflow de publication est préparé mais volontairement manuel.
+Avant livraison au client, décider avec lui si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré. Ne jamais changer de nouveau la visibilité sans son accord.
 
-Référence officielle : https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+Ne jamais ajouter de mot de passe, clé privée, jeton d'accès ou autre secret dans le dépôt public. Le workflow Pages publie uniquement le dossier site/.
+
+Référence officielle : https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
 ## Décisions reportées
 
