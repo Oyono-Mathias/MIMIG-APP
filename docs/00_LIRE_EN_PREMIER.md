@@ -8,7 +8,7 @@ MIMIG est la **Mission Internationale des Modèles d'Impact des Générations**,
 
 **Devise :** « Construire, Impacter, Transformer les Générations ».
 
-Le projet comprend un site internet institutionnel et, dans une étape ultérieure, une application Android. Le site est maintenant prioritaire. L'application Flutter déjà commencée reste dans le dépôt, en pause, et ne doit pas être supprimée.
+Le projet comprend un site internet institutionnel et, dans une étape ultérieure, une application Android. Le site est maintenant prioritaire. L'application Flutter déjà commencée reste dans le dépôt, en pause, et ne doit pas être supprimée. Le dépôt unique MIMIG-APP a été rendu public par le client le 19 décembre 2026 pour tester gratuitement GitHub Pages. Le client sait que si le dépôt redevient privé, le site gratuit sera coupé. Avant livraison au client, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré. Ne jamais ajouter de mot de passe, clé privée, jeton ou secret au dépôt public.
 
 ## Priorité actuelle
 
