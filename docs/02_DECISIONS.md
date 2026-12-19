@@ -118,3 +118,12 @@ Le propriétaire confirme le test complet réussi des guides sur Android : broui
 Le deuxième formulaire Annonces est ajouté séparément, sans photo : titre, texte, texte et lien de bouton facultatifs (à renseigner ensemble ou à laisser vides), date de début et date de fin. La date de fin doit être au moins égale à la date de début. Mes annonces affiche le statut Brouillon/Publié et permet Modifier/Supprimer. Les annonces publiées sont affichées sur l'accueil uniquement pendant leur période; les brouillons ne sont jamais affichés. Les photos restent reportées au troisième formulaire.
 
 Les règles Firestore complètes Guides + Annonces sont enregistrées dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Le propriétaire doit les coller intégralement et publier dans Firebase avant le test de création d'un brouillon d'annonce.
+
+
+## 19 décembre 2026 — Validation du module Annonces
+
+Le propriétaire confirme sur Android : brouillon privé; annonce publiée visible lorsque sa date de début arrive; suppression des annonces de test; section publique masquée lorsqu'il n'existe plus d'annonce active. Module validé et à préserver pendant le chantier Photos.
+
+## 19 décembre 2026 — Conditions du troisième formulaire Photos
+
+Le chantier Photos utilisera Cloudinary (`dk3gqt62e`) pour les fichiers et Firestore pour les métadonnées/statuts. Seul `oyonomathias@gmail.com` peut obtenir une signature d'upload. Un Cloudflare Worker gratuit est la piste serveur à vérifier; il doit valider le jeton Firebase Auth côté serveur et l'e-mail autorisé avant de signer. La clé secrète Cloudinary sera saisie directement comme Secret dans Cloudflare Dashboard > Worker > Settings > Variables and Secrets; elle ne transitera ni par GitHub ni par la conversation. Aucun upload non signé ou preset public ne sera utilisé. Aucun développement photo avant que le propriétaire ait créé le compte Cloudflare et confirmé l'accès au plan Free sans saisie de carte.
