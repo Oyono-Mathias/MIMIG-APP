@@ -1,3 +1,10 @@
+
+
+## Compte Cloudflare et Worker de signature — 19 décembre 2026
+
+Le propriétaire confirme avoir créé un compte Cloudflare avec `oyonomathias@gmail.com`, être arrivé au tableau de bord et n'avoir fourni aucune carte bancaire. Le code initial du Worker de signature Cloudinary est enregistré dans `worker/mimig-photo-signature.js` (commit `ca804a5582a5b5811fcdcc6372203ca9cc7e0061`). Il vérifie le jeton Firebase ID (signature Google, issuer, audience, expiration) et n'accepte que `oyonomathias@gmail.com`; CORS limite les navigateurs à l'origine GitHub Pages MIMIG; il signe uniquement `folder=mimig/photos`.
+
+Le Worker n'est pas encore créé dans Cloudflare, publié ou configuré. Aucun secret n'a été ajouté. Configuration attendue dans Cloudflare : `FIREBASE_PROJECT_ID` (texte, `studio-7350049333-61c31`), `CLOUDINARY_CLOUD_NAME` (texte, `dk3gqt62e`), `CLOUDINARY_API_KEY` (texte, à copier depuis Cloudinary), `CLOUDINARY_API_SECRET` (Secret, saisi directement par le propriétaire dans Cloudflare, jamais dans GitHub/conversation). La clé API publique n'est pas le secret; seule l'API Secret doit être de type Secret.
 # 01 — MÉMOIRE DU PROJET MIMIG
 
 ## Identité officielle
