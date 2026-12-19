@@ -1,3 +1,11 @@
+# 19 décembre 2026 — Compte Cloudflare créé et code Worker préparé
+
+- Le propriétaire confirme avoir créé son compte Cloudflare avec `oyonomathias@gmail.com`, être dans le tableau de bord, sans demande de carte bancaire.
+- Création dans GitHub de `worker/mimig-photo-signature.js` (commit `ca804a5582a5b5811fcdcc6372203ca9cc7e0061`).
+- Le code vérifie le Firebase ID token via la clé publique Firebase, valide le projet et les claims, et n'autorise que `oyonomathias@gmail.com`; l'origine navigateur est limitée au domaine GitHub Pages MIMIG; seule la signature du dossier fixe `mimig/photos` est permise.
+- Aucun secret ni variable Cloudinary n'a été ajouté à GitHub. Le Worker n'est pas encore créé ni publié dans Cloudflare.
+- Prochaine étape unique : créer le Worker `mimig-photo-signature` dans le tableau de bord Cloudflare, coller le fichier complet depuis GitHub et publier. Configurer les variables et secrets après que le Worker existe.
+
 # 19 décembre 2026 — Validation complète des annonces et préparation Photos
 
 - Le propriétaire confirme le test complet sur son téléphone Android : brouillon privé; annonce publiée visible sur l'accueil dès que sa date de début est arrivée; suppression des annonces de test; section Annonces disparue lorsque plus aucune annonce active n'existe.
