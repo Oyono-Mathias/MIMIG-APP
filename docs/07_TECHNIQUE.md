@@ -315,3 +315,14 @@ Le propriétaire a signalé qu'une annonce commencée aujourd'hui restait absent
 Corrections : validation française du titre, texte, deux dates, ordre chronologique et paire bouton/lien; création des dates à partir des composants locaux année/mois/jour pour éviter les décalages UTC; confirmation et mise à jour du statut published, publishedAt et updatedAt depuis le formulaire ou directement depuis la liste; messages de succès/échec visibles dans Mes annonces; rechargement de la liste et défilement automatique après publication; raccourcis vers les formulaires et listes et liens Retour au tableau de bord. La section publique conserve une requête Firestore limitée à status == published, filtre les dates en JavaScript et n'apparaît qu'après rendu des annonces actives. Elle reste entre la bannière et Nos Activités.
 
 Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter n'a été modifié. Le test automatisé contrôle le placement de la section publique, le rendu d'une annonce active simulée et la structure des pages; il ne modifie pas la base Firebase réelle. La publication réelle d'une annonce reste à confirmer par le propriétaire sur Android après déploiement.
+
+
+## Photos — architecture prévue, non implémentée
+
+- Interface : formulaire admin dans `site/espace-client.html` et logique dans `site/client.js` (à concevoir après mise en place du Worker).
+- Autorisation : Firebase Authentication; le Worker doit vérifier côté serveur le Firebase ID token, puis exiger `email === 'oyonomathias@gmail.com'` et idéalement `email_verified === true` avant toute signature.
+- Upload : signature Cloudinary générée exclusivement dans le Worker. Cloud name public `dk3gqt62e`; `api_secret` enregistré uniquement comme secret chiffré dans Cloudflare Dashboard > Workers & Pages > Worker > Settings > Variables and Secrets. Ne jamais mettre le secret dans GitHub, code client ou conversation.
+- Firestore : collection photos à définir avec titre, description facultative, catégorie, URL/identifiant Cloudinary, statuts `draft`/`published`, timestamps; règles à proposer dans un fichier dédié et à faire coller/publier par le propriétaire. Visiteurs : lecture des seules photos publiées; seul admin : écriture.
+- Galerie publique : ne charge que `status == 'published'`.
+- Images légères : demander à Cloudinary des variantes de livraison optimisées (redimensionnement, format automatique et qualité automatique, par exemple `f_auto,q_auto,w_...`); conserver l'original côté Cloudinary et utiliser la version optimisée dans la galerie.
+- Statut : architecture prévue seulement; aucun Worker, formulaire, collection ou règle photo n'est encore créé.
