@@ -71,3 +71,10 @@ Le client confirme avoir testé le lien GitHub Pages sur son téléphone Android
 ### Publication
 
 Le commit de refonte déclenche automatiquement le workflow GitHub Pages. Vérifier que le dernier run se termine avec succès avant de demander au client de recharger le site sur son Android.
+
+
+## Publication de la refonte — 19 décembre 2026
+
+Le workflow `Publish MIMIG website`, run **50491107608**, a terminé avec le statut **completed / success**. Les étapes de configuration Pages, préparation de l'artifact et publication ont toutes réussi. GitHub Actions confirme donc le nouveau déploiement du dossier `site/`.
+
+L'outil de navigation externe ne parvient toujours pas à ouvrir le domaine GitHub Pages; cette limite ne démontre pas que le site est indisponible. Le client a confirmé que la version précédente s'affichait sur Android. La nouvelle version doit maintenant être rechargée et vérifiée sur le téléphone du client.

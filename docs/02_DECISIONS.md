@@ -55,3 +55,8 @@ Référence officielle : https://docs.github.com/en/pages/getting-started-with-g
 - Un bouton WhatsApp flottant est présent pendant le défilement.
 - Les aperçus de partage utilisent le logo officiel avec le titre et la description MIMIG. L'affichage exact de l'aperçu doit encore être contrôlé dans WhatsApp.
 - Flutter reste en pause et n'a pas été modifié.
+
+
+## Publication du nouvel accueil — 19 décembre 2026
+
+Le workflow GitHub Pages a été ajusté pour lancer une publication sur chaque mise à jour de la branche main. Cela évite de manquer une modification du site lorsqu'un commit contient aussi des fichiers de documentation.

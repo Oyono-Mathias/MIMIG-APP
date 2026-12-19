@@ -1,11 +1,9 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Obtenir les éléments officiels manquants
+## Retester la nouvelle page sur Android
 
-Le client a confirmé le 19 décembre 2026 que le site GitHub Pages s'ouvre sur son téléphone Android. La page d'accueil a été refaite selon la maquette en Android-first/mobile-first et la publication automatique est relancée après les modifications.
+Le client avait confirmé que la version précédente du site s'ouvrait sur son téléphone Android. La nouvelle page d'accueil a été publiée selon la maquette et le workflow GitHub Pages **50491107608** s'est terminé avec succès.
 
-Le logo officiel est intégré. Les quatre activités sont visibles, y compris Communion Fraternelle. Les photos Unsplash sont des photos de démonstration à remplacer. Les couvertures des guides sont illustratives et les textes sont encore des exemples.
+**Action unique :** ouvrir `https://oyono-mathias.github.io/MIMIG-APP/` sur le téléphone Android, actualiser la page, puis vérifier le logo officiel, les quatre activités, les guides, les horaires et le bouton WhatsApp flottant. Si le navigateur garde l'ancienne version, fermer l'onglet et rouvrir le lien.
 
-**Action unique :** transmettre les éléments officiels manquants au fur et à mesure dans le chat : vraies photos du ministère, lien Facebook exact, vrais textes des guides de méditation et adresse précise à Bangui. Ils permettront de remplacer les exemples avant la livraison finale.
-
-L'application Flutter reste en pause. Ne pas modifier son code.
+Après cette validation, la prochaine phase consistera à remplacer les contenus provisoires avec les éléments officiels manquants : photos réelles, lien Facebook exact, textes des guides et adresse précise à Bangui. L'application Flutter reste en pause et son code ne doit pas être modifié.

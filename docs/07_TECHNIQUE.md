@@ -106,3 +106,11 @@ Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-git
 - Les couvertures de guides sont des compositions CSS de démonstration; les textes de guides déjà présents restent explicitement marqués EXEMPLE.
 - Le lien Facebook reste provisoire. L'aperçu WhatsApp est configuré par les métadonnées Open Graph mais nécessite un test réel dans WhatsApp.
 - Le workflow `.github/workflows/publish-site.yml` publie automatiquement les changements de `site/**` sur GitHub Pages. Le code Flutter n'a pas été touché.
+
+
+### Déploiement de la refonte
+
+- Workflow GitHub Pages `Publish MIMIG website`, run 50491107608 : `completed / success` le 19 décembre 2026.
+- Toutes les étapes du job `deploy` sont en succès, y compris `Publier le site`.
+- Le workflow `.github/workflows/publish-site.yml` déclenche désormais la publication à chaque push sur `main`, ainsi qu'à la demande via `workflow_dispatch`.
+- La vérification par navigateur externe reste indisponible dans l'environnement de l'assistant. Le client doit confirmer l'affichage de la nouvelle version sur son Android.

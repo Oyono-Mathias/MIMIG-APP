@@ -1,3 +1,12 @@
+# 19 décembre 2026 — Publication de la refonte de l'accueil
+
+- Le workflow `Publish MIMIG website`, run 50491107608, s'est terminé avec le statut `completed / success`.
+- Configuration GitHub Pages, préparation de l'artifact et publication ont toutes réussi.
+- Le site publié est le dossier `site/` du dépôt unique.
+- L'outil de navigation externe n'a pas pu charger le domaine; le client doit donc actualiser le site sur son téléphone Android pour confirmer l'affichage de cette nouvelle version.
+- Le workflow de publication a été ajusté pour s'exécuter sur chaque push vers main.
+- Prochaine étape unique : retester la nouvelle page sur Android.
+
 # 19 décembre 2026 — Refonte de l'accueil en Android-first/mobile-first
 
 - Le client a testé GitHub Pages sur son téléphone Android et confirme que le site s'ouvre et s'affiche correctement.
