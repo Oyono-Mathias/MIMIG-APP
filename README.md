@@ -1,22 +1,19 @@
+# IA : LIS D'ABORD docs/00_LIRE_EN_PREMIER.md AVANT DE TRAVAILLER
+
 # APPLICATION MIMIG
 
-Application Flutter Android de la Mission Internationale des Modèles d’Impact des Générations.
+Application Android Flutter de la **Mission Internationale des Modèles d'Impact des Générations**, basée à Bangui, République centrafricaine.
 
-**Devise :** Construire, Impacter, Transformer les Générations.  
-**Base :** Bangui, République centrafricaine.
+**Devise :** Construire, Impacter, Transformer les Générations.
 
-## Mémoire du projet
+## Mémoire officielle
 
-Avant toute reprise ou modification, lire impérativement **[docs/MEMOIRE-PROJET.md](docs/MEMOIRE-PROJET.md)**. Ce document conserve les décisions, l'historique, l'état vérifié du code, les blocages et les prochaines étapes pour permettre à une autre IA ou à un autre développeur de continuer sans recommencer.
+Toute IA ou tout développeur doit commencer par lire [docs/00_LIRE_EN_PREMIER.md](docs/00_LIRE_EN_PREMIER.md). Les sept autres documents décrivent les besoins, décisions, état réel, prochaine étape, historique, règles et architecture.
 
-Documentation technique : [docs/README.md](docs/README.md).
+## État connu
 
-## État actuel
+Le prototype Flutter de l'étape 1 est dans le dépôt. Firebase et Cloudinary ne sont pas encore connectés. Le run GitHub Actions n°26 a réussi et a publié l'artifact Android mimig-android-apk.
 
-Prototype Flutter de l'étape 1, sans Firebase ni Cloudinary connectés. La dernière exécution GitHub Actions contrôlée a échoué à `flutter analyze`; aucun APK n'est donc confirmé disponible pour cette exécution.
+[Ouvrir le run n°26 et télécharger l'APK dans Artifacts](https://github.com/Oyono-Mathias/MIMIG-APP/actions/runs/50465602226)
 
-## APK
-
-Après une exécution réussie : dépôt GitHub > Actions > dernière exécution verte > Artifacts > `mimig-android-apk`.
-
-[Ouvrir GitHub Actions](https://github.com/Oyono-Mathias/MIMIG-APP/actions)
+La mémoire aide à reprendre le projet, mais toute IA doit vérifier l'état réel de GitHub avant d'affirmer qu'une étape est terminée.

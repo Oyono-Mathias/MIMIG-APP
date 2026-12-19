@@ -1,2 +1,0 @@
-# Reprise du projet
-Lire toute la documentation avant modification. État : prototype Flutter, sans Firebase. Étape 2 : ajouter Firebase Core/Firestore/Auth; configurer l'UID admin et règles; intégrer Cloudinary via upload sécurisé; CRUD audios/guides; persister favoris/téléchargements; afficher les fichiers locaux; compléter lecture en arrière-plan et tests Android. Les écrans admin et guides sont actuellement des maquettes simples. Les URL audio sont des exemples non MIMIG.
