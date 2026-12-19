@@ -61,3 +61,14 @@ La seule prochaine étape après la publication réussie est d'envoyer le lien d
 ### Publication des trois corrections CSS — 19 décembre 2026
 
 Le workflow `Publish MIMIG website`, run **50495807237**, est terminé avec `completed / success`. GitHub Actions confirme le succès des étapes de configuration GitHub Pages, préparation de l'artifact et publication du site. Le déploiement correspond au commit `eae5df42450a8d997f11df4045c9b67f67671bfb`.
+
+
+## Décision validée par le propriétaire — espace client de gestion des contenus (19 décembre 2026)
+
+Le propriétaire souhaite un espace privé, utilisable sur Android, où le client du ministère se connecte avec son e-mail et son mot de passe et peut publier lui-même : guides de méditation, annonces/publicités et photos. Après appui sur Publier, les contenus doivent apparaître automatiquement sur le site public.
+
+Les informations fixes restent codées dans le site existant : logo, nom, devise, présentation, quatre activités, horaires, contacts et numéros de dons. Elles ne seront pas gérées par le tableau de bord.
+
+Technologies décidées en principe : Firebase Authentication, Firestore (autorisation et textes), Cloudinary (photos). Le dépôt GitHub étant public, aucun secret ne sera ajouté au dépôt. Les règles de sécurité Firebase et une signature Cloudinary côté serveur sont obligatoires avant ouverture des publications.
+
+**État : plan seulement. Aucun code ni service Firebase/Cloudinary n'a été créé ou connecté. Le développement attend la validation explicite du plan par le propriétaire.** Flutter reste en pause.

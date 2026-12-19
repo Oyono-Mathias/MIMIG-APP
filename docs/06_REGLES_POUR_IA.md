@@ -27,3 +27,12 @@
 24. Le logo officiel est désormais dans site/assets/logo-mimig-officiel.webp. Ne pas remettre le logo provisoire.
 25. Les images Unsplash de la page d'accueil sont temporaires; les remplacer par les vraies photos du ministère quand le client les transmet.
 26. La seule prochaine étape actuelle est de recevoir les vraies photos, le lien Facebook exact, les textes officiels des guides et l'adresse précise à Bangui.
+
+
+27. Nouvelle décision du 19 décembre 2026 : le client du ministère publiera lui-même les guides, annonces/publicités et photos depuis un espace privé protégé par e-mail et mot de passe.
+28. Les informations stables du site (logo, nom, devise, présentation, quatre activités, horaires, contacts et numéros de dons) restent codées en dur et ne sont pas éditables depuis l'espace client.
+29. Architecture visée : Firebase Authentication, Firestore pour les contenus textuels et les autorisations, Cloudinary pour les photos.
+30. Ne commencer aucun développement de l'espace client avant validation explicite du plan par le propriétaire.
+31. Le dépôt est public : aucun mot de passe, secret Admin Firebase, clé privée Cloudinary ni jeton ne doit être ajouté au dépôt. Protéger Firestore par règles strictes et signer les envois Cloudinary côté serveur après authentification.
+32. L'espace client doit être Android-first : gros boutons, textes lisibles, une colonne, formulaires courts et images compressées.
+33. Ne pas modifier le code Flutter; l'application reste en pause.

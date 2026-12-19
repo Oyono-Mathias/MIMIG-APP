@@ -77,3 +77,14 @@ Le workflow GitHub Pages a été ajusté pour lancer une publication sur chaque 
 - Logo officiel affiché dans un cercle avec une fine bordure dorée et fond blanc circulaire : le logo reste entier, sans étirement, tandis que les coins carrés blancs sont masqués.
 - Marge inférieure ajoutée aux pieds de page pour dégager les liens du bouton WhatsApp flottant.
 - Aucun autre contenu, couleur, numéro, page ou code Flutter ne doit être modifié.
+
+
+## 19 décembre 2026 — Décision : espace client protégé pour publier les contenus
+
+Le client décide que le ministère gérera lui-même les contenus qui changent régulièrement depuis un espace privé protégé par son adresse e-mail et son mot de passe. Cet espace permettra d'ajouter des guides de méditation, des annonces/publicités et des photos. Après validation du bouton « Publier », le contenu sera enregistré et apparaîtra automatiquement sur les pages publiques du site, sans intervention du développeur.
+
+Le site statique existant reste réservé aux informations stables : logo, nom, devise, présentation, quatre activités, horaires, contacts et numéros de dons. Ces éléments ne doivent pas être transformés en contenus modifiables dans le tableau de bord.
+
+Architecture envisagée : Firebase Authentication pour la connexion, Firestore pour la clé d'autorisation et les textes/contenus, Cloudinary pour les photos. Le dépôt GitHub reste public : aucun mot de passe, secret Firebase Admin, clé API privée Cloudinary ou jeton ne doit être commité. Les règles Firestore et la fonction serveur de signature Cloudinary devront limiter toute écriture à l'utilisateur admin autorisé. Les téléchargements Cloudinary devront être signés côté serveur après vérification de son identité.
+
+**Statut : décision enregistrée, plan à faire valider par le client avant tout développement. Aucun code n'a été écrit pour cette fonctionnalité.** L'application Flutter reste en pause.

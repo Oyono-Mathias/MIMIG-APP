@@ -1,9 +1,9 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Envoyer le lien du site au client
+## Faire valider le plan de l'espace client
 
-Les trois derniers défauts signalés après le test Android sont corrigés : icônes qui masquaient les titres, fond carré blanc autour du logo, et pied de page caché par le bouton WhatsApp flottant. La publication GitHub Pages doit être vérifiée sur le run déclenché par ce commit.
+Décision enregistrée : le client du ministère doit gérer lui-même, depuis un espace privé sur téléphone Android, les guides de méditation, annonces/publicités et photos. Les informations stables du site restent codées en dur. Firebase Authentication protège la connexion, Firestore stocke les textes et contenus, Cloudinary héberge les photos. Le dépôt GitHub public ne contiendra aucun secret.
 
-**Action unique :** envoyer au client le lien public du site : https://oyono-mathias.github.io/MIMIG-APP/ .
+**Action unique :** lire le plan présenté dans la conversation et confirmer ou demander des modifications. Aucun code ne doit être écrit avant cette validation explicite.
 
-Les contenus à compléter ultérieurement restent : vraies photos du ministère, lien Facebook exact, vrais textes des guides et adresse précise à Bangui. Flutter reste en pause et n'a pas été modifié.
+Après validation seulement, procéder étape par étape à la création des comptes/services et au développement. L'application Flutter reste en pause et ne doit pas être modifiée.

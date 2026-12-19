@@ -155,3 +155,58 @@ Aucun HTML, texte, couleur de thème, numéro, lien de navigation ou fichier Flu
 - Run GitHub Actions `Publish MIMIG website` : **50495807237**, statut `completed / success`.
 - Étapes de configuration Pages, préparation de l'artifact et publication réussies.
 - Commit déployé : `eae5df42450a8d997f11df4045c9b67f67671bfb`.
+
+
+## Architecture envisagée — espace client de publication (décision du 19 décembre 2026, non implémentée)
+
+### Séparation du site fixe et du contenu dynamique
+
+Le site statique HTML/CSS/JavaScript existant continue d'afficher les informations institutionnelles stables : logo, nom, devise, présentation, quatre activités, horaires, contacts et numéros de dons. Elles restent codées en dur et ne sont pas éditables depuis l'espace client.
+
+Les contenus variables sont gérés dans un espace client privé :
+- Guides de méditation : textes et métadonnées dans Firestore.
+- Annonces/publicités : texte, dates de publication/expiration et éventuelle image dans Firestore; images sur Cloudinary.
+- Photos : fichiers sur Cloudinary; titre, description, catégorie, URL et dates dans Firestore.
+
+### Connexion et autorisation
+
+- Firebase Authentication avec connexion e-mail/mot de passe.
+- Création initiale du compte admin par invitation/création contrôlée; pas d'inscription publique.
+- Autoriser un seul UID admin, vérifié côté serveur et dans les règles Firestore. Une collection `admins/{uid}` ou un custom claim peut servir d'autorisation, avec règles deny-by-default.
+- Le client public ne peut que lire les contenus publiés; seul l'admin peut créer, modifier, supprimer ou publier.
+- Masquer le bouton Admin n'est pas une protection : toutes les autorisations doivent être vérifiées côté Firebase.
+
+### Envoi Cloudinary sécurisé
+
+Ne jamais intégrer une API Secret Cloudinary dans le JavaScript public ou le dépôt GitHub. Pour un upload sûr, le navigateur demande une signature à une fonction serveur (par exemple Firebase Cloud Functions) après vérification de l'utilisateur admin. La fonction utilise le secret conservé côté serveur et renvoie une signature courte durée. Le fichier est envoyé directement du téléphone à Cloudinary. Un preset non signé public ne doit pas être considéré comme une protection suffisante.
+
+### Publication et affichage
+
+Le formulaire enregistre d'abord le contenu en brouillon. Le bouton « Publier » vérifie les champs et les droits, puis passe `status` à `published` et renseigne `publishedAt`. Les pages publiques écoutent ou relisent uniquement les documents publiés et les affichent dans les sections Guides, Annonces et Galerie/Photos. Prévoir aussi dépublication, expiration des annonces, modification et suppression, ainsi qu'une confirmation avant suppression.
+
+### Modèle de données indicatif
+
+- `admins/{uid}` : rôle, e-mail de contact, statut actif.
+- `guides/{id}` : titre, résumé, contenu, mois/période, statut, createdAt, updatedAt, publishedAt.
+- `announcements/{id}` : titre, texte, imageUrl facultative, boutonLabel/url facultatifs, startAt, endAt, status, createdAt, publishedAt.
+- `photos/{id}` : title, description facultative, category, imageUrl, publicId Cloudinary, altText, status, createdAt, publishedAt.
+
+### Interface Android-first prévue
+
+1. Connexion : e-mail, mot de passe, bouton « Se connecter », lien « Mot de passe oublié ? ».
+2. Tableau de bord : trois gros boutons « Ajouter un guide », « Ajouter une annonce », « Ajouter une photo »; liste des contenus existants et états Brouillon/Publié.
+3. Formulaire guide : titre, période/mois, résumé facultatif, texte complet, statut Brouillon/Publier.
+4. Formulaire annonce : titre, texte, image facultative, libellé et lien de bouton facultatifs, date de début et date de fin, bouton Publier.
+5. Formulaire photo : choisir une photo, titre, description facultative, catégorie, texte alternatif, bouton Publier.
+6. Gestion : modifier, dépublier, supprimer avec confirmation; afficher l'état et les dates.
+
+### Limites et risques à anticiper
+
+- Firebase et Cloudinary ont des quotas gratuits et des limites qui peuvent changer; vérifier les tarifs et quotas officiels au moment de créer les comptes et surveiller l'utilisation. Le gratuit n'est pas garanti à vie ni illimité.
+- Les photos doivent être redimensionnées/compressées côté téléphone ou avant upload, limiter poids et dimensions, utiliser formats modernes et miniatures.
+- Connexion internet nécessaire pour se connecter, publier et charger les nouveaux contenus; les pages déjà mises en cache peuvent fonctionner partiellement, mais aucune publication hors ligne.
+- Prévoir réinitialisation du mot de passe par e-mail, protection contre abus, validation des champs, limites de taille/type de fichier, sauvegarde/export Firestore et plan de restauration.
+- Les clés de configuration Firebase côté navigateur ne sont pas des mots de passe; la vraie protection vient des règles Firestore, des autorisations et des secrets serveur non exposés.
+- GitHub Pages reste statique : les données dynamiques sont chargées depuis Firebase côté navigateur. Les fonctions serveur sont hébergées séparément (Firebase Functions ou autre service compatible).
+
+**Statut : plan technique uniquement. Aucun Firebase, Cloudinary, espace client, fonction serveur ou formulaire n'est implémenté. Attendre la validation du propriétaire avant de coder. Flutter reste en pause.**

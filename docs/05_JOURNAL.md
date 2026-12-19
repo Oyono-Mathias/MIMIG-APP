@@ -1,3 +1,13 @@
+# 19 décembre 2026 — Décision espace client, en attente de validation du plan
+
+- Le propriétaire décide que le client du ministère publiera lui-même guides de méditation, annonces/publicités et photos depuis un espace protégé par e-mail et mot de passe.
+- Le bouton Publier devra rendre le contenu visible automatiquement sur le site public.
+- Les informations stables (logo, nom, devise, présentation, quatre activités, horaires, contacts, numéros de dons) restent codées en dur.
+- Architecture retenue en principe : Firebase Authentication + Firestore pour authentification/autorisation et textes; Cloudinary pour les photos.
+- Le dépôt GitHub est public : aucun mot de passe ni secret ne doit y être ajouté. Les règles Firestore et une fonction serveur de signature Cloudinary sont des conditions de sécurité.
+- Aucun code n'a été écrit et aucun compte/service n'a été créé ou connecté.
+- Prochaine étape unique : obtenir la validation du plan détaillé présenté au propriétaire.
+
 # 19 décembre 2026 — Publication des trois corrections visuelles
 
 - Workflow `Publish MIMIG website`, run 50495807237 : `completed / success`.
