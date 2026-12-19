@@ -1,3 +1,20 @@
+
+
+## Implémentation Guides — 19 décembre 2026
+
+### Collection Firestore `guides`
+
+Champs : `title` (string), `period` (string), `summary` (string), `content` (string, paragraphes séparés par lignes vides), `status` (`draft` ou `published`), `createdAt` et `updatedAt` (timestamps serveur), `publishedAt` (timestamp serveur pour publication, `null` pour brouillon).
+
+### Interface administrateur
+
+`site/espace-client.html` contient le formulaire et la liste. `site/client.js` utilise Firebase Auth et Firestore SDK 10.14.1. Le compte admin autorisé peut créer, consulter, modifier et supprimer les guides. Les deux actions d'enregistrement définissent le statut `draft` ou `published`.
+
+### Page publique
+
+`site/guides.html` charge `site/guides.js`. La requête publique filtre obligatoirement avec `where('status', '==', 'published')`; les règles Firestore ne sont pas des filtres. Le texte est inséré via `textContent` et éléments DOM, jamais interprété comme HTML. Les brouillons ne doivent jamais être chargés côté public.
+
+Annonces/photos et upload Cloudinary restent hors périmètre. La sécurité Firestore côté serveur reste la référence; le contrôle e-mail du navigateur ne remplace pas les règles.
 # 07 — DOCUMENTATION TECHNIQUE
 
 ## Architecture globale et priorité

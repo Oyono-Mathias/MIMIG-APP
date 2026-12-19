@@ -1,3 +1,12 @@
+# 19 décembre 2026 — Première intégration de la gestion des guides
+
+- Le propriétaire confirme explicitement que les règles Firestore sont publiées.
+- Lecture des documents canoniques et inspection des fichiers du site avant modification.
+- Tableau de bord remplacé par un gestionnaire Guides : titre, période, résumé, texte complet; enregistrer en brouillon ou publier; liste, modification et suppression.
+- La page publique effectue une requête filtrée `where('status', '==', 'published')`; les brouillons ne sont pas visibles publiquement.
+- Rendu des textes via les API DOM/textContent pour éviter l'interprétation HTML du contenu Firestore.
+- Annonces et photos non activées; aucun changement Flutter. Déploiement et tests à vérifier.
+
 # 19 décembre 2026 — Correctif affichage et Firebase non bloquant
 
 - Inspection de `site/index.html`, `site/espace-client.html`, CSS et JavaScript associés.

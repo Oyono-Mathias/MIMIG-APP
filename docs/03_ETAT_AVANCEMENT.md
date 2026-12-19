@@ -1,3 +1,8 @@
+
+
+## Étape Guides — intégration initiale (19 décembre 2026)
+
+Après confirmation du propriétaire que les règles Firestore ont été publiées, le code de gestion des guides est ajouté : formulaire avec titre, mois/période, résumé et texte complet; sauvegarde en `draft` ou publication en `published`; liste admin avec modification et suppression; page publique filtrée par `status == 'published'`. Les brouillons restent privés. Le déploiement et les tests automatiques doivent encore être contrôlés, puis un test Android réel est requis. Annonces et photos non activées; Flutter non modifié.
 # 03 — ÉTAT D'AVANCEMENT
 
 **Dernière mise à jour : 19 décembre 2026.**
