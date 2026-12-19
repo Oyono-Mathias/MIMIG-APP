@@ -20,6 +20,7 @@ const node=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.clas
   });
   list.replaceChildren();
   if(!active.length){section.hidden=true;return}
+  section.hidden=false;
   for(const doc of active){
    const a=doc.data(),card=node("article","announcement-card");
    card.append(node("h3","",a.title||"Annonce MIMIG"),node("p","announcement-text",a.text||""),node("small","announcement-dates","Du "+a.startAt.toDate().toLocaleDateString("fr-FR")+" au "+a.endAt.toDate().toLocaleDateString("fr-FR")));
