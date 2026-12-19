@@ -139,3 +139,12 @@ Le propriétaire a signalé qu'une annonce commencée aujourd'hui restait absent
 Corrections : validation française du titre, texte, deux dates, ordre chronologique et paire bouton/lien; création des dates à partir des composants locaux année/mois/jour pour éviter les décalages UTC; confirmation et mise à jour du statut published, publishedAt et updatedAt depuis le formulaire ou directement depuis la liste; messages de succès/échec visibles dans Mes annonces; rechargement de la liste et défilement automatique après publication; raccourcis vers les formulaires et listes et liens Retour au tableau de bord. La section publique conserve une requête Firestore limitée à status == published, filtre les dates en JavaScript et n'apparaît qu'après rendu des annonces actives. Elle reste entre la bannière et Nos Activités.
 
 Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter n'a été modifié. Le test automatisé contrôle le placement de la section publique, le rendu d'une annonce active simulée et la structure des pages; il ne modifie pas la base Firebase réelle. La publication réelle d'une annonce reste à confirmer par le propriétaire sur Android après déploiement.
+
+
+## Validation complète des annonces — 19 décembre 2026
+
+Le propriétaire confirme le test fonctionnel complet sur son téléphone Android : brouillon privé; annonce publiée visible sur l'accueil lorsque la date de début est arrivée; annonces de test supprimées; section Annonces disparue de l'accueil en l'absence d'annonce active. Le module Annonces est validé en conditions réelles. Ne pas modifier guides ni annonces pendant l'étape Photos.
+
+## Photos — étape de préparation
+
+Aucun formulaire photo, Worker ou upload n'est encore créé. Contraintes confirmées : compte administrateur unique `oyonomathias@gmail.com`; Cloudinary cloud name `dk3gqt62e`; aucune carte bancaire; secret Cloudinary exclusivement dans les Secrets du Worker Cloudflare; vérification Firebase Auth côté serveur avant signature; galerie publique limitée aux photos publiées; brouillons privés; images dérivées compressées/redimensionnées pour affichage mobile. Prochaine action : le propriétaire crée uniquement son compte Cloudflare, en sélectionnant le plan Free et en s'arrêtant si une carte bancaire est demandée.
