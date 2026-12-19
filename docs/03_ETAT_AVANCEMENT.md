@@ -125,3 +125,8 @@ Le propriétaire confirme le test complet réussi des guides sur Android : broui
 Le deuxième formulaire Annonces est ajouté séparément, sans photo : titre, texte, texte et lien de bouton facultatifs (à renseigner ensemble ou à laisser vides), date de début et date de fin. La date de fin doit être au moins égale à la date de début. Mes annonces affiche le statut Brouillon/Publié et permet Modifier/Supprimer. Les annonces publiées sont affichées sur l'accueil uniquement pendant leur période; les brouillons ne sont jamais affichés. Les photos restent reportées au troisième formulaire.
 
 Les règles Firestore complètes Guides + Annonces sont enregistrées dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Le propriétaire doit les coller intégralement et publier dans Firebase avant le test de création d'un brouillon d'annonce.
+
+
+## Correctif de lecture publique des annonces — 19 décembre 2026
+
+Le propriétaire a confirmé que la création d'un brouillon fonctionne et que les règles Firestore Guides + Annonces sont publiées. Il a signalé que l'accueil public affichait un message d'erreur. Cause corrigée : la requête publique combinait status == published et startAt <= now, ce qui ajoutait un filtre de date inutile et pouvait nécessiter un index composé. La requête publique utilise maintenant uniquement where('status','==','published'), conformément aux règles; les dates startAt/endAt sont filtrées en JavaScript dans la page. Si aucune annonce publiée n'est dans sa période de diffusion, la section entière est masquée. En cas d'échec réel de lecture, la section est aussi masquée et l'erreur est seulement journalisée dans la console, sans message alarmant aux visiteurs. Les règles Firestore et le module Guides n'ont pas été modifiés.

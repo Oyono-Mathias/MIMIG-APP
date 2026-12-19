@@ -1,5 +1,5 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-Les guides sont validés complètement sur Android par le propriétaire.
+Le module Guides est validé sur Android et ne doit pas être modifié. Le formulaire Annonces a été testé en brouillon sur Android avec succès. Un correctif vient d'être publié pour la lecture publique : Firestore demande uniquement status == 'published', puis le navigateur filtre les dates. La section Annonces est masquée si aucune annonce n'est actuellement active.
 
-Le formulaire Ajouter une annonce est développé. Avant tout test, remplace intégralement les règles Firestore par le contenu de docs/REGLES_FIRESTORE_ACTUELLES.txt puis appuie sur Publier dans Firebase. Ensuite, teste uniquement la création d'une annonce en brouillon : elle doit apparaître dans Mes annonces avec le badge Brouillon et ne pas apparaître sur la page d'accueil. Ne teste pas encore la publication, la modification ou la suppression. Les photos restent reportées au troisième formulaire. Ne modifie pas les guides ni Flutter.
+Prochain test unique : sur Android, actualise la page d'accueil publique et vérifie qu'aucune erreur n'est affichée et que la section Annonces reste masquée puisque le seul contenu créé est un brouillon. Ensuite, dans l'espace admin, publie une annonce avec une période qui inclut aujourd'hui; vérifie qu'elle apparaît sur l'accueil. Les règles Firestore ne doivent pas être modifiées. Ne touche pas aux guides. Photos reportées.
