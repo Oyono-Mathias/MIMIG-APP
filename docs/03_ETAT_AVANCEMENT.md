@@ -1,5 +1,14 @@
 
 
+## Cloudflare Workers Builds — préparation GitHub terminée, connexion à faire
+
+Le propriétaire confirme que le Worker Cloudflare `mimig-photo-signature` est créé et donne son URL : `https://mimig-photo-signature.oyonomathias.workers.dev`. Le code source reste dans `worker/mimig-photo-signature.js`. Le fichier `wrangler.toml` vient d'être ajouté à la racine du dépôt; il fixe le nom du Worker et son point d'entrée.
+
+Préparation GitHub : terminée. Connexion Cloudflare au dépôt : en attente. Déploiement automatique du code depuis GitHub : pas encore vérifié. Variables et secret runtime : pas encore configurés. Aucun secret n'a été ajouté au dépôt.
+
+Réglages à saisir dans Workers Builds : branche `main`; Build command : laisser vide; Deploy command : `npx wrangler deploy`; Root directory : laisser vide (Cloudflare utilise `/`, la racine du dépôt). Le Worker dans Cloudflare doit conserver exactement le nom `mimig-photo-signature`.
+
+
 ## Worker Cloudflare — code préparé, déploiement en attente
 
 Compte Cloudflare créé par le propriétaire avec `oyonomathias@gmail.com`, sans carte bancaire. Code enregistré dans `worker/mimig-photo-signature.js`, commit `ca804a5582a5b5811fcdcc6372203ca9cc7e0061`. Le Worker vérifie le Firebase ID token (signature cryptographique et claims), autorise uniquement `oyonomathias@gmail.com`, limite CORS à l'origine du site MIMIG et génère une signature Cloudinary pour le dossier fixe `mimig/photos`.
