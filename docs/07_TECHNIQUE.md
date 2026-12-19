@@ -1,5 +1,19 @@
 
 
+## Worker Cloudflare de signature — code initial
+
+Fichier : `worker/mimig-photo-signature.js`.
+
+- Endpoint : POST JSON `{ idToken }`; OPTIONS pour CORS.
+- Origine autorisée : `https://oyono-mathias.github.io`.
+- Firebase : vérifie la signature RS256 du Firebase ID token avec le JWK Secure Token public de Google, puis `aud`, `iss`, `sub`, `exp`, `iat`, `auth_time`; exige `email === 'oyonomathias@gmail.com'`.
+- Cloudinary : signature SHA-1 des paramètres triés `folder` et `timestamp`, secret concaténé côté Worker; dossier imposé `mimig/photos`; retourne `cloudName`, `apiKey`, `timestamp`, `folder`, `signature`.
+- Bindings à ajouter dans Cloudflare : `FIREBASE_PROJECT_ID` (Text), `CLOUDINARY_CLOUD_NAME` (Text), `CLOUDINARY_API_KEY` (Text), `CLOUDINARY_API_SECRET` (Secret). Les trois premières sont des valeurs de configuration; la dernière est strictement secrète.
+- Le code ne vérifie pas une signature d'upload déjà réalisée ni ne crée le document Firestore. Le formulaire devra envoyer directement le fichier à l'API Cloudinary avec les paramètres signés, puis écrire les métadonnées Firestore sous les règles appropriées.
+- Important : le contrôle CORS restreint les navigateurs, mais n'est pas à lui seul une authentification; la sécurité repose sur la vérification cryptographique du Firebase ID token et le contrôle du compte. Ajouter un contrôle de quota/rate-limit si le trafic l'exige.
+- Déploiement et test Cloudflare en attente; aucun secret n'est présent dans le dépôt.
+
+
 ## Implémentation Guides — 19 décembre 2026
 
 ### Collection Firestore `guides`
