@@ -1,19 +1,13 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Confirmer l'autorisation d'hébergement GitHub Pages
+## Vérifier la publication GitHub Pages et l'ouverture du site
 
-Le site statique est préparé dans le dossier site/, mais le dépôt GitHub est actuellement privé. Avec GitHub Free, Pages est disponible pour les dépôts publics; un dépôt privé nécessite un plan compatible.
+Le dépôt unique Oyono-Mathias/MIMIG-APP est public par décision du client pour tester gratuitement GitHub Pages. Le client sait que le site gratuit sera coupé si le dépôt redevient privé. Aucun nouveau dépôt ne doit être créé.
 
-### Une seule confirmation nécessaire
+Le workflow .github/workflows/publish-site.yml a été modifié pour lancer automatiquement le déploiement lors des changements du site. Le run n°1 (ID 50488241967) était en état queued au dernier contrôle. L'URL attendue est https://oyono-mathias.github.io/MIMIG-APP/ mais elle n'est pas encore vérifiée.
 
-Le client doit confirmer l'une des possibilités suivantes :
-- son compte GitHub dispose d'un plan permettant GitHub Pages depuis ce dépôt privé;
-- ou il autorise explicitement à rendre le dépôt MIMIG-APP public, ce qui rendrait visibles le code Flutter et les documents présents dans ce dépôt.
+**Action unique :** attendre la fin du run, contrôler qu'il est réussi, puis ouvrir l'URL publique et vérifier les pages sur téléphone. Ne pas commencer d'autres modifications avant cette vérification.
 
-**Ne pas modifier la visibilité du dépôt sans autorisation explicite.**
+L'application Flutter reste en pause et son code ne doit pas être modifié.
 
-Après confirmation, activer/configurer GitHub Pages, lancer le workflow manuel et vérifier que le site est réellement accessible sur téléphone.
-
-Le lien prévu est https://oyono-mathias.github.io/MIMIG-APP/ mais il n'est pas encore publié ni vérifié.
-
-Ne pas reprendre l'application Flutter ni ajouter Firebase/Cloudinary pendant cette étape.
+Avant livraison client, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est utilisé. Ne jamais ajouter de secrets au dépôt public.
