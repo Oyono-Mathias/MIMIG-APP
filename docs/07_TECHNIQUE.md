@@ -58,11 +58,15 @@ site/
 
 URL de projet prévue : https://oyono-mathias.github.io/MIMIG-APP/
 
-Le dépôt a été vérifié privé. GitHub Free offre Pages pour les dépôts publics; un dépôt privé demande un plan compatible (par exemple GitHub Pro). La publication Pages est publique sur le web même si le dépôt source reste privé, lorsque le plan le permet.
+Le client a rendu le dépôt unique MIMIG-APP public lui-même le 19 décembre 2026 pour tester GitHub Pages gratuitement. Il sait que le site gratuit sera coupé si le dépôt redevient privé. Avant livraison au client, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré. Ne pas modifier de nouveau la visibilité sans accord.
 
-Ne pas modifier la visibilité du dépôt sans autorisation explicite. Le workflow .github/workflows/publish-site.yml utilise workflow_dispatch seulement, avec actions/configure-pages, upload-pages-artifact et deploy-pages. Ne pas lancer avant confirmation de l'éligibilité et de l'autorisation.
+Le workflow .github/workflows/publish-site.yml utilise actions/configure-pages@v5, actions/upload-pages-artifact@v3 et actions/deploy-pages@v4. Il se déclenche sur push vers main si site/** ou le workflow change, et conserve workflow_dispatch. Seul le dossier site/ est envoyé dans l'artifact Pages. Le run n°1 (ID 50488241967) était queued au dernier contrôle; le site n'est pas encore confirmé en ligne.
 
-Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — ne pas l'annoncer comme fonctionnelle avant le succès du workflow et vérification HTTP/navigateur.
+
+Ne jamais ajouter de mot de passe, clé privée, jeton ou autre secret dans ce dépôt public. Attention : les sources Flutter et les documents du dépôt sont également visibles publiquement.
+
+Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
 ## Application Flutter — mise en pause
 
