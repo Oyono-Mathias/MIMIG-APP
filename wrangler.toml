@@ -1,0 +1,4 @@
+name = "mimig-photo-signature"
+main = "worker/mimig-photo-signature.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
