@@ -3,67 +3,70 @@
 **Dernière mise à jour : 19 décembre 2026 (Bangui, UTC+1).**  
 Dépôt : Oyono-Mathias/MIMIG-APP — branche main.
 
-## Retour du client sur le téléphone
+## Décision du client
 
-Le client confirme que l'APK précédente est installée sur son téléphone Android et qu'elle s'ouvre. Il voit l'écran Accueil avec le nom MIMIG, le nom complet du ministère, la devise, Bangui / République centrafricaine, les nouveaux audios et la navigation du bas. Ce retour est un test réel rapporté par le client; il ne remplace pas encore le test de la nouvelle version.
+Le site internet passe avant l'application. La page Facebook professionnelle est déjà créée. Le client a demandé un site et une page pro, mais n'a pas confirmé les audios. L'application Flutter existante est mise en pause, conservée dans le dépôt et ne doit pas être effacée.
 
-## Corrections de cette version
+## Site internet créé dans site/
 
-Commit de code : 514767898393721fa686c4a9450e23a40ff128b3.
+- 7 pages HTML : accueil, présentation, activités, guides, horaires et lieu, contacts, dons.
+- CSS responsive avec priorité aux téléphones, palette noir/blanc/doré.
+- JavaScript simple : menu mobile, copie des numéros de dons et messages de confirmation.
+- Guides de méditation : deux textes de démonstration clairement marqués EXEMPLE.
+- Contacts : boutons Appeler, WhatsApp et e-mail.
+- Bouton Facebook visible, en attente du lien exact de la page professionnelle.
+- Métadonnées de partage Open Graph et Twitter, sitemap.xml, robots.txt et .nojekyll.
+- Logo provisoire typographique et visuel de partage provisoire; ils ne sont pas le logo officiel.
+- Aucun Firebase, Cloudinary ou Flutter Web.
 
-- Les cartes des audios sur l'accueil et dans les listes affichent maintenant une image de couverture, le titre, la catégorie ou la durée indicative, et un bouton Lecture doré.
-- Les images de démonstration utilisent des liens d'images distants; une image de remplacement s'affiche si le chargement échoue.
-- Les durées affichées sont des estimations de démonstration (préfixe ≈), pas des durées mesurées des fichiers audio.
-- Le cadenas Admin est plus petit et moins visible.
-- Le symbole étoilé de la bannière a été remplacé par une marque typographique temporaire « MIMIG ». Ce n'est pas le logo officiel.
+## Publication publique — NON EFFECTUÉE
 
-## Logo officiel — bloquant
+Le dépôt est actuellement privé. GitHub Free permet Pages pour les dépôts publics; un dépôt privé demande un plan compatible. Je n'ai pas modifié la visibilité du dépôt, car cela exposerait aussi le code Flutter et les documents privés du projet.
 
-Le dépôt ne contient aucun fichier de logo exploitable (PNG, JPG, SVG ou WebP). Le vrai logo ne peut donc pas encore être intégré. Le client doit joindre ici l'image officielle depuis son téléphone, de préférence en PNG transparent et de bonne qualité. La marque typographique affichée reste provisoire.
+Le workflow .github/workflows/publish-site.yml est ajouté avec déclenchement manuel uniquement. Il ne doit pas être lancé tant que l'accès GitHub Pages n'est pas confirmé. Le site n'a donc pas encore de lien public vérifié.
 
-## Compilation GitHub Actions
+Lien attendu si Pages est activé : https://oyono-mathias.github.io/MIMIG-APP/  
+Ce lien est une adresse prévue, pas encore un site publié ni testé.
 
-- Run n°26 : **réussi**, commit d28c5184a504646a9f417fad86786604d6c12e2e. Artifact mimig-android-apk publié.
-- Run n°27 : mise à jour documentaire précédente, encore en cours lors de la vérification du 19 décembre 2026.
-- Run n°28 : compilation de ce commit de correction, encore en cours lors de cette mise à jour documentaire. Résultat final à confirmer avant livraison du nouvel APK.
-- Run n°28 : https://github.com/Oyono-Mathias/MIMIG-APP/actions/runs/50474748602
+## Fichiers créés
 
-Ne pas annoncer la nouvelle compilation comme réussie tant que GitHub Actions n'affiche pas success et que l'artifact n'est pas présent.
+- site/index.html
+- site/presentation.html
+- site/activites.html
+- site/guides.html
+- site/horaires.html
+- site/contacts.html
+- site/dons.html
+- site/styles.css
+- site/script.js
+- site/assets/logo-mimig-provisoire.svg
+- site/assets/partage-mimig.svg
+- site/.nojekyll
+- site/robots.txt
+- site/sitemap.xml
+- .github/workflows/publish-site.yml
 
-## Fichiers de code touchés
+## Fichiers de l'application Flutter
 
-- lib/data/demo_data.dart
-- lib/screens/home_screen.dart
-- lib/screens/audio_list_screen.dart
+Aucun fichier de l'application Flutter n'a été modifié pour créer le site. Le mobile reste en pause.
 
-## Ce qui reste à faire / limites connues
+## Problèmes restants
 
-- Intégrer le vrai logo officiel après réception du fichier.
-- Les images des audios de démonstration nécessitent une connexion internet; vérifier les liens sur téléphone.
-- Les durées sont indicatives et devront être remplacées par les durées exactes des vrais audios.
-- Firebase, Firestore et Firebase Authentication ne sont pas connectés.
-- Cloudinary n'est pas connecté.
-- L'administration reste une maquette.
-- Les contenus sont des exemples, pas les audios officiels MIMIG.
-- La persistance des favoris et l'écoute hors connexion complète restent à vérifier.
-- La lecture en arrière-plan et écran verrouillé n'est pas confirmée.
-- Les tests automatisés ne remplacent pas les essais de la nouvelle APK sur le téléphone.
+1. Confirmer la possibilité d'utiliser GitHub Pages avec le dépôt privé ou autoriser explicitement le passage du dépôt en public.
+2. Recevoir le vrai logo MIMIG.
+3. Recevoir le lien exact de la page Facebook professionnelle.
+4. Recevoir les photos officielles.
+5. Recevoir les vrais textes des guides de méditation.
+6. Confirmer l'adresse précise du lieu de rencontre.
+7. Valider la présentation institutionnelle provisoire.
 
-## Résumé par domaine
+## Tests et publication
 
-| Domaine | État |
-|---|---|
-| Prototype Flutter / écrans | Présents; APK précédente installée et ouverte selon le client |
-| Cartes audio avec image, durée et lecture | Code ajouté; build n°28 en cours |
-| Logo officiel | En attente du fichier du ministère |
-| Cadenas Admin discret | Code corrigé; build n°28 en cours |
-| Lecteur audio | Code présent; validation sur nouvelle APK à faire |
-| Admin réel | Maquette seulement |
-| Firebase / Cloudinary | Pas commencé |
-| Hors ligne / favoris | À tester et compléter |
-| GitHub Actions | Workflow actif |
-| Site internet | Reporté après l'application |
+- Vérification de la présence des fichiers dans GitHub : effectuée après commit.
+- Aucun test navigateur mobile réel n'a encore été effectué.
+- GitHub Pages non activé et aucun déploiement public vérifié.
+- Ne pas présenter le lien attendu comme disponible tant que le déploiement n'a pas réussi.
 
 ## Prochaine étape unique
 
-Le client envoie le fichier du vrai logo MIMIG dans la conversation pour que je puisse remplacer la marque provisoire par le logo officiel.
+Le client confirme s'il dispose d'un plan GitHub compatible avec Pages pour un dépôt privé, ou s'il autorise explicitement à rendre le dépôt public. Ne pas changer la visibilité sans son accord.

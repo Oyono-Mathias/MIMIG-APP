@@ -1,136 +1,87 @@
 # 07 — DOCUMENTATION TECHNIQUE
 
-## Technologies retenues
+## Architecture globale et priorité
 
-- Application mobile : Flutter / Dart.
-- Base de données : Firebase Cloud Firestore pour les informations, textes et métadonnées.
-- Connexion admin : Firebase Authentication pour un seul administrateur; aucun compte pour les utilisateurs publics.
-- Médias : Cloudinary pour les audios et images. Ne pas utiliser Firebase Storage.
-- Audio : lecteur Flutter basé actuellement sur just_audio.
-- Téléchargement : stocker les fichiers audio dans l'espace privé de l'application pour l'écoute hors connexion.
-- Automatisation : GitHub Actions pour analyser, construire et publier l'APK Android.
-- Notifications : besoin à préciser avant de choisir et intégrer un service; aucune notification n'est actuellement configurée.
+Le dépôt contient deux parties distinctes :
+- site/ : site institutionnel prioritaire, statique, en HTML/CSS/JavaScript simple.
+- lib/, pubspec.yaml, test/ : application Flutter Android existante, mise en pause. Ne pas modifier son code pendant le chantier du site.
 
-## Structure actuelle connue
+Le site n'est pas en Flutter Web. Aucun Firebase ni Cloudinary pour le site.
 
-.github/workflows/android-apk.yml
-docs/00_LIRE_EN_PREMIER.md
-docs/01_MEMOIRE_PROJET.md
-docs/02_DECISIONS.md
-docs/03_ETAT_AVANCEMENT.md
-docs/04_PROCHAINE_ETAPE.md
-docs/05_JOURNAL.md
-docs/06_REGLES_POUR_IA.md
-docs/07_TECHNIQUE.md
-docs/MEMOIRE-PROJET.md
-lib/main.dart
-lib/app.dart
-lib/data/demo_data.dart
-lib/screens/about_screen.dart
-lib/screens/admin_screen.dart
-lib/screens/audio_list_screen.dart
-lib/screens/categories_screen.dart
-lib/screens/downloads_screen.dart
-lib/screens/favorites_screen.dart
-lib/screens/guides_screen.dart
-lib/screens/home_screen.dart
-lib/screens/player_screen.dart
-test/widget_test.dart
-pubspec.yaml
-README.md
+## Site statique
 
-Les fichiers Android sont générés dans le workflow avec flutter create --platforms=android --org org.mimig --project-name mimig_app .. Vérifier l'arbre réel avant de supposer qu'un fichier généré est versionné.
+### Structure créée
 
-## Rôle des principales parties Flutter
+site/
+  index.html
+  presentation.html
+  activites.html
+  guides.html
+  horaires.html
+  contacts.html
+  dons.html
+  styles.css
+  script.js
+  .nojekyll
+  robots.txt
+  sitemap.xml
+  assets/
+    logo-mimig-provisoire.svg
+    partage-mimig.svg
 
-- lib/main.dart : démarrage.
-- lib/app.dart : application et navigation.
-- lib/data/demo_data.dart : catégories et audios temporaires de démonstration, avec URL de média, image de couverture et durée indicative.
-- lib/screens/ : écrans publics et maquette admin.
-- lib/screens/home_screen.dart : accueil et cartes des nouveaux audios.
-- lib/screens/audio_list_screen.dart : liste filtrée par catégorie, recherche et commandes de lecture.
-- test/widget_test.dart : test widget de base.
-- pubspec.yaml : dépendances et configuration Flutter.
+.github/workflows/
+  android-apk.yml
+  publish-site.yml
 
-Dépendances utilisées ou mentionnées dans le prototype : just_audio (lecture), dio (téléchargement), path_provider (chemins locaux), share_plus (partage), url_launcher (liens/appels). Vérifier les versions réellement présentes dans pubspec.yaml avant de les modifier.
+### Fonctions
 
-## Cartes des audios de démonstration
+- Navigation entre sept pages.
+- Menu adapté au mobile.
+- Mise en page responsive et palette noir, blanc et doré.
+- Boutons Appeler (tel:), WhatsApp (wa.me) et e-mail (mailto:).
+- Boutons de copie pour chaque numéro de don via JavaScript.
+- Deux guides de démonstration avec balise EXEMPLE et lecture dépliable via HTML details/summary.
+- Métadonnées Open Graph et Twitter pour les partages, titre, description et image de partage provisoire.
+- Sitemap XML, robots.txt et .nojekyll.
+- Aucun framework JavaScript, aucune dépendance distante obligatoire et aucun backend.
 
-Le modèle AudioItem contient actuellement :
-- title : titre.
-- category : catégorie.
-- url : URL de l'audio de démonstration.
-- imageUrl : URL distante de l'image de couverture.
-- durationLabel : durée affichée à titre indicatif.
+### Éléments provisoires
 
-Les images de démonstration sont hébergées à l'extérieur et demandent une connexion internet. Une image de remplacement s'affiche si le chargement échoue. Les durées préfixées par « ≈ » sont des estimations de démonstration; elles doivent être remplacées par les durées réelles des audios du ministère.
+- Le fichier logo-mimig-provisoire.svg est un emblème typographique de remplacement, pas le logo officiel.
+- partage-mimig.svg est une image sociale provisoire. Pour une compatibilité maximale des aperçus WhatsApp/Facebook, remplacer par une image officielle PNG/JPG lorsque le client en transmet une.
+- Le bouton Facebook est visible mais ne mène pas encore à la page, car le lien exact n'a pas été fourni.
+- Les deux guides sont des textes EXEMPLE, non des textes validés du ministère.
+- Les images/photos officielles ne sont pas encore fournies; le site privilégie pour le moment un design graphique léger plutôt que des photos inventées.
+- L'adresse précise du lieu de rencontre reste à communiquer.
 
-Le bouton Lecture des cartes ouvre le lecteur audio existant. Le cadenas Admin dans l'AppBar de l'accueil reste accessible, mais sa taille et sa visibilité sont réduites.
+## GitHub Pages
 
-## Modèle de données proposé pour Firebase
+URL de projet prévue : https://oyono-mathias.github.io/MIMIG-APP/
 
-### Audio — document audios/{audioId}
+Le dépôt a été vérifié privé. GitHub Free offre Pages pour les dépôts publics; un dépôt privé demande un plan compatible (par exemple GitHub Pro). La publication Pages est publique sur le web même si le dépôt source reste privé, lorsque le plan le permet.
 
-| Champ | Type | Description |
-|---|---|---|
-| title | string | Titre de l'audio |
-| categoryId | string | Identifiant de la catégorie |
-| imageUrl | string | URL de l'image de couverture hébergée sur Cloudinary |
-| audioUrl | string | URL du fichier audio hébergé sur Cloudinary |
-| durationSeconds | number | Durée en secondes |
-| createdAt | timestamp | Date d'ajout |
-| updatedAt | timestamp | Date de dernière modification |
-| description | string, facultatif | Présentation de l'audio |
-| speaker | string, facultatif | Nom de l'orateur |
-| published | boolean | Visible par le public ou non |
+Ne pas modifier la visibilité du dépôt sans autorisation explicite. Le workflow .github/workflows/publish-site.yml utilise workflow_dispatch seulement, avec actions/configure-pages, upload-pages-artifact et deploy-pages. Ne pas lancer avant confirmation de l'éligibilité et de l'autorisation.
 
-### Catégorie — categories/{categoryId}
+Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 
-- name : nom de catégorie.
-- sortOrder : ordre d'affichage.
-- active : catégorie active ou non.
+## Application Flutter — mise en pause
 
-### Guide — meditationGuides/{guideId}
+- Flutter/Dart; source actuelle dans lib/.
+- Prototype audio avec just_audio.
+- Firestore/Auth et Cloudinary étaient prévus pour une étape future mais ne sont pas branchés.
+- Le client n'ayant pas confirmé le besoin audio, ne pas continuer cette application avant d'avoir terminé le site et reçu une confirmation.
+- Ne pas supprimer les fichiers Flutter existants.
 
-- title : titre.
-- month : mois concerné.
-- body : texte du guide.
-- published : visible ou non.
-- createdAt et updatedAt : dates.
+## GitHub Actions
 
-Ce modèle est une proposition de départ pour l'étape Firebase, pas une base déjà créée. Valider les index, règles de sécurité, champs obligatoires et stratégie de publication avant production.
+- .github/workflows/android-apk.yml : ancien workflow Android conservé; ne pas modifier pendant la création du site.
+- .github/workflows/publish-site.yml : workflow Pages manuel, non encore exécuté ni validé.
+- Ne jamais annoncer un site en ligne tant que le workflow n'a pas réussi et que l'URL publique n'a pas été testée.
 
-## Sécurité et envoi des médias
+## Évolutions après publication
 
-- Les auditeurs lisent les contenus publiés sans s'authentifier.
-- Seul l'administrateur autorisé peut créer, modifier ou supprimer les contenus.
-- Ne jamais placer le secret Cloudinary dans l'application mobile.
-- Utiliser un upload signé ou un endpoint serveur sécurisé pour envoyer les médias.
-- Les règles Firestore doivent être testées avant mise en production.
-
-## Téléchargement et écoute hors connexion
-
-Le prototype doit permettre de télécharger un audio et de le relire sans internet. Pour une version robuste, conserver un index local persistant contenant au minimum : identifiant audio, titre, chemin du fichier, taille et date de téléchargement. Gérer les téléchargements interrompus, les doublons, l'espace disque et la suppression locale. La liste Téléchargés doit lire cet index et ouvrir le fichier local, pas l'URL réseau.
-
-## GitHub Actions et APK
-
-Workflow : .github/workflows/android-apk.yml.
-
-- Déclenchement : push sur main ou lancement manuel.
-- Environnement : Ubuntu, Java 17, Flutter stable.
-- Étapes : génération plateforme Android, flutter pub get, flutter analyze --no-fatal-infos, flutter build apk --release, publication de l'artifact mimig-android-apk.
-- Conservation configurée : 30 jours.
-
-Dernier build terminé avec succès avant les corrections visuelles : run n°26. La correction du 19 décembre 2026 a lancé le run n°28; consulter l'état GitHub Actions avant d'annoncer le résultat ou donner le lien APK.
-
-## Évolutions à planifier plus tard
-
-- Intégrer le fichier du logo officiel MIMIG quand le client l'aura transmis.
-- Firebase Core, Firestore et Auth admin.
-- Cloudinary avec téléversement sécurisé.
-- Gestion complète audio et guides depuis l'admin.
-- Favoris persistants.
-- Index et lecture hors connexion fiables.
-- Notifications, après définition des événements souhaités.
-- Tests sur appareils Android réels, gestion des interruptions et lecture en arrière-plan si souhaitée.
-- Site internet seulement après l'application, selon la priorité décidée.
+1. Ajouter le vrai logo, les photos et le lien Facebook.
+2. Remplacer les guides EXEMPLE par les vrais textes.
+3. Valider la présentation officielle et l'adresse.
+4. Demander au client s'il confirme le besoin d'audios.
+5. Reprendre ensuite l'application Android selon le périmètre confirmé.

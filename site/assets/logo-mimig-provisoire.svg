@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+<title id="title">Marque provisoire MIMIG</title><desc id="desc">Emblème typographique temporaire en attendant le logo officiel du ministère.</desc>
+<rect x="4" y="4" width="152" height="152" rx="34" fill="#111"/>
+<rect x="9" y="9" width="142" height="142" rx="29" fill="none" stroke="#d5b35a" stroke-width="3"/>
+<path d="M34 52 L80 25 L126 52" fill="none" stroke="#d5b35a" stroke-width="4" stroke-linecap="round"/>
+<text x="80" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="800" letter-spacing="2" fill="#f0d98d">MIMIG</text>
+<path d="M39 107 H121" stroke="#d5b35a" stroke-width="2"/>
+<text x="80" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="2" fill="#fff">BANGUI</text>
+</svg>

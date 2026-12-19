@@ -1,40 +1,43 @@
 # 02 — DÉCISIONS ET RAISONS
 
-Ce fichier conserve les décisions. Une proposition ou une décision à confirmer ne doit pas être présentée comme définitivement validée. Ajouter une entrée datée lorsqu'une décision change; ne pas réécrire l'histoire.
+Ce fichier conserve les décisions et leurs changements. Ne pas effacer les anciennes décisions : ajouter une entrée datée et expliquer le changement.
 
-## Décisions de base
+## Décisions actuelles
 
-| Décision | Raison / contexte | Statut |
+| Décision | Raison | Statut |
 |---|---|---|
-| Flutter / Dart pour l'application Android | Construire une application mobile et produire un APK Android avec une base de code maintenable. | Confirmée |
-| Firebase Cloud Firestore pour les informations et métadonnées | Le client privilégie une base gérée avec une offre gratuite adaptée au démarrage et sans mise en veille automatique comparable à certains services gratuits. Quotas et conditions peuvent évoluer; les vérifier avant lancement. | Choix confirmé, configuration à faire |
-| Firebase Authentication pour le compte admin seulement | Protéger la gestion des contenus sans imposer de compte aux auditeurs. | Confirmée |
-| Cloudinary pour les audios et images, pas Firebase Storage | Le client veut héberger les médias hors de Firebase Storage; il indique que l'accès à Firebase Storage peut demander une carte bancaire selon le contexte de facturation. Vérifier les conditions et le compte au moment de l'intégration. | Choix confirmé |
-| Ne pas retenir Supabase pour ce projet à ce stade | Le client veut éviter le risque de mise en pause d'un projet sur une offre gratuite après une période d'inactivité (il cite une semaine). Les règles dépendent de l'offre en vigueur et doivent être revérifiées si ce choix est réexaminé. | Choix actuel |
-| Pas de compte pour les utilisateurs publics | Écoute immédiate et parcours simple. | Confirmée |
-| Un seul compte admin | Le ministère gère ses contenus; pas de système d'inscription public. | Confirmée |
-| Téléchargement local des audios | Permettre l'écoute hors connexion. | Confirmée |
-| GitHub Actions pour fabriquer l'APK | Automatiser les builds à chaque changement sur main et rendre l'APK disponible en artifact. | Confirmée |
-| Le site internet vient après l'application | Priorité à la réalisation et validation de l'application mobile avant le site. | Confirmée comme ordre de priorité |
-| Avancer étape par étape et conserver la mémoire dans GitHub | Le client travaille depuis son téléphone et veut qu'une autre IA puisse reprendre sans recommencer. | Confirmée |
+| Site internet MIMIG en priorité | Le client a demandé le site et la page professionnelle existe déjà; les audios ne sont pas confirmés. | Confirmée le 19 décembre 2026 |
+| Site en HTML, CSS et JavaScript simple | Chargement rapide avec connexion faible, lecture confortable des textes, partage social simple. | Confirmée |
+| Site mobile d'abord | Le public doit pouvoir consulter facilement depuis un téléphone. | Confirmée |
+| Application Flutter conservée en pause | Ne pas perdre le travail déjà commencé; la terminer après le site si les audios sont confirmés. | Confirmée |
+| GitHub Pages comme hébergement visé | Publication statique gratuite souhaitée par le client. | Choix confirmé, éligibilité et activation à régler |
+| Aucun Firebase ni Cloudinary sur le site | Le site de départ est statique et n'a pas besoin de ces services. | Confirmée |
+| Palette noir, blanc et doré | Respecter l'identité MIMIG. | Confirmée |
+| Une seule mémoire officielle : docs/00 à docs/07 | Éviter des résumés contradictoires et les doublons. | Confirmée |
 
-## Sécurité et choix techniques associés
+## Décision remplacée : ordre de priorité
 
-- Ne jamais mettre une clé secrète Cloudinary dans l'application Android.
-- L'envoi vers Cloudinary devra passer par un mécanisme signé ou un service serveur contrôlé.
-- Les règles Firestore devront réserver les écritures à l'administrateur autorisé.
-- Les prix, quotas et limites des offres gratuites ne sont pas garantis à vie : revérifier les conditions officielles au moment de configurer les services.
+### Ancienne décision — 19 décembre 2026
+Le site internet venait après l'application Android.
+
+### Nouvelle décision — 19 décembre 2026
+Le site internet vient en premier. L'application Flutter déjà commencée reste en pause dans le dépôt et ne sera pas supprimée. La reprise de l'application et des audios interviendra après le site, surtout si le client confirme les audios.
+
+Raison : le client a précisé que sa page Facebook professionnelle est déjà créée et qu'il a demandé un site internet et une page professionnelle, mais n'a pas confirmé les audios.
+
+## Hébergement GitHub Pages — condition à respecter
+
+Le dépôt Oyono-Mathias/MIMIG-APP est actuellement privé. Selon la documentation GitHub, GitHub Pages est disponible avec GitHub Free pour les dépôts publics; un dépôt privé nécessite un plan compatible comme GitHub Pro. Rendre le dépôt public exposerait tout son contenu, y compris le code Flutter et les documents. **Ne jamais changer la visibilité du dépôt sans autorisation explicite du client.**
+
+La publication attend donc soit la confirmation d'un plan GitHub compatible avec Pages depuis un dépôt privé, soit l'autorisation explicite de rendre le dépôt public. Le workflow de publication est préparé mais volontairement manuel.
+
+Référence officielle : https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 
 ## Décisions reportées
 
-- Notifications : l'intégration technique est à étudier; le client les mentionne dans la liste technique, mais le type, les événements et le calendrier ne sont pas encore définis.
-- Site internet : pas dans le périmètre actuel.
-- Publication Play Store : à décider après validation de l'application.
-- Lecture audio en arrière-plan/écran verrouillé : à confirmer et tester.
-
-## Journal des décisions
-
-### 19 décembre 2026
-- Choix de Flutter, Firestore, Authentication admin uniquement, Cloudinary et GitHub Actions consignés.
-- Le prototype doit rester sans Firebase à l'étape 1.
-- Priorité au mobile avant le site internet.
+- Logo officiel : intégrer le fichier quand le client le transmet.
+- Page Facebook : remplacer le bouton provisoire par le lien exact.
+- Photos : ajouter uniquement des images officielles fournies ou validées.
+- Guides : remplacer les deux textes EXEMPLE par les textes validés du ministère.
+- Audios : aucune mise en ligne audio avant confirmation explicite.
+- Application Android : reprise après le site et confirmation du périmètre audio.

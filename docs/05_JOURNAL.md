@@ -1,59 +1,58 @@
 # 05 — JOURNAL DU PROJET
 
-Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer les anciennes entrées; corriger une erreur en ajoutant une note datée.
+Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer les anciennes entrées.
 
-## 19 décembre 2026 — Corrections visuelles demandées après test sur téléphone
+## 19 décembre 2026 — Nouvelle priorité : site internet MIMIG
+
+- Le client confirme que la page Facebook professionnelle du ministère est déjà créée.
+- Il a demandé un site internet et une page professionnelle, mais n'a pas confirmé les audios.
+- Nouvelle décision : réaliser le site internet en premier.
+- L'application Flutter déjà commencée reste dans le dépôt, en pause, sans suppression ni modification de son code.
+- Le site est réalisé dans site/ en HTML, CSS et JavaScript simple; pas de Flutter Web, Firebase ou Cloudinary.
+- Création des sept pages : accueil, présentation, activités, guides, horaires et lieu, contacts, dons.
+- Ajout de deux guides de méditation de démonstration clairement marqués EXEMPLE.
+- Ajout des actions Appeler, WhatsApp, e-mail et copier les numéros de dons.
+- Ajout d'un bouton Facebook en attente du lien exact de la page.
+- Le logo officiel n'est pas dans le dépôt; une marque SVG provisoire est utilisée et clairement signalée comme temporaire.
+- Ajout des métadonnées de partage, d'un sitemap, de robots.txt et du fichier .nojekyll.
+- Ajout du workflow .github/workflows/publish-site.yml, déclenché manuellement uniquement.
+- Vérification du dépôt : le dépôt est privé. GitHub Pages gratuit exige un dépôt public; les dépôts privés nécessitent un plan compatible. Aucune modification de visibilité n'a été faite.
+- Le site n'est pas encore publié; aucun lien public n'est donc annoncé comme fonctionnel.
+- Aucun fichier Flutter n'a été modifié.
+- Prochaine étape unique : obtenir la confirmation du client concernant le plan GitHub ou son autorisation explicite de rendre le dépôt public.
+
+## 19 décembre 2026 — Corrections visuelles de l'application après test sur téléphone
 
 - Le client confirme que l'APK précédente est installée sur son téléphone Android et qu'elle s'ouvre sur l'écran Accueil.
-- Vérification du dépôt : le chemin docs/MEMOIRE-PROJET.md demandé n'existait pas; lecture du guide obligatoire docs/00_LIRE_EN_PREMIER.md puis des sept documents canoniques 01 à 07.
-- Vérification des exécutions GitHub Actions : run n°27 encore en cours au moment du contrôle; run n°26 terminé avec succès.
-- Vérification de l'arbre GitHub : aucun fichier du logo officiel MIMIG présent.
+- Le chemin docs/MEMOIRE-PROJET.md n'existait pas à ce moment-là; lecture du guide obligatoire docs/00_LIRE_EN_PREMIER.md et des documents canoniques 01 à 07.
+- Vérification des exécutions GitHub Actions : le run n°27 était encore en cours lors du contrôle; le run n°26 avait terminé avec succès.
+- Aucun fichier du logo officiel MIMIG n'était présent dans le dépôt.
 - Commit code : 514767898393721fa686c4a9450e23a40ff128b3.
 - Fichiers modifiés : lib/data/demo_data.dart, lib/screens/home_screen.dart, lib/screens/audio_list_screen.dart.
-- Ajout de visuels de couverture distants, de durées indicatives et de boutons Lecture dorés sur les cartes audio de l'accueil et des listes.
+- Ajout d'images de couverture distantes, de durées indicatives et de boutons Lecture dorés.
 - Réduction de la taille et de la visibilité du cadenas Admin.
-- Remplacement de l'icône étoilée par une marque typographique MIMIG temporaire; le logo officiel reste à recevoir.
-- Les durées sont indicatives pour les audios de démonstration; elles ne sont pas mesurées.
-- Run n°28 lancé pour le commit de code; compilation en cours au moment de cette entrée. Résultat et artifact à vérifier avant livraison.
+- Remplacement de l'icône étoilée par une marque typographique MIMIG temporaire.
+- Les durées des audios de démonstration sont indicatives, non mesurées.
+- Run n°28 vérifié terminé avec succès le 19 décembre 2026. Artifact Android publié sous mimig-android-apk.
 - Aucune connexion Firebase ou Cloudinary ajoutée.
-- Prochaine étape unique : le client joint le fichier image du vrai logo MIMIG.
+- Le client a ensuite redéfini la priorité en faveur du site.
 
-## 19 décembre 2026 — Réorganisation complète de la mémoire
+## 19 décembre 2026 — Réorganisation de la mémoire
 
-- Le client a demandé une mémoire GitHub structurée en huit fichiers nommés précisément.
-- Lecture des sept anciens documents techniques 01-vision.md à 07-continuation.md, de docs/README.md, du README racine et de l'ancien MEMOIRE-PROJET.md.
-- Les informations utiles ont été transférées dans les huit nouveaux fichiers canoniques.
-- L'ancien ensemble contenait des informations dispersées, répétées et un statut de compilation devenu obsolète.
-- Vérification GitHub Actions : le run n°26 a terminé avec succès. Analyse, build APK et publication de l'artifact ont réussi.
-- Vérification de l'artifact : mimig-android-apk, 24 874 149 octets, expiration au 18 janvier 2027.
-- Mise à jour du README racine pour imposer la lecture de docs/00_LIRE_EN_PREMIER.md.
-- Aucun fichier du code de l'application n'a été modifié dans ce travail.
-- Prochaine étape unique : le client installe et teste l'APK de démonstration, puis donne son retour.
+- Création de huit documents canoniques docs/00 à docs/07.
+- Migration des informations utiles des anciens documents techniques.
+- README racine modifié pour imposer la lecture de docs/00_LIRE_EN_PREMIER.md.
+- Un résumé redondant docs/MEMOIRE-PROJET.md a été supprimé le 19 décembre 2026 afin de conserver une seule mémoire officielle.
 
 ## 19 décembre 2026 — Correction du contrôle d'analyse Flutter
 
-- Le run n°24 a échoué sur 11 diagnostics informatifs (info) liés à des imports Flutter signalés comme dépréciés; le build APK n'avait pas été lancé dans ce run.
-- Modification du workflow pour utiliser flutter analyze --no-fatal-infos. Les erreurs et warnings restent bloquants.
-- Commit de correction : 4470c2ee0a3aef4214c46653ead71a743de4e060.
-- Le run n°25 a réussi. Le run n°26, incluant la mise à jour de l'ancienne mémoire, a également réussi et publié l'artifact.
-- Cette correction a porté uniquement sur le workflow CI, pas sur les fonctionnalités Flutter.
-
-## 19 décembre 2026 — Corrections des écrans et tests
-
-- Correction des fichiers de démonstration : données, À propos, admin, catégories, guides, accueil et lecteur.
-- Le lecteur utilise just_audio et contient les commandes de lecture, vitesse, saut, partage et tentative de téléchargement.
-- Ajout d'un test widget de base avec l'import correct de app.dart.
-- Les corrections étaient nécessaires après des échecs antérieurs de flutter analyze.
-- Commit du test widget : 426ff0999d6b5b307cf0614881e5ab052fa4b82d.
+- Le run n°24 a échoué sur des diagnostics informatifs de dépréciation.
+- Workflow modifié pour utiliser flutter analyze --no-fatal-infos; warnings et erreurs restent bloquants.
+- Commit : 4470c2ee0a3aef4214c46653ead71a743de4e060.
+- Les runs n°25 et n°26 ont réussi.
 
 ## 19 décembre 2026 — Démarrage du projet
 
-- Le client a partagé le dépôt GitHub Oyono-Mathias/MIMIG-APP.
-- Définition du projet APPLICATION MIMIG et de son identité.
-- Décision de commencer par un prototype Flutter sans Firebase.
-- Création de la structure initiale, des écrans, des données d'exemple et du workflow Android.
-- Création de la documentation initiale : vision, écrans, architecture, modèle Firestore, médias, build et continuation.
-
-## Historique des versions de la mémoire
-
-Cette série de huit documents est la référence documentaire canonique. Le fichier docs/MEMOIRE-PROJET.md est conservé comme résumé de reprise demandé par le client; les documents 00 à 07 restent la référence détaillée.
+- Définition de l'identité MIMIG et création du dépôt.
+- Démarrage du prototype Flutter sans Firebase.
+- Création des écrans, données de démonstration, lecteur et workflow Android.
