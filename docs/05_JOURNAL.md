@@ -1,3 +1,13 @@
+# 19 décembre 2026 — Confirmation Android et ajustements finaux
+
+- Le client confirme explicitement que le site GitHub Pages s'ouvre et s'affiche bien sur son téléphone Android.
+- La maquette et le logo officiel ont été transmis dans la conversation.
+- Ajustements finaux : logo affiché en entier (pas de masque circulaire), cartes d'activités plus lisibles sur téléphone, zones tactiles renforcées et images Unsplash redimensionnées/compressées par le CDN.
+- La page d'accueil reste Android-first/mobile-first; les quatre activités, dont Communion Fraternelle, sont présentes.
+- Les photos utilisées sont des exemples libres sous licence Unsplash, à remplacer par les vraies photos du ministère.
+- Le titre, la description et le logo officiel sont configurés dans les métadonnées de partage. Le partage réel dans WhatsApp reste à tester.
+- Prochaine étape unique : recevoir les vraies photos, l'URL Facebook exacte, les vrais textes des guides et l'adresse précise à Bangui.
+
 # 19 décembre 2026 — Publication de la refonte de l'accueil
 
 - Le workflow `Publish MIMIG website`, run 50491107608, s'est terminé avec le statut `completed / success`.

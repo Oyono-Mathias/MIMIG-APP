@@ -114,3 +114,17 @@ Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-git
 - Toutes les étapes du job `deploy` sont en succès, y compris `Publier le site`.
 - Le workflow `.github/workflows/publish-site.yml` déclenche désormais la publication à chaque push sur `main`, ainsi qu'à la demande via `workflow_dispatch`.
 - La vérification par navigateur externe reste indisponible dans l'environnement de l'assistant. Le client doit confirmer l'affichage de la nouvelle version sur son Android.
+
+
+## État technique courant — 19 décembre 2026 (remplace les anciennes notes provisoires ci-dessus)
+
+- Le logo officiel est maintenant présent sous `site/assets/logo-mimig-officiel.webp`. Il est utilisé dans l'en-tête, le pied de page et comme favicon. Le CSS ne doit pas lui appliquer de recadrage circulaire.
+- L'accueil `site/index.html` suit la maquette MIMIG et vise d'abord les téléphones Android : lecture verticale, menu tactile, cartes d'activités lisibles, livres de démonstration, horaires et bouton WhatsApp flottant.
+- Le CSS ajoute des ajustements Android : logo entier, zones tactiles confortables, une colonne de cartes sur les écrans étroits et typographie agrandie.
+- Les images d'activités et de bannière utilisent les URLs Unsplash référencées dans `site/PHOTOS-DEMO.md`, avec des paramètres CDN de largeur et qualité réduites. Ce sont des photos d'exemple, pas les photos du client.
+- Les autres pages conservent le logo officiel et le bouton WhatsApp flottant.
+- Le partage Open Graph de la page d'accueil utilise le titre, la description et le logo officiel. Le test réel de l'aperçu dans WhatsApp n'est pas encore effectué.
+- GitHub Actions publie automatiquement chaque push sur `main`; le dernier commit de site/documentation déclenchera un nouveau déploiement.
+- Le client confirme que la version précédente du site s'ouvre sur son téléphone Android; après le nouveau déploiement, il doit simplement actualiser la page pour contrôler les derniers ajustements.
+- Éléments en attente : photos réelles, URL Facebook exacte, vrais textes des guides et adresse précise à Bangui.
+- Flutter reste en pause; aucun fichier Flutter n'a été modifié.

@@ -10,7 +10,7 @@ Ce fichier conserve les décisions et leurs changements. Ne pas effacer les anci
 | Site en HTML, CSS et JavaScript simple | Chargement rapide avec connexion faible, lecture confortable des textes, partage social simple. | Confirmée |
 | Site mobile d'abord | Le public doit pouvoir consulter facilement depuis un téléphone. | Confirmée |
 | Application Flutter conservée en pause | Ne pas perdre le travail déjà commencé; la terminer après le site si les audios sont confirmés. | Confirmée |
-| GitHub Pages comme hébergement | Publication statique gratuite souhaitée par le client; activation effectuée par le propriétaire et déploiement réussi le 19 décembre 2026. | Déployé; ouverture publique à confirmer depuis un navigateur externe |
+| GitHub Pages comme hébergement | Publication statique gratuite souhaitée par le client; activation effectuée par le propriétaire et déploiement réussi le 19 décembre 2026. | Déployé et affiché avec succès sur le téléphone Android du client (confirmation du 19 décembre 2026) |
 | Aucun Firebase ni Cloudinary sur le site | Le site de départ est statique et n'a pas besoin de ces services. | Confirmée |
 | Palette noir, blanc et doré | Respecter l'identité MIMIG. | Confirmée |
 | Une seule mémoire officielle : docs/00 à docs/07 | Éviter des résumés contradictoires et les doublons. | Confirmée |
@@ -37,9 +37,9 @@ Référence officielle : https://docs.github.com/en/pages/getting-started-with-g
 
 ## Décisions reportées
 
-- Logo officiel : intégrer le fichier quand le client le transmet.
+- Logo officiel : reçu et intégré dans l'en-tête, le pied de page et l'icône du site.
 - Page Facebook : remplacer le bouton provisoire par le lien exact.
-- Photos : ajouter uniquement des images officielles fournies ou validées.
+- Photos : les photos Unsplash de démonstration restent temporaires; les remplacer par les photos réelles du ministère.
 - Guides : remplacer les deux textes EXEMPLE par les textes validés du ministère.
 - Audios : aucune mise en ligne audio avant confirmation explicite.
 - Application Android : reprise après le site et confirmation du périmètre audio.
@@ -60,3 +60,12 @@ Référence officielle : https://docs.github.com/en/pages/getting-started-with-g
 ## Publication du nouvel accueil — 19 décembre 2026
 
 Le workflow GitHub Pages a été ajusté pour lancer une publication sur chaque mise à jour de la branche main. Cela évite de manquer une modification du site lorsqu'un commit contient aussi des fichiers de documentation.
+
+
+## 19 décembre 2026 — Validation Android et finition mobile
+
+- Le client confirme que le site s'ouvre et s'affiche sur son téléphone Android.
+- La maquette fournie sert de référence pour l'accueil.
+- Le logo officiel transmis par le client est intégré et doit rester entier, sans découpe ni déformation.
+- Les photos actuelles sont des images d'exemple Unsplash, libres d'utilisation sous la licence Unsplash; elles ne représentent pas les photos du ministère et seront remplacées par les vraies photos.
+- La prochaine étape consiste à recevoir les éléments officiels manquants regroupés : photos, lien Facebook exact, textes des guides et adresse précise à Bangui.
