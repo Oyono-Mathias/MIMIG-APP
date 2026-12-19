@@ -1,0 +1,2 @@
+import 'package:flutter/material.dart';
+class GuidesScreen extends StatelessWidget{const GuidesScreen({super.key});@override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('Guides de méditation')),body:ListView(children:const [ListTile(title:Text('Demeurer dans la présence de Dieu'),subtitle:Text('Décembre 2026'),onTap:null),ListTile(title:Text('La foi qui persévère'),subtitle:Text('Novembre 2026'),onTap:null)]));}}
