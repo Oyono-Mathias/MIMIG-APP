@@ -1,0 +1,2 @@
+# Modèle Firestore prévu (étape 2)
+Collection audios/{id}: title, categoryId, description, speaker, audioUrl, imageUrl, durationSeconds, published, createdAt, updatedAt. categories/{id}: name, sortOrder, active. meditationGuides/{id}: title, month, body, published, createdAt, updatedAt. Lecture publique limitée aux contenus publiés; écritures réservées à l'UID admin. Pas de comptes utilisateurs publics.
