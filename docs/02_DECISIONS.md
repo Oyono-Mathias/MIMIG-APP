@@ -97,3 +97,8 @@ Le propriétaire valide le plan de l'espace client et demande un déroulement en
 Condition impérative : solution gratuite sans carte bancaire pour signer de façon sécurisée les uploads Cloudinary. Ne pas utiliser un preset Cloudinary non signé comme protection d'un espace réservé à l'administrateur : le nom du preset peut être découvert et réutilisé par des tiers. Piste à vérifier avant codage : Cloudflare Workers sur offre gratuite sans carte, avec vérification du jeton Firebase et secret Cloudinary conservé dans les secrets du Worker. Si une carte est nécessaire, arrêter et informer le propriétaire avant tout code.
 
 Le propriétaire demande maintenant uniquement les instructions Firebase, bouton par bouton : activer E-mail/Mot de passe sans formulaire d'inscription publique, puis créer Firestore. Le plan est validé; aucun développement n'est encore autorisé avant son retour sur l'étape Firebase.
+
+
+## 19 décembre 2026 — Administrateur de test
+
+Le seul administrateur autorisé pendant les tests est `oyonomathias@gmail.com`. `mimigmission@gmail.com` n'est pas autorisé. Lorsque le client confirmera son adresse, elle remplacera l'adresse de test, qui sera retirée; le client deviendra l'unique administrateur. L'espace client vérifie l'e-mail après Firebase Authentication et déconnecte tout autre compte, même avec un mot de passe valide. Ce contrôle navigateur ne remplace pas les règles Firestore côté serveur, obligatoires avant les données.

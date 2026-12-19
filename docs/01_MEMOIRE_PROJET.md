@@ -66,3 +66,8 @@ Restent à recevoir : photos réelles du ministère, URL Facebook exacte, vrais 
 Le client a demandé trois corrections limitées : les icônes rondes des quatre activités ne doivent plus masquer la première lettre des titres; les logos de l'en-tête et du pied de page sont affichés dans un cercle à fine bordure dorée pour masquer les coins blancs du fichier source sans déformer le logo; le pied de page réserve une marge inférieure suffisante pour que le bouton WhatsApp flottant ne masque aucun texte ni lien.
 
 Les éléments toujours manquants sont les vraies photos du ministère, l'URL exacte de Facebook, les vrais textes des guides et l'adresse précise à Bangui. La seule prochaine étape après publication est d'envoyer le lien du site au client.
+
+
+## Espace client — administrateur de test (19 décembre 2026)
+
+Administrateur de test autorisé : `oyonomathias@gmail.com`. Aucun autre e-mail n'est autorisé actuellement; `mimigmission@gmail.com` n'est pas autorisé. Quand le client confirmera son adresse, elle remplacera celle de test, qui sera retirée; le client deviendra l'unique administrateur. Première interface ajoutée : `site/espace-client.html`, `site/client.css`, `site/client.js`; connexion Firebase Auth, contrôle exact de l'e-mail, déconnexion des autres comptes, récupération du mot de passe et trois boutons Ajouter un guide/annonce/photo. Les formulaires ne sont pas encore actifs. Clé API Web Firebase manquante : ne pas l'inventer; le propriétaire la récupère dans Paramètres du projet > Général > application Web > Config. Les règles Firestore strictes doivent être installées avant tout branchement de données. Aucun mot de passe demandé ni enregistré.
