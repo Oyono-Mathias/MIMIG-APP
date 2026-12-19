@@ -1,3 +1,8 @@
+
+
+## 19 décembre 2026 — Compte Cloudflare et premier code Worker
+
+Le propriétaire a créé son compte Cloudflare avec `oyonomathias@gmail.com`; aucun moyen de paiement demandé. Le fichier `worker/mimig-photo-signature.js` est ajouté au dépôt. Il vérifie cryptographiquement le Firebase ID token avec les clés publiques Firebase, valide projet/issuer/expiration et exige l'e-mail administrateur exact. Il refuse les origines autres que `https://oyono-mathias.github.io`, n'autorise que POST/OPTIONS, et signe uniquement le dossier fixe `mimig/photos`. Le code est prêt à copier, mais le Worker n'est pas encore déployé. Ne pas ajouter de secret au dépôt.
 # 02 — DÉCISIONS ET RAISONS
 
 Ce fichier conserve les décisions et leurs changements. Ne pas effacer les anciennes décisions : ajouter une entrée datée et expliquer le changement.
