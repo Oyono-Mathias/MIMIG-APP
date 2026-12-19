@@ -91,3 +91,10 @@ La configuration Web complète fournie par le propriétaire est intégrée dans 
 ## Correctif Firebase non bloquant — 19 décembre 2026
 
 Le code des deux pages a été inspecté. L'accueil est statique et ne dépend pas de Firebase. Dans l'espace client, les imports Firebase statiques pouvaient arrêter tout le module si le CDN ne répondait pas. Ils sont remplacés par des imports dynamiques protégés par try/catch : le formulaire HTML reste visible et un message français indique l'indisponibilité. Les ressources de l'accueil sont versionnées pour éviter un cache Android ancien. Configuration vérifiée : projectId exact `studio-7350049333-61c31`, authDomain `studio-7350049333-61c31.firebaseapp.com`, storageBucket `studio-7350049333-61c31.firebasestorage.app`, sender ID `401053589774`, app ID `1:401053589774:web:72c079db32e61f2f76f75f`. Le test visuel Android reste indispensable.
+
+
+## Test automatique du site publié — 19 décembre 2026
+
+Le workflow GitHub Pages a été renforcé : après le déploiement, un second job ouvre réellement les URL publiques avec Chromium/Playwright en format mobile (393 px) et ordinateur. Il vérifie le code HTTP, le contenu visible, le titre H1, l'absence d'erreur JavaScript non interceptée, l'absence de débordement horizontal, la section Activités et les champs du formulaire de l'espace client. En cas d'échec, le workflow devient rouge et conserve captures d'écran ainsi qu'un fichier JSON dans l'artifact mimig-site-smoke-test (14 jours). Il s'agit d'une simulation de navigateur mobile, pas d'un vrai téléphone Android ni d'un test sur le réseau MTN.
+
+Fichier du test : tests/site-smoke-test.cjs. L'espace client utilise aussi des URL versionnées pour ses CSS et JavaScript afin de réduire les problèmes de cache. Le run précédent 50513999308 avait uniquement confirmé le déploiement, pas le rendu dans un navigateur.

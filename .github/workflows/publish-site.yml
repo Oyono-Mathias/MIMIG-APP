@@ -35,3 +35,31 @@ jobs:
       - name: Publier le site
         id: deployment
         uses: actions/deploy-pages@v4
+
+  test-publication:
+    name: Tester le site publié sur écran mobile et ordinateur
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Ouvrir et contrôler les pages publiées
+        env:
+          SITE_URL: https://oyono-mathias.github.io/MIMIG-APP/
+        run: node tests/site-smoke-test.cjs
+      - name: Joindre les captures et diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mimig-site-smoke-test
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -179,3 +179,15 @@ Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer
 ## 19 décembre 2026 — Branchement Firebase Auth
 
 Le propriétaire a envoyé la configuration complète Firebase Web et confirmé la création du compte `oyonomathias@gmail.com` dans Authentication > Users. Configuration intégrée dans `site/client.js` avec le project ID `studio-7350049333-61c31`. L'authentification e-mail/mot de passe, l'autorisation de l'adresse de test, la déconnexion automatique des autres e-mails, la récupération du mot de passe et la déconnexion manuelle sont actives dans le code. Publication Pages déclenchée par le commit; résultat à contrôler dans Actions. Les trois formulaires restent inactifs; Firestore rules restent à sécuriser avant les données.
+
+
+# 19 décembre 2026 — Ajout du test navigateur automatique après publication
+
+- Constat : le workflow Pages précédent se terminait en succès après le déploiement, sans ouvrir le site dans un navigateur. Cela ne prouvait pas que l'utilisateur voyait une page correcte.
+- Ajout d'un job test-publication dépendant du job de déploiement dans .github/workflows/publish-site.yml.
+- Ajout de tests/site-smoke-test.cjs basé sur Playwright/Chromium : accueil et espace client, en tailles mobile (393 px) et ordinateur.
+- Contrôles : HTTP réussi, corps visible et non vide, H1 présent, pas d'erreur JavaScript non interceptée, pas de débordement horizontal, section Activités visible, formulaire et champs de connexion visibles.
+- Les captures PNG et resultats.json sont conservés comme artifact mimig-site-smoke-test pendant 14 jours, même en cas d'échec.
+- Ajout de paramètres de version sur CSS/JS de l'espace client pour contourner le cache navigateur.
+- Ce test simule une fenêtre mobile Chromium; il ne certifie pas un vrai appareil Android, le navigateur exact du client ou le réseau MTN.
+- Le nouveau run doit être examiné avant de conclure. Le workflow précédent 50513999308 était vert uniquement pour la publication, sans contrôle du rendu.

@@ -236,3 +236,14 @@ Le plan est validé. Le propriétaire configure lui-même Firebase depuis Androi
 ## Configuration Firebase Web utilisée par l'espace client
 
 `site/client.js` initialise Firebase avec les valeurs de configuration Web communiquées par le propriétaire : `projectId: studio-7350049333-61c31`, `authDomain: studio-7350049333-61c31.firebaseapp.com`, `storageBucket: studio-7350049333-61c31.firebasestorage.app`, `messagingSenderId: 401053589774`, `appId: 1:401053589774:web:72c079db32e61f2f76f75f`. La clé API Web est intégrée au JavaScript client, où Firebase la destine à l'identification du projet; elle ne doit pas être considérée comme un secret d'accès aux données. Protéger le projet avec des règles Firestore, restrictions de clé API si approprié, et autorisations Firebase Auth. Compte admin de test : `oyonomathias@gmail.com`. Mot de passe conservé exclusivement par le propriétaire.
+
+
+## Contrôle qualité navigateur après chaque publication — 19 décembre 2026
+
+Le workflow .github/workflows/publish-site.yml comprend maintenant deux jobs :
+1. deploy publie le dossier site/ sur GitHub Pages.
+2. test-publication attend le succès de deploy, puis utilise Playwright avec Chromium pour ouvrir l'accueil et espace-client.html en affichage mobile 393×915 et ordinateur 1365×900.
+
+Le script tests/site-smoke-test.cjs vérifie HTTP, titre, corps visible/non vide, H1, erreurs JavaScript de page, absence de débordement horizontal, section Activités et formulaire de connexion. Les captures d'écran et resultats.json sont téléversés dans l'artifact mimig-site-smoke-test pour 14 jours, y compris quand le test échoue. Une coche verte globale exige désormais que publication ET test navigateur réussissent. Cette émulation Chromium ne garantit pas le comportement sur chaque téléphone Android, ni le cache ou le réseau opérateur; le test réel reste nécessaire.
+
+La page site/espace-client.html utilise des paramètres de version sur styles.css, client.css et client.js pour éviter de réutiliser les anciens fichiers en cache. Le Project ID Firebase correct fourni par le propriétaire est studio-7350049333-61c31 (attention aux anciennes mentions erronées sans le troisième chiffre 3).
