@@ -17,8 +17,8 @@
 15. Site : HTML, CSS et JavaScript simple; pas de Flutter Web.
 16. Ne pas brancher Firebase ou Cloudinary au site.
 17. Ne pas modifier le code Flutter pendant le chantier du site.
-18. Ne jamais rendre le dépôt public sans autorisation explicite : cela expose aussi son code Flutter et ses documents.
-19. Ne jamais placer de mot de passe, clé privée ou secret dans le dépôt.
+18. Le dépôt MIMIG-APP est public par décision explicite du client pour tester GitHub Pages gratuitement; ne jamais changer de nouveau sa visibilité sans accord. Le site gratuit sera coupé si le dépôt redevient privé.
+19. Ne jamais placer de mot de passe, clé privée, jeton d'accès ou autre secret dans le dépôt public.
 20. Ne pas inventer le logo, le lien Facebook, les photos, les guides officiels ou l'adresse précise. Utiliser des placeholders clairement identifiés.
 21. Garder un seul ensemble de mémoire officielle : docs/00 à docs/07. Ne pas recréer un résumé parallèle.
 22. Ajouter les nouvelles entrées en haut du journal sans effacer l'historique.
