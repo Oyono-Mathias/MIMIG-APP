@@ -1,5 +1,12 @@
 
 
+## 19 décembre 2026 — Déploiement Worker via Cloudflare Workers Builds
+
+Le propriétaire confirme que le Worker `mimig-photo-signature` existe déjà et possède l'adresse `https://mimig-photo-signature.oyonomathias.workers.dev`. Comme l'édition manuelle du code est difficile depuis Android, la méthode précédente de copier-coller dans Cloudflare est remplacée par la connexion du dépôt GitHub via Workers Builds.
+
+Décision technique : ajouter `wrangler.toml` à la racine, avec `name = "mimig-photo-signature"` et `main = "worker/mimig-photo-signature.js"`. Les paramètres Workers Builds seront : Build command vide, Deploy command `npx wrangler deploy`, Root directory vide (racine `/`). Aucun secret ou variable runtime dans GitHub. Les secrets seront ajoutés directement dans Cloudflare après connexion.
+
+
 ## 19 décembre 2026 — Compte Cloudflare et premier code Worker
 
 Le propriétaire a créé son compte Cloudflare avec `oyonomathias@gmail.com`; aucun moyen de paiement demandé. Le fichier `worker/mimig-photo-signature.js` est ajouté au dépôt. Il vérifie cryptographiquement le Firebase ID token avec les clés publiques Firebase, valide projet/issuer/expiration et exige l'e-mail administrateur exact. Il refuse les origines autres que `https://oyono-mathias.github.io`, n'autorise que POST/OPTIONS, et signe uniquement le dossier fixe `mimig/photos`. Le code est prêt à copier, mais le Worker n'est pas encore déployé. Ne pas ajouter de secret au dépôt.
