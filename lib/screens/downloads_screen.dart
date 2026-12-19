@@ -1,0 +1,2 @@
+import 'package:flutter/material.dart';
+class DownloadsScreen extends StatelessWidget{const DownloadsScreen({super.key});@override Widget build(BuildContext c)=>Scaffold(appBar:AppBar(title:const Text('Téléchargés')),body:const Center(child:Column(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.download_done,size:54,color:Color(0xFFD4AF37)),Text('Vos audios téléchargés apparaîtront ici.'),Text('Les fichiers sont stockés sur cet appareil.')])));}
