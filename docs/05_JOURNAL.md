@@ -1,3 +1,12 @@
+# 19 décembre 2026 — Validation complète des annonces et préparation Photos
+
+- Le propriétaire confirme le test complet sur son téléphone Android : brouillon privé; annonce publiée visible sur l'accueil dès que sa date de début est arrivée; suppression des annonces de test; section Annonces disparue lorsque plus aucune annonce active n'existe.
+- Le module Annonces est validé en conditions réelles. Les guides restent validés. Ne pas modifier ces deux modules pendant le chantier Photos.
+- Début de préparation du troisième formulaire Photos, sans code ajouté : sélection d'une photo du téléphone, titre, description facultative, catégorie, brouillon/publication, liste Mes photos, galerie publique limitée aux publications, réduction automatique des images.
+- Sécurité imposée : seul `oyonomathias@gmail.com` peut téléverser; Cloudinary cloud name `dk3gqt62e`; secret Cloudinary jamais demandé, jamais placé dans GitHub ni dans la conversation. Piste retenue à vérifier : Cloudflare Worker gratuit validant le jeton Firebase Auth et l'e-mail avant de signer l'upload.
+- Aucun changement aux guides, annonces, règles Firestore, ni code Flutter.
+- Étape unique : le propriétaire crée un compte Cloudflare sur https://dash.cloudflare.com/sign-up, plan Free seulement; arrêt immédiat si une carte bancaire est demandée. Aucun Worker ni secret à créer pour le moment.
+
 # 19 décembre 2026 — Première intégration de la gestion des guides
 
 - Le propriétaire confirme explicitement que les règles Firestore sont publiées.
