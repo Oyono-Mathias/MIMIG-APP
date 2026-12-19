@@ -19,3 +19,45 @@ body{overflow-x:hidden;background:#fbfaf7}.site-header{background:#080808;positi
 .home-activities{max-width:1100px;margin:auto;padding:38px 14px 46px}.home-section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:17px}.home-section-head .eyebrow,.home-guides .eyebrow,.home-schedule .eyebrow{color:#a78334}.home-section-head h2,.home-guides h2,.home-schedule h2{font:2rem/1.1 Georgia,serif;margin:5px 0}.home-section-head>a{color:#866824;text-decoration:none}.home-activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-activity-card{position:relative;min-width:0;overflow:hidden;background:#fff;border:1px solid #e7e1d4;border-radius:14px;text-decoration:none;box-shadow:0 4px 16px #00000012}.home-activity-card img{display:block;width:100%;height:112px;object-fit:cover;background:#29231a}.home-activity-card>div{padding:15px 11px 12px}.home-activity-card h3{font:1.02rem/1.2 Georgia,serif;margin:0 0 5px;color:#171717}.home-activity-card p{font-size:.81rem;line-height:1.4;color:#4b4842;margin:0 0 5px}.home-activity-card b{font-size:.79rem;color:#89671f}.activity-symbol{position:absolute;top:91px;left:10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f1d98d;color:#211a0b;border:2px solid white;font-size:1.2rem}
 .home-guides{background:#090909;color:white;text-align:center;padding:39px 14px 34px}.home-guides h2{font-size:1.9rem}.home-guides p{color:#ddd;font-size:.9rem}.guides-inner{max-width:850px;margin:auto}.book-row{display:flex;justify-content:center;gap:9px;margin:22px auto 18px}.book{width:30%;max-width:190px;min-height:176px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:3px double #b28d3e;box-shadow:5px 7px 13px #0009}.book-dark{background:linear-gradient(145deg,#292217,#050505);color:#f2d17a}.book-light{background:linear-gradient(145deg,#fff,#e9e2d4);color:#75561b}.book small{font-size:.42rem;letter-spacing:.1em}.book strong{font:2rem Georgia,serif}.book b{font:1rem/1.15 Georgia,serif}.book span{font-size:1.35rem}.guides-button{width:min(100%,440px);min-height:48px}.home-guides .guide-demo-note{font-size:.72rem;color:#aaa}.home-schedule{padding:34px 15px 27px;background:#fbfaf7}.schedule-inner{max-width:700px;margin:auto}.home-schedule h2{margin:5px 0 16px}.time-card{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:9px;padding:11px 10px;background:#fff;border:1px solid #e8e1d3;border-radius:12px;margin:7px 0}.time-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#151515;color:#e9cb7a;font-size:1.4rem}.time-card b,.time-card small{display:block}.time-card small{font-size:.72rem;color:#6c675d}.time-card>strong{font-size:.75rem;background:#e7c56e;color:#211a0b;border-radius:8px;padding:7px 8px;white-space:nowrap}.location-bar{display:flex;align-items:center;gap:9px;padding:12px 10px;margin-top:10px;background:#f4e7c7;border:1px solid #e3d1a7;border-radius:12px;text-decoration:none}.location-bar>span{font-size:1.5rem;color:#805e1c}.location-bar div{flex:1;min-width:0}.location-bar b,.location-bar small{display:block}.location-bar b{font-size:.8rem}.location-bar small{font-size:.7rem;color:#61563f}.location-bar>strong{font-size:1.3rem}.home-footer{background:#080808;color:white;text-align:center;padding:28px 16px 24px}.home-footer>img{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:50%}.home-footer h2{font:1.5rem Georgia,serif;letter-spacing:.2em;margin:6px 0}.home-footer p{font-size:.82rem;color:#ddd;max-width:320px;margin:4px auto 14px}.home-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:14px auto}.home-footer nav a{color:#e7cd89;font-size:.82rem;text-decoration:none}.home-footer small{display:block;color:#aaa;font-size:.7rem;margin:4px}.whatsapp-float{position:fixed;z-index:40;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:#d4ad4f;color:#17130a;text-decoration:none;font-weight:850;padding:12px 16px;min-height:50px;border-radius:99px;box-shadow:0 6px 22px #0005;border:1px solid #f5df9c}
 @media(max-width:370px){.home-activity-grid{grid-template-columns:1fr}.home-activity-card{display:grid;grid-template-columns:38% 1fr;min-height:124px}.home-activity-card img{height:100%;min-height:124px}.activity-symbol{top:9px;left:calc(38% - 18px)}.home-activity-card>div{padding:12px 10px}.book{min-height:150px}}
+
+
+/* Ajustements finaux Android-first : logo entier, lecture et toucher faciles */
+.brand img{width:54px;height:54px;object-fit:contain;border-radius:0;background:transparent;flex:none}
+.home-footer>img{width:88px;height:88px;object-fit:contain;border-radius:0;background:transparent}
+.menu-toggle,.button,.whatsapp-float{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.menu-toggle{min-width:96px;font-size:.95rem}
+.main-nav a{min-height:48px;display:flex;align-items:center}
+.home-activity-card{min-width:0}
+.home-activity-card img{height:126px}
+.home-activity-card h3{font-size:1.08rem}
+.home-activity-card p{font-size:.9rem;line-height:1.45}
+.home-activity-card b{font-size:.86rem}
+.time-card{min-height:66px}
+.time-card>strong{font-size:.84rem;padding:8px 10px}
+.whatsapp-float{min-height:54px;padding:13px 18px;bottom:max(14px,env(safe-area-inset-bottom));right:14px}
+@media(max-width:580px){
+  .header-inner{gap:8px}
+  .brand{gap:8px}
+  .brand img{width:52px;height:52px}
+  .brand small{max-width:190px;font-size:.58rem}
+  .home-hero{min-height:650px;background-position:center;background-size:cover}
+  .hero-inner{padding:38px 16px 28px}
+  .home-hero h1{font-size:clamp(2rem,8vw,2.6rem)}
+  .home-activity-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .home-activity-card{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:stretch;min-height:136px}
+  .home-activity-card img{height:100%;min-height:136px;object-fit:cover}
+  .home-activity-card>div{padding:14px 12px}
+  .activity-symbol{top:12px;left:calc(36% - 18px)}
+  .home-activity-card h3{font-size:1.05rem}
+  .home-activity-card p{font-size:.88rem}
+  .book{min-height:166px}
+  .home-schedule{padding-left:14px;padding-right:14px}
+  .time-card{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:11px 9px}
+  .time-card>strong{font-size:.78rem;white-space:nowrap}
+  .home-footer>img{width:84px;height:84px}
+}
+@media(max-width:350px){
+  .brand small{max-width:150px}
+  .time-card{grid-template-columns:36px minmax(0,1fr)}
+  .time-card>strong{grid-column:2;justify-self:start}
+}
