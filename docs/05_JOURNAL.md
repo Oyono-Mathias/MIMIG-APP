@@ -2,7 +2,20 @@
 
 Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer les anciennes entrées.
 
-## 19 décembre 2026 — Dépôt public et activation Pages bloquée par les permissions
+## 19 décembre 2026 — Déploiement GitHub Pages réussi, vérification externe en attente
+
+- Le client confirme avoir sélectionné Settings > Pages > Build and deployment > Source > GitHub Actions; GitHub a affiché « GitHub Pages source saved ».
+- Relance de la tentative 2 du workflow run 50488350053.
+- Statut final GitHub Actions : completed / success. Les étapes de configuration, préparation de l'artifact et publication ont réussi.
+- Le journal d'action indique « Created deployment » puis « Reported success! »; URL de destination déclarée : https://oyono-mathias.github.io/MIMIG-APP/.
+- L'artifact github-pages.zip a été créé et envoyé; seul le dossier site/ est publié.
+- Essai d'ouverture avec l'outil web : « URL is not accessible via this tool ». Le conteneur de test ne résout pas le domaine non plus. Cette limitation ne démontre pas que le site est hors ligne; elle empêche de certifier une réponse HTTP et l'affichage réel.
+- Le lien n'est donc pas présenté comme vérifié à ce stade.
+- Aucun code Flutter modifié. Le dépôt public reste l'unique dépôt; aucun secret ne doit y être ajouté.
+- Éléments encore attendus : vrai logo, photos, lien Facebook exact, vrais guides, adresse précise à Bangui.
+- Prochaine étape unique : le client teste l'adresse sur son téléphone et confirme l'affichage, ou transmet l'erreur exacte.
+
+## 19 décembre 2026 — Première tentative de publication bloquée (historique)
 
 - Le client a lui-même rendu public le dépôt unique Oyono-Mathias/MIMIG-APP pour tester gratuitement GitHub Pages; aucun nouveau dépôt ne doit être créé.
 - Le client sait que si le dépôt redevient privé, le site gratuit sera coupé.

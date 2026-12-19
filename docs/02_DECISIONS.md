@@ -10,7 +10,7 @@ Ce fichier conserve les décisions et leurs changements. Ne pas effacer les anci
 | Site en HTML, CSS et JavaScript simple | Chargement rapide avec connexion faible, lecture confortable des textes, partage social simple. | Confirmée |
 | Site mobile d'abord | Le public doit pouvoir consulter facilement depuis un téléphone. | Confirmée |
 | Application Flutter conservée en pause | Ne pas perdre le travail déjà commencé; la terminer après le site si les audios sont confirmés. | Confirmée |
-| GitHub Pages comme hébergement visé | Publication statique gratuite souhaitée par le client. | Choix confirmé, éligibilité et activation à régler |
+| GitHub Pages comme hébergement | Publication statique gratuite souhaitée par le client; activation effectuée par le propriétaire et déploiement réussi le 19 décembre 2026. | Déployé; ouverture publique à confirmer depuis un navigateur externe |
 | Aucun Firebase ni Cloudinary sur le site | Le site de départ est statique et n'a pas besoin de ces services. | Confirmée |
 | Palette noir, blanc et doré | Respecter l'identité MIMIG. | Confirmée |
 | Une seule mémoire officielle : docs/00 à docs/07 | Éviter des résumés contradictoires et les doublons. | Confirmée |

@@ -20,15 +20,15 @@ L'application Flutter reste en pause, conservée dans le dépôt. Aucun code Flu
 - Sitemap, robots.txt et .nojekyll.
 - Pas de Firebase, Cloudinary ni Flutter Web.
 
-## Publication GitHub Pages — BLOQUÉE AVANT ACTIVATION
+## Publication GitHub Pages — DÉPLOIEMENT RÉUSSI, URL EXTERNE NON CONFIRMÉE
 
-Le workflow .github/workflows/publish-site.yml déclenche un déploiement sur push vers main lorsque site/** ou le workflow lui-même change; le déclenchement manuel reste disponible. Seul le dossier site/ est envoyé à GitHub Pages.
+Le client a activé lui-même GitHub Pages dans Settings > Pages > Build and deployment > Source > GitHub Actions, puis GitHub a confirmé « GitHub Pages source saved ».
 
-Premier run Pages n°1, ID 50488241967 : échec à l'étape Configurer GitHub Pages, car le site Pages n'était pas activé (404 Not Found). Après ajout de enablement: true, run ID 50488350053 : échec car le jeton GitHub Actions n'a pas le droit de créer le site Pages (Resource not accessible by integration).
+Le workflow .github/workflows/publish-site.yml a été relancé avec la tentative 2 du run 50488350053. Résultat GitHub Actions : completed / success le 19 décembre 2026. Les étapes Configurer GitHub Pages, Préparer le site et Publier le site ont réussi. Le journal de déploiement indique « Reported success! » et donne l'URL de destination https://oyono-mathias.github.io/MIMIG-APP/ . Seul le dossier site/ a été publié.
 
-La permission Pages: write dans le workflow ne suffit pas pour créer le site Pages depuis cette intégration. Le propriétaire du dépôt doit activer la source dans GitHub : Settings > Pages > Build and deployment > Source > GitHub Actions. Ensuite, relancer le workflow et vérifier l'adresse.
+Limite de vérification : l'outil de navigation externe utilisé ici renvoie « URL is not accessible via this tool » et l'environnement de test réseau ne résout pas le domaine. Cela ne prouve pas que le site est hors ligne, mais je ne peux pas confirmer moi-même une réponse HTTP 200 ni l'affichage réel dans un navigateur. Par conséquent, le lien n'est pas encore certifié comme ouvrant publiquement.
 
-URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — elle n'est PAS en ligne ni vérifiée. Ne pas la présenter comme fonctionnelle.
+Lien de destination déclaré par GitHub, en attente de test navigateur : https://oyono-mathias.github.io/MIMIG-APP/
 
 ## Éléments manquants
 
@@ -41,4 +41,4 @@ URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — elle n'est PAS en li
 
 ## Prochaine étape unique
 
-Le propriétaire active GitHub Pages dans Settings > Pages en choisissant GitHub Actions comme source. Ensuite seulement, relancer le workflow et vérifier l'ouverture du site sur téléphone.
+Ouvrir l'adresse de destination sur un téléphone Android connecté à Internet et confirmer si la page d'accueil s'affiche. Si elle ne s'ouvre pas, relever le message affiché et corriger le problème avant de déclarer le lien vérifié.

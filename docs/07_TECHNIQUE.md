@@ -62,9 +62,11 @@ Le client a rendu le dépôt unique MIMIG-APP public lui-même le 19 décembre 2
 
 Le workflow .github/workflows/publish-site.yml utilise actions/configure-pages@v5 (enablement: true), actions/upload-pages-artifact@v3 et actions/deploy-pages@v4. Il se déclenche sur push vers main si site/** ou le workflow change, et conserve workflow_dispatch. Seul le dossier site/ est envoyé dans l'artifact Pages.
 
-Le run 50488241967 a échoué car Pages n'était pas activé (404). Le run 50488350053 a échoué avec « Resource not accessible by integration » lors de la tentative de création du site Pages. L'intégration GitHub Actions ne peut pas activer Pages elle-même dans ce dépôt. Le propriétaire doit aller dans Settings > Pages > Build and deployment > Source et sélectionner GitHub Actions.
+Le run 50488241967 a d'abord échoué car Pages n'était pas activé (404). La première tentative du run 50488350053 a échoué avec « Resource not accessible by integration »; le propriétaire a ensuite activé manuellement Settings > Pages > Build and deployment > Source > GitHub Actions.
 
-URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — non publiée et non vérifiée; ne pas l'annoncer comme fonctionnelle.
+La tentative 2 du run 50488350053 s'est terminée avec succès le 19 décembre 2026. Le journal de l'action confirme la création du déploiement, l'artifact publié et « Reported success! ». URL déclarée par GitHub : https://oyono-mathias.github.io/MIMIG-APP/ .
+
+L'outil de navigation externe de l'environnement n'a pas réussi à charger le domaine (« URL is not accessible via this tool »); aucune réponse HTTP 200 ni rendu de page n'a donc été confirmé indépendamment. Il faut distinguer le déploiement GitHub réussi de la vérification de l'ouverture dans un navigateur. Le client doit tester l'adresse sur son téléphone.
 
 Ne jamais ajouter de mot de passe, clé privée, jeton ou autre secret dans ce dépôt public. Attention : les sources Flutter et les documents du dépôt sont également visibles publiquement.
 
