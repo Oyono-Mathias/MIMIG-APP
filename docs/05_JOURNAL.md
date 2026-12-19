@@ -2,17 +2,19 @@
 
 Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer les anciennes entrées.
 
-## 19 décembre 2026 — Dépôt public et lancement du déploiement GitHub Pages
+## 19 décembre 2026 — Dépôt public et activation Pages bloquée par les permissions
 
 - Le client a lui-même rendu public le dépôt unique Oyono-Mathias/MIMIG-APP pour tester gratuitement GitHub Pages; aucun nouveau dépôt ne doit être créé.
 - Le client sait que si le dépôt redevient privé, le site gratuit sera coupé.
-- Avant livraison au client, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré.
-- Sécurité : ne jamais ajouter de mot de passe, clé privée, jeton ou secret au dépôt public.
-- Le workflow .github/workflows/publish-site.yml lance maintenant la publication sur push vers main si site/** ou le workflow change; déclenchement manuel conservé. Seul site/ est publié.
-- Commit : 769f1ca2828393ddb58bcd9f18bc0bd94746c53d.
-- Run Pages n°1, ID 50488241967, observé queued; publication pas encore réussie ni vérifiée.
-- Aucun fichier Flutter modifié.
-- Prochaine étape unique : contrôler la fin du workflow et vérifier l'ouverture publique du site sur téléphone.
+- Avant livraison, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré.
+- Rappel sécurité : ne jamais ajouter de mot de passe, clé privée, jeton ou secret au dépôt public.
+- Workflow .github/workflows/publish-site.yml : publication automatique sur push vers main si site/** ou le workflow change; déclenchement manuel conservé. Seul site/ est publié.
+- Commit de configuration initiale : 769f1ca2828393ddb58bcd9f18bc0bd94746c53d. Run 50488241967 : échec car Pages n'était pas activé.
+- Commit de tentative d'activation automatique : d892dea78c5cb02b75dbcdb71b603265f49766e4. Run 50488350053 : échec « Resource not accessible by integration » pendant la création du site Pages, même avec enablement: true.
+- Limite identifiée : le jeton de l'intégration GitHub Actions ne peut pas activer le service Pages. Le propriétaire doit sélectionner Settings > Pages > Build and deployment > Source > GitHub Actions.
+- URL https://oyono-mathias.github.io/MIMIG-APP/ non publiée et non vérifiée.
+- Aucun code Flutter modifié. Les workflows Android ont été déclenchés par les commits de documentation, sans modification des sources Flutter.
+- Prochaine étape unique : le propriétaire sélectionne GitHub Actions comme source dans les paramètres Pages; après cela, relancer le déploiement et vérifier le lien.
 
 ## 19 décembre 2026 — Nouvelle priorité : site internet MIMIG
 

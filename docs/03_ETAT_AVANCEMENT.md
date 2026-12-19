@@ -20,14 +20,15 @@ L'application Flutter reste en pause, conservée dans le dépôt. Aucun code Flu
 - Sitemap, robots.txt et .nojekyll.
 - Pas de Firebase, Cloudinary ni Flutter Web.
 
-## Publication GitHub Pages — EN COURS, NON VÉRIFIÉE
+## Publication GitHub Pages — BLOQUÉE AVANT ACTIVATION
 
-Le workflow .github/workflows/publish-site.yml déclenche désormais un déploiement sur push vers main lorsque site/** ou le workflow lui-même change; le déclenchement manuel reste disponible. Seul le dossier site/ est envoyé à GitHub Pages.
+Le workflow .github/workflows/publish-site.yml déclenche un déploiement sur push vers main lorsque site/** ou le workflow lui-même change; le déclenchement manuel reste disponible. Seul le dossier site/ est envoyé à GitHub Pages.
 
-Commit du workflow : 769f1ca2828393ddb58bcd9f18bc0bd94746c53d.
-Run Pages n°1, ID 50488241967 : état queued au dernier contrôle. Aucun succès de déploiement n'est confirmé.
+Premier run Pages n°1, ID 50488241967 : échec à l'étape Configurer GitHub Pages, car le site Pages n'était pas activé (404 Not Found). Après ajout de enablement: true, run ID 50488350053 : échec car le jeton GitHub Actions n'a pas le droit de créer le site Pages (Resource not accessible by integration).
 
-URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — elle n'est PAS encore vérifiée comme accessible. Ne pas la présenter comme fonctionnelle avant le succès du workflow et un test HTTP/navigateur.
+La permission Pages: write dans le workflow ne suffit pas pour créer le site Pages depuis cette intégration. Le propriétaire du dépôt doit activer la source dans GitHub : Settings > Pages > Build and deployment > Source > GitHub Actions. Ensuite, relancer le workflow et vérifier l'adresse.
+
+URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — elle n'est PAS en ligne ni vérifiée. Ne pas la présenter comme fonctionnelle.
 
 ## Éléments manquants
 
@@ -40,4 +41,4 @@ URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — elle n'est PAS encor
 
 ## Prochaine étape unique
 
-Contrôler la fin du workflow Pages, puis vérifier que l'URL publique s'ouvre réellement et tester les pages sur téléphone. Ne pas reprendre Flutter.
+Le propriétaire active GitHub Pages dans Settings > Pages en choisissant GitHub Actions comme source. Ensuite seulement, relancer le workflow et vérifier l'ouverture du site sur téléphone.

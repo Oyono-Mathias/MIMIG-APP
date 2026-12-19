@@ -60,9 +60,11 @@ URL de projet prévue : https://oyono-mathias.github.io/MIMIG-APP/
 
 Le client a rendu le dépôt unique MIMIG-APP public lui-même le 19 décembre 2026 pour tester GitHub Pages gratuitement. Il sait que le site gratuit sera coupé si le dépôt redevient privé. Avant livraison au client, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré. Ne pas modifier de nouveau la visibilité sans accord.
 
-Le workflow .github/workflows/publish-site.yml utilise actions/configure-pages@v5, actions/upload-pages-artifact@v3 et actions/deploy-pages@v4. Il se déclenche sur push vers main si site/** ou le workflow change, et conserve workflow_dispatch. Seul le dossier site/ est envoyé dans l'artifact Pages. Le run n°1 (ID 50488241967) était queued au dernier contrôle; le site n'est pas encore confirmé en ligne.
+Le workflow .github/workflows/publish-site.yml utilise actions/configure-pages@v5 (enablement: true), actions/upload-pages-artifact@v3 et actions/deploy-pages@v4. Il se déclenche sur push vers main si site/** ou le workflow change, et conserve workflow_dispatch. Seul le dossier site/ est envoyé dans l'artifact Pages.
 
-URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — ne pas l'annoncer comme fonctionnelle avant le succès du workflow et vérification HTTP/navigateur.
+Le run 50488241967 a échoué car Pages n'était pas activé (404). Le run 50488350053 a échoué avec « Resource not accessible by integration » lors de la tentative de création du site Pages. L'intégration GitHub Actions ne peut pas activer Pages elle-même dans ce dépôt. Le propriétaire doit aller dans Settings > Pages > Build and deployment > Source et sélectionner GitHub Actions.
+
+URL visée : https://oyono-mathias.github.io/MIMIG-APP/ — non publiée et non vérifiée; ne pas l'annoncer comme fonctionnelle.
 
 Ne jamais ajouter de mot de passe, clé privée, jeton ou autre secret dans ce dépôt public. Attention : les sources Flutter et les documents du dépôt sont également visibles publiquement.
 
