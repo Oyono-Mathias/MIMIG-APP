@@ -42,3 +42,32 @@ Lien de destination déclaré par GitHub, en attente de test navigateur : https:
 ## Prochaine étape unique
 
 Ouvrir l'adresse de destination sur un téléphone Android connecté à Internet et confirmer si la page d'accueil s'affiche. Si elle ne s'ouvre pas, relever le message affiché et corriger le problème avant de déclarer le lien vérifié.
+
+## Mise à jour du 19 décembre 2026 — accueil refait et vérification Android
+
+Le client confirme avoir testé le lien GitHub Pages sur son téléphone Android et que le site s'ouvre et s'affiche.
+
+- Page d'accueil refaite selon la maquette, avec priorité Android-first et mobile-first.
+- Vrai logo officiel transmis en image intégré au header, au footer et en favicon (format WebP léger, image complète non recadrée).
+- Quatre activités en cartes : Enseignement de la Parole, Louange et Adoration, Jeûne et Prière, Communion Fraternelle.
+- Photos d'exemple Unsplash optimisées par paramètres de taille/qualité; elles ne sont pas des photos du ministère et doivent être remplacées par les photos du client. Références dans site/PHOTOS-DEMO.md.
+- Zone Guides en fond noir avec trois couvertures de livres illustratives et bouton d'ouverture des guides existants.
+- Horaires visibles : jeudi 16h00–18h00 et vendredi 12h00–13h00, localisation Bangui, RCA.
+- Footer noir avec logo officiel et liens Nous contacter, Faire un don, Guides de méditation et Facebook (lien provisoire tant que l'URL exacte n'est pas fournie).
+- Bouton WhatsApp flottant sur les pages, liens WhatsApp et Appeler conservés, boutons de copie des dons conservés.
+- Menu tactile avec fermeture par sélection d'un lien, clic hors menu et touche Échap.
+- Métadonnées Open Graph/Twitter actualisées avec le nom, la description et le logo officiel. Aperçu WhatsApp non encore vérifié dans l'application WhatsApp.
+- Les pages Présentation, Activités, Guides, Horaires, Contacts et Dons sont conservées.
+- Les textes de guides restent des exemples; les couvertures sont des illustrations de présentation.
+- Aucun fichier Flutter modifié. Aucun secret ajouté au dépôt public.
+
+### Éléments manquants
+
+1. Vraies photos du ministère (remplacer les photos Unsplash d'exemple).
+2. Lien exact de la page Facebook professionnelle.
+3. Textes officiels des guides de méditation.
+4. Adresse précise du lieu de rencontre à Bangui.
+
+### Publication
+
+Le commit de refonte déclenche automatiquement le workflow GitHub Pages. Vérifier que le dernier run se termine avec succès avant de demander au client de recharger le site sur son Android.

@@ -22,3 +22,8 @@
 20. Ne pas inventer le logo, le lien Facebook, les photos, les guides officiels ou l'adresse précise. Utiliser des placeholders clairement identifiés.
 21. Garder un seul ensemble de mémoire officielle : docs/00 à docs/07. Ne pas recréer un résumé parallèle.
 22. Ajouter les nouvelles entrées en haut du journal sans effacer l'historique.
+
+23. Le client a confirmé le 19 décembre 2026 que le site s'ouvre sur son téléphone Android; ne plus demander de refaire ce test comme si le site n'avait jamais été publié.
+24. Le logo officiel est désormais dans site/assets/logo-mimig-officiel.webp. Ne pas remettre le logo provisoire.
+25. Les images Unsplash de la page d'accueil sont temporaires; les remplacer par les vraies photos du ministère quand le client les transmet.
+26. La seule prochaine étape actuelle est de recevoir les vraies photos, le lien Facebook exact, les textes officiels des guides et l'adresse précise à Bangui.

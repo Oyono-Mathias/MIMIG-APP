@@ -93,3 +93,16 @@ Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-git
 3. Valider la présentation officielle et l'adresse.
 4. Demander au client s'il confirme le besoin d'audios.
 5. Reprendre ensuite l'application Android selon le périmètre confirmé.
+
+
+## Refonte accueil Android-first — 19 décembre 2026
+
+- `site/index.html` : accueil redessiné selon la maquette, sections hero, quatre cartes d'activités, livres illustratifs pour les guides, horaires et footer.
+- `site/styles.css` : styles Android-first, grille d'activités sur deux colonnes sur téléphone standard et une colonne sur très petits écrans, images recadrées dans leurs cartes, menu mobile, bouton WhatsApp flottant, livres CSS.
+- `site/script.js` : fermeture du menu au choix d'un lien, clic extérieur ou Échap; conservation des boutons Copier et du message provisoire Facebook.
+- `site/assets/logo-mimig-officiel.webp` : logo fourni par le client, conservé dans son cadre carré, sans recadrage ni déformation; réutilisé pour l'icône et les métadonnées de partage.
+- Les autres pages HTML réutilisent le logo officiel et le bouton WhatsApp flottant.
+- `site/PHOTOS-DEMO.md` documente les quatre sources Unsplash et leur licence. Les images sont chargées à partir du CDN Unsplash avec dimensions et qualité réduites; elles restent des images d'exemple, à remplacer par les photos du client.
+- Les couvertures de guides sont des compositions CSS de démonstration; les textes de guides déjà présents restent explicitement marqués EXEMPLE.
+- Le lien Facebook reste provisoire. L'aperçu WhatsApp est configuré par les métadonnées Open Graph mais nécessite un test réel dans WhatsApp.
+- Le workflow `.github/workflows/publish-site.yml` publie automatiquement les changements de `site/**` sur GitHub Pages. Le code Flutter n'a pas été touché.

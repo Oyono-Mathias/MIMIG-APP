@@ -1,13 +1,11 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Tester l'ouverture publique sur téléphone
+## Obtenir les éléments officiels manquants
 
-Le dépôt unique Oyono-Mathias/MIMIG-APP est public par décision du client pour tester gratuitement GitHub Pages. Le client sait que si le dépôt redevient privé, le site gratuit sera coupé. Aucun nouveau dépôt ne doit être créé. Ne jamais ajouter de secret au dépôt.
+Le client a confirmé le 19 décembre 2026 que le site GitHub Pages s'ouvre sur son téléphone Android. La page d'accueil a été refaite selon la maquette en Android-first/mobile-first et la publication automatique est relancée après les modifications.
 
-Le propriétaire a activé GitHub Pages avec la source « GitHub Actions ». Le run 50488350053, tentative 2, s'est terminé avec succès. GitHub confirme le déploiement et l'étape « Publier le site » a rapporté « Reported success! ». Le dossier publié est site/.
+Le logo officiel est intégré. Les quatre activités sont visibles, y compris Communion Fraternelle. Les photos Unsplash sont des photos de démonstration à remplacer. Les couvertures des guides sont illustratives et les textes sont encore des exemples.
 
-L'adresse déclarée par GitHub est `https://oyono-mathias.github.io/MIMIG-APP/`. Toutefois, l'outil de navigation disponible ici n'a pas pu charger le domaine; je ne peux donc pas certifier de mon côté que le navigateur reçoit bien la page.
+**Action unique :** transmettre les éléments officiels manquants au fur et à mesure dans le chat : vraies photos du ministère, lien Facebook exact, vrais textes des guides de méditation et adresse précise à Bangui. Ils permettront de remplacer les exemples avant la livraison finale.
 
-**Action unique :** ouvrir cette adresse sur le téléphone du client et confirmer que la page d'accueil s'affiche. Si une erreur apparaît, transmettre le message exact pour diagnostic.
-
-L'application Flutter reste en pause et son code ne doit pas être modifié. Avant livraison au client, décider si le dépôt reste public, si le site est déplacé vers un autre hébergement, ou si un nom de site propre au client est configuré.
+L'application Flutter reste en pause. Ne pas modifier son code.

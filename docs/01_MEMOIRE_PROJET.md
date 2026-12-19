@@ -40,7 +40,7 @@ Pages demandées :
 
 ## Informations manquantes
 
-- Fichier du vrai logo MIMIG (aucun logo officiel exploitable n'a été reçu dans le dépôt).
+- Vraies photos du ministère à la place des photos libres d'exemple.
 - Lien exact de la page Facebook professionnelle.
 - Photos officielles du ministère.
 - Textes officiels des guides de méditation.
@@ -52,3 +52,10 @@ Pages demandées :
 L'application Flutter déjà commencée reste conservée dans lib/, pubspec.yaml et test/. Ne pas modifier ni supprimer son code pendant le chantier du site.
 
 La vision initiale de l'application reste archivée : auditeurs sans compte, compte administrateur unique, Firebase Firestore/Auth pour les données et Cloudinary pour les médias, téléchargement hors ligne. Ces services ne sont pas branchés. La confirmation du besoin audio et la reprise du mobile seront décidées après le site.
+
+
+## Mise à jour du site — 19 décembre 2026
+
+Le client confirme que le site s'ouvre et s'affiche sur son téléphone Android. La page d'accueil a été redessinée selon sa maquette, en Android-first/mobile-first. Le vrai logo officiel transmis en image a été intégré dans le header, le footer et l'icône de site. Quatre cartes avec images sont présentes : Enseignement de la Parole, Louange et Adoration, Jeûne et Prière, Communion Fraternelle. Les photos Unsplash sont uniquement des exemples à remplacer par les photos du client. Les couvertures de livres de méditation sont des maquettes graphiques, et les textes restent des exemples.
+
+Restent à recevoir : photos réelles du ministère, URL Facebook exacte, vrais textes des guides de méditation, adresse précise à Bangui. Le bouton WhatsApp flottant reste visible sur les pages. Le menu mobile peut être fermé en sélectionnant un lien, en touchant hors du menu ou avec Échap sur clavier.

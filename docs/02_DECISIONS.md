@@ -43,3 +43,15 @@ Référence officielle : https://docs.github.com/en/pages/getting-started-with-g
 - Guides : remplacer les deux textes EXEMPLE par les textes validés du ministère.
 - Audios : aucune mise en ligne audio avant confirmation explicite.
 - Application Android : reprise après le site et confirmation du périmètre audio.
+
+
+## 19 décembre 2026 — Refonte Android-first et identité officielle
+
+- Le client confirme l'ouverture et l'affichage du site sur son téléphone Android.
+- La page d'accueil suit la maquette fournie et privilégie l'affichage sur téléphone, le défilement vertical, les cibles tactiles et l'absence de débordement horizontal.
+- Le vrai logo officiel fourni par le client remplace le logo provisoire dans l'en-tête, le pied de page et l'icône de site.
+- Les quatre activités de la maquette sont visibles, dont Communion Fraternelle.
+- Les photos de la page d'accueil sont des exemples libres d'utilisation sous licence Unsplash, à remplacer par les vraies photos du client. Les sources sont notées dans site/PHOTOS-DEMO.md.
+- Un bouton WhatsApp flottant est présent pendant le défilement.
+- Les aperçus de partage utilisent le logo officiel avec le titre et la description MIMIG. L'affichage exact de l'aperçu doit encore être contrôlé dans WhatsApp.
+- Flutter reste en pause et n'a pas été modifié.

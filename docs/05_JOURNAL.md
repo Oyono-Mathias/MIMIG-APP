@@ -1,3 +1,18 @@
+# 19 décembre 2026 — Refonte de l'accueil en Android-first/mobile-first
+
+- Le client a testé GitHub Pages sur son téléphone Android et confirme que le site s'ouvre et s'affiche correctement.
+- Réception de la maquette du site et du vrai logo officiel MIMIG.
+- Refonte de la page d'accueil dans le style de la maquette : bandeau sombre avec photo de louange, identité complète, devise, boutons WhatsApp et activités, quatre cartes d'activités, guides représentés comme des livres, horaires et pied de page noir.
+- Le vrai logo officiel remplace le logo temporaire dans l'en-tête, le pied de page et l'icône de site.
+- Les quatre activités comprennent Communion Fraternelle.
+- Photos Unsplash libres d'utilisation ajoutées comme images d'exemple; leurs auteurs et liens sont consignés dans site/PHOTOS-DEMO.md. Elles doivent être remplacées par les photos réelles du client.
+- Ajout du bouton WhatsApp flottant sur toutes les pages. Menu mobile refermable par sélection, clic extérieur ou Échap.
+- Métadonnées de partage MIMIG mises à jour avec le logo officiel, le titre et la description. Test de l'aperçu dans WhatsApp encore à faire.
+- Pages existantes conservées : présentation, activités, guides, horaires, contacts et dons. Les numéros et boutons Copier restent en place.
+- Aucun code Flutter modifié; aucun secret ajouté au dépôt public.
+- Restent manquants : photos officielles, URL Facebook exacte, vrais guides, adresse précise à Bangui.
+- Prochaine étape unique : recevoir les éléments officiels manquants pour remplacer les contenus provisoires.
+
 # 05 — JOURNAL DU PROJET
 
 Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer les anciennes entrées.
