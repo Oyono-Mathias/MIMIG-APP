@@ -1,5 +1,34 @@
 
 
+## Cloudflare Workers Builds — configuration Wrangler du Worker MIMIG
+
+Le Worker existant `mimig-photo-signature` est accessible à l'adresse communiquée par le propriétaire : `https://mimig-photo-signature.oyonomathias.workers.dev`.
+
+Configuration versionnée à la racine du dépôt : `wrangler.toml` :
+
+```toml
+name = "mimig-photo-signature"
+main = "worker/mimig-photo-signature.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+```
+
+Le code Worker demeure dans `worker/mimig-photo-signature.js`. Le fichier Wrangler ne contient aucun binding secret, aucune variable d'environnement et aucune valeur Cloudinary confidentielle. Les quatre bindings runtime seront configurés dans Cloudflare Dashboard > Worker > Settings > Variables and Secrets : `FIREBASE_PROJECT_ID` (Text), `CLOUDINARY_CLOUD_NAME` (Text), `CLOUDINARY_API_KEY` (Text), `CLOUDINARY_API_SECRET` (Secret). Le secret doit être saisi directement par le propriétaire dans Cloudflare.
+
+### Paramètres Cloudflare Workers Builds
+
+- Dépôt : `Oyono-Mathias/MIMIG-APP`.
+- Branche de production : `main`.
+- Build command : vide; ce Worker JavaScript n'a pas d'étape de compilation séparée.
+- Deploy command : `npx wrangler deploy`.
+- Root directory : vide; Cloudflare utilise la racine du dépôt (`/`) où se trouve `wrangler.toml`.
+- Le nom du Worker existant doit correspondre exactement à `name` dans `wrangler.toml`.
+
+Pour connecter le Worker existant : Workers & Pages > ouvrir `mimig-photo-signature` > Settings > Builds > Connect > choisir GitHub, le dépôt et la branche, puis enregistrer. Chaque commit surveillé déclenchera ensuite un build/déploiement selon la configuration Cloudflare. Le premier déploiement connecté doit être contrôlé avant de considérer la liaison opérationnelle.
+
+Attention : les réglages Workers Builds (build/deploy/root directory) sont conservés dans Cloudflare, pas dans Wrangler. Ne pas mettre les secrets dans les variables de build : elles ne sont pas les variables runtime du Worker. Aucun secret n'est dans le dépôt.
+
+
 ## Worker Cloudflare de signature — code initial
 
 Fichier : `worker/mimig-photo-signature.js`.
