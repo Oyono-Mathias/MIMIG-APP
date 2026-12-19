@@ -292,3 +292,12 @@ service cloud.firestore {
 ```
 
 Les visiteurs non connectés ne lisent que les guides publiés; les requêtes publiques de liste doivent filtrer `status == 'published'`. L'administrateur peut lire les brouillons et tous les guides. La règle générale refuse toutes les autres collections et opérations. Ces règles ne sont pas encore installées tant que le propriétaire n'a pas confirmé le clic sur Publish. Lors du remplacement, supprimer toute ancienne règle permissive du fichier.
+
+
+## Guides validés et deuxième formulaire Annonces — 19 décembre 2026
+
+Le propriétaire confirme le test complet des guides sur Android : brouillon privé, publication visible, suppression et disparition des deux côtés. Ne pas modifier le module Guides.
+
+Le formulaire Annonces est ajouté sans photo : titre, texte, libellé de bouton facultatif, URL facultative, dates de début et fin. Le libellé et l'URL sont à renseigner ensemble ou à laisser vides. La date de fin doit être égale ou postérieure au début. Mes annonces présente les statuts Brouillon/Publié avec Modifier/Supprimer. La page d'accueil n'affiche que les annonces publiées dont la date de début est atteinte et dont la date de fin n'est pas dépassée. Les photos sont reportées au troisième formulaire.
+
+Les règles Firestore complètes sont conservées dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Remplacer entièrement les règles Firebase par ce fichier et cliquer Publier avant le test d'une annonce.

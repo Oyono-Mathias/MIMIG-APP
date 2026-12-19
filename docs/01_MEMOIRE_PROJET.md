@@ -83,3 +83,12 @@ Le propriétaire a fourni la configuration de son application Web Firebase et co
 Le propriétaire confirme un test réussi sur son téléphone Android : connexion avec `oyonomathias@gmail.com`, affichage du tableau de bord et de ses trois boutons, puis déconnexion avec retour à la page de connexion. Le test a été effectué avec Cloudflare WARP activé. Sans WARP, sa connexion MTN n'accède pas correctement à GitHub Pages et le site reste en chargement. Le dépôt, le code et l'hébergement ne sont pas modifiés pour ce motif; le propriétaire demande de conserver GitHub Pages pour le moment, car le client final est à Bangui. Revoir l'hébergement ultérieurement avec son accord.
 
 Le chantier espace client reprend par les règles Firestore, puis uniquement après leur installation confirmée par le propriétaire, le formulaire Guides. Les annonces et photos restent reportées.
+
+
+## Guides validés sur Android et annonces — 19 décembre 2026
+
+Le propriétaire confirme le test complet réussi des guides sur Android : brouillon créé et resté privé, guide publié et visible sur la page publique, puis supprimé et disparu des deux côtés. Le module Guides est validé et ne doit pas être modifié.
+
+Le deuxième formulaire Annonces est ajouté séparément, sans photo : titre, texte, texte et lien de bouton facultatifs (à renseigner ensemble ou à laisser vides), date de début et date de fin. La date de fin doit être au moins égale à la date de début. Mes annonces affiche le statut Brouillon/Publié et permet Modifier/Supprimer. Les annonces publiées sont affichées sur l'accueil uniquement pendant leur période; les brouillons ne sont jamais affichés. Les photos restent reportées au troisième formulaire.
+
+Les règles Firestore complètes Guides + Annonces sont enregistrées dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Le propriétaire doit les coller intégralement et publier dans Firebase avant le test de création d'un brouillon d'annonce.

@@ -116,3 +116,12 @@ Le propriétaire confirme que, sur son Android avec Cloudflare WARP activé, l'e
 - Attendre la confirmation que les règles sont publiées avant d'écrire/activer le formulaire Guides.
 - Après cette confirmation seulement : formulaire guide (titre, mois/période, résumé, texte complet), sauvegarde en brouillon ou publication; liste admin pour modifier/supprimer; page publique ne lit que les guides publiés.
 - Annonces et photos non commencées. Aucun fichier Flutter modifié.
+
+
+## Guides validés sur Android et annonces — 19 décembre 2026
+
+Le propriétaire confirme le test complet réussi des guides sur Android : brouillon créé et resté privé, guide publié et visible sur la page publique, puis supprimé et disparu des deux côtés. Le module Guides est validé et ne doit pas être modifié.
+
+Le deuxième formulaire Annonces est ajouté séparément, sans photo : titre, texte, texte et lien de bouton facultatifs (à renseigner ensemble ou à laisser vides), date de début et date de fin. La date de fin doit être au moins égale à la date de début. Mes annonces affiche le statut Brouillon/Publié et permet Modifier/Supprimer. Les annonces publiées sont affichées sur l'accueil uniquement pendant leur période; les brouillons ne sont jamais affichés. Les photos restent reportées au troisième formulaire.
+
+Les règles Firestore complètes Guides + Annonces sont enregistrées dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Le propriétaire doit les coller intégralement et publier dans Firebase avant le test de création d'un brouillon d'annonce.
