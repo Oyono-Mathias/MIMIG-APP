@@ -106,3 +106,14 @@ Le propriétaire a signalé qu'une annonce commencée aujourd'hui restait absent
 Corrections : validation française du titre, texte, deux dates, ordre chronologique et paire bouton/lien; création des dates à partir des composants locaux année/mois/jour pour éviter les décalages UTC; confirmation et mise à jour du statut published, publishedAt et updatedAt depuis le formulaire ou directement depuis la liste; messages de succès/échec visibles dans Mes annonces; rechargement de la liste et défilement automatique après publication; raccourcis vers les formulaires et listes et liens Retour au tableau de bord. La section publique conserve une requête Firestore limitée à status == published, filtre les dates en JavaScript et n'apparaît qu'après rendu des annonces actives. Elle reste entre la bannière et Nos Activités.
 
 Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter n'a été modifié. Le test automatisé contrôle le placement de la section publique, le rendu d'une annonce active simulée et la structure des pages; il ne modifie pas la base Firebase réelle. La publication réelle d'une annonce reste à confirmer par le propriétaire sur Android après déploiement.
+
+
+## Validation réelle du module Annonces — 19 décembre 2026
+
+Le propriétaire confirme le test complet sur téléphone Android : brouillon privé; annonce publiée visible sur l'accueil lorsque sa date de début est arrivée; annonces de test supprimées; section Annonces automatiquement absente lorsqu'il ne reste aucune annonce active. Le module Annonces est validé. Ne pas le modifier pendant le chantier Photos, sauf demande explicite ou bug confirmé.
+
+## Troisième formulaire — Photos (préparation, pas encore codé)
+
+Le propriétaire demande un formulaire Photos : sélectionner une image du téléphone, titre, description facultative, catégorie, enregistrer en brouillon ou publier; gestion Mes photos (Brouillon/Publié, Modifier, Supprimer); galerie publique affichant uniquement les photos publiées; images allégées automatiquement pour connexion faible. Cloudinary cloud name `dk3gqt62e`. Seul `oyonomathias@gmail.com` est autorisé à envoyer. Aucun visiteur ne doit pouvoir téléverser vers Cloudinary.
+
+Contraintes absolues : aucune carte bancaire; la clé secrète Cloudinary ne doit jamais être demandée, envoyée dans la conversation ou stockée dans GitHub. Étudier un Cloudflare Worker gratuit qui vérifie le jeton Firebase Authentication et l'e-mail exact avant de signer l'upload Cloudinary. Ne pas commencer le code avant création et vérification du compte Cloudflare et configuration du secret directement dans le tableau de bord Cloudflare par le propriétaire. Avancer une seule étape à la fois.
