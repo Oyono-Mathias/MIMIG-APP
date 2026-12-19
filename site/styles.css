@@ -61,3 +61,29 @@ body{overflow-x:hidden;background:#fbfaf7}.site-header{background:#080808;positi
   .time-card{grid-template-columns:36px minmax(0,1fr)}
   .time-card>strong{grid-column:2;justify-self:start}
 }
+
+
+/* Corrections ciblées demandées après le test Android */
+.brand img,
+.home-footer>img,
+.footer-brand img{
+  border-radius:50%;
+  border:1px solid #b89443;
+  background:#fff;
+  object-fit:contain;
+  overflow:hidden;
+}
+.home-activity-card .activity-symbol{
+  top:10px;
+  left:10px;
+}
+.home-activity-card>div{
+  position:relative;
+  z-index:1;
+}
+.home-footer{
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}
+.site-footer{
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}

@@ -1,3 +1,13 @@
+# 19 décembre 2026 — Trois corrections visuelles finales demandées sur Android
+
+- Lecture de la mémoire officielle `docs/00` à `docs/07` avant intervention.
+- Défaut 1 corrigé : icônes rondes déplacées dans le coin de la photo des cartes d'activités pour laisser les titres entièrement lisibles.
+- Défaut 2 corrigé : logos en-tête et pied de page affichés dans un cercle à fine bordure dorée; fond blanc carré masqué par le masque circulaire, logo conservé sans déformation.
+- Défaut 3 corrigé : espace inférieur ajouté aux pieds de page pour que le bouton WhatsApp flottant ne cache plus le nom du ministère ni les liens.
+- Changements limités au CSS; aucun texte, numéro, page, couleur ou fichier Flutter modifié.
+- Éléments manquants : vraies photos, lien Facebook exact, vrais guides, adresse précise à Bangui.
+- Prochaine étape unique après publication : envoyer le lien du site au client.
+
 # 19 décembre 2026 — Publication finale de la refonte et confirmation Android
 
 - Le client confirme que le site MIMIG s'ouvre et s'affiche sur son téléphone Android.

@@ -43,3 +43,16 @@ L'application Flutter reste en pause. Aucun fichier Flutter n'a été modifié p
 ## Prochaine étape unique
 
 Le client transmet au développeur les quatre éléments officiels manquants (photos, lien Facebook, textes des guides et adresse précise), idéalement regroupés dans un seul envoi. Aucun autre chantier ne démarre avant cette réception.
+
+
+## Corrections après le dernier test Android — 19 décembre 2026
+
+Trois défauts signalés par le client ont été corrigés dans le CSS, sans modification des textes, couleurs, numéros, pages ni du code Flutter :
+
+1. Icônes dorées des cartes d'activités déplacées dans le coin de la photo; elles ne cachent plus la première lettre des titres.
+2. Logo officiel affiché dans un masque circulaire avec une fine bordure dorée et fond blanc circulaire, sans déformation ni recadrage du visuel du logo.
+3. Espace inférieur supplémentaire ajouté aux pieds de page pour éviter que le bouton WhatsApp fixe recouvre le nom complet et les liens.
+
+Éléments encore manquants : photos réelles du ministère, URL Facebook exacte, textes officiels des guides, adresse précise à Bangui.
+
+La seule prochaine étape après la publication réussie est d'envoyer le lien du site au client.

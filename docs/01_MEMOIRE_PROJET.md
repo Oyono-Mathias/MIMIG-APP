@@ -59,3 +59,10 @@ La vision initiale de l'application reste archivée : auditeurs sans compte, com
 Le client confirme que le site s'ouvre et s'affiche sur son téléphone Android. La page d'accueil a été redessinée selon sa maquette, en Android-first/mobile-first. Le vrai logo officiel transmis en image a été intégré dans le header, le footer et l'icône de site. Quatre cartes avec images sont présentes : Enseignement de la Parole, Louange et Adoration, Jeûne et Prière, Communion Fraternelle. Les photos Unsplash sont uniquement des exemples à remplacer par les photos du client. Les couvertures de livres de méditation sont des maquettes graphiques, et les textes restent des exemples.
 
 Restent à recevoir : photos réelles du ministère, URL Facebook exacte, vrais textes des guides de méditation, adresse précise à Bangui. Le bouton WhatsApp flottant reste visible sur les pages. Le menu mobile peut être fermé en sélectionnant un lien, en touchant hors du menu ou avec Échap sur clavier.
+
+
+## Corrections finales après retour Android — 19 décembre 2026
+
+Le client a demandé trois corrections limitées : les icônes rondes des quatre activités ne doivent plus masquer la première lettre des titres; les logos de l'en-tête et du pied de page sont affichés dans un cercle à fine bordure dorée pour masquer les coins blancs du fichier source sans déformer le logo; le pied de page réserve une marge inférieure suffisante pour que le bouton WhatsApp flottant ne masque aucun texte ni lien.
+
+Les éléments toujours manquants sont les vraies photos du ministère, l'URL exacte de Facebook, les vrais textes des guides et l'adresse précise à Bangui. La seule prochaine étape après publication est d'envoyer le lien du site au client.

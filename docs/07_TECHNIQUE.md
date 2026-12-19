@@ -137,3 +137,14 @@ Documentation GitHub : https://docs.github.com/en/pages/getting-started-with-git
 - Configuration Pages, upload de l'artifact et déploiement : succès.
 - Le client confirme que le site s'ouvre sur son téléphone Android. Après ce dernier déploiement, il doit actualiser la page pour contrôler les dernières modifications.
 - L'outil web de l'assistant ne peut pas ouvrir l'URL GitHub Pages dans son environnement; la validation visuelle finale de cette version revient donc au client sur son Android.
+
+
+## Correctifs CSS ciblés — 19 décembre 2026
+
+Modifications ajoutées à la fin de `site/styles.css` uniquement :
+
+- `.home-activity-card .activity-symbol` : positionné à l'intérieur du coin supérieur gauche de la photo afin de ne plus recouvrir le titre.
+- `.brand img`, `.home-footer > img`, `.footer-brand img` : masque circulaire, bordure dorée fine, fond blanc et `object-fit: contain`; le logo source n'est ni étiré ni recadré.
+- `.home-footer` et `.site-footer` : padding inférieur augmenté en tenant compte de `safe-area-inset-bottom` pour dégager les contenus du bouton WhatsApp flottant.
+
+Aucun HTML, texte, couleur de thème, numéro, lien de navigation ou fichier Flutter n'a été modifié pour ces trois corrections.

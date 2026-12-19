@@ -1,9 +1,9 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Retester la dernière publication sur Android
+## Envoyer le lien du site au client
 
-Le client confirme que le site s'ouvre sur son téléphone Android. La dernière publication GitHub Pages, run **50492154297**, s'est terminée avec succès le 19 décembre 2026.
+Les trois derniers défauts signalés après le test Android sont corrigés : icônes qui masquaient les titres, fond carré blanc autour du logo, et pied de page caché par le bouton WhatsApp flottant. La publication GitHub Pages doit être vérifiée sur le run déclenché par ce commit.
 
-**Action unique :** ouvrir https://oyono-mathias.github.io/MIMIG-APP/ sur le téléphone Android, actualiser la page (ou fermer puis rouvrir l'onglet), puis contrôler le logo entier, les quatre activités, les guides, les horaires et le bouton WhatsApp flottant.
+**Action unique :** envoyer au client le lien public du site : https://oyono-mathias.github.io/MIMIG-APP/ .
 
-Après ce contrôle, l'étape suivante sera de remplacer les contenus provisoires par les éléments officiels attendus : photos réelles, lien Facebook exact, textes des guides et adresse précise à Bangui. L'application Flutter reste en pause.
+Les contenus à compléter ultérieurement restent : vraies photos du ministère, lien Facebook exact, vrais textes des guides et adresse précise à Bangui. Flutter reste en pause et n'a pas été modifié.

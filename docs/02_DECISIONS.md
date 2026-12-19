@@ -69,3 +69,11 @@ Le workflow GitHub Pages a été ajusté pour lancer une publication sur chaque 
 - Le logo officiel transmis par le client est intégré et doit rester entier, sans découpe ni déformation.
 - Les photos actuelles sont des images d'exemple Unsplash, libres d'utilisation sous la licence Unsplash; elles ne représentent pas les photos du ministère et seront remplacées par les vraies photos.
 - La prochaine étape consiste à recevoir les éléments officiels manquants regroupés : photos, lien Facebook exact, textes des guides et adresse précise à Bangui.
+
+
+## 19 décembre 2026 — Trois corrections visuelles ciblées
+
+- Icônes des cartes d'activités replacées à l'intérieur de la photo, afin de ne plus chevaucher les titres.
+- Logo officiel affiché dans un cercle avec une fine bordure dorée et fond blanc circulaire : le logo reste entier, sans étirement, tandis que les coins carrés blancs sont masqués.
+- Marge inférieure ajoutée aux pieds de page pour dégager les liens du bouton WhatsApp flottant.
+- Aucun autre contenu, couleur, numéro, page ou code Flutter ne doit être modifié.
