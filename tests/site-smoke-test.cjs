@@ -43,9 +43,13 @@ fs.mkdirSync(out, { recursive: true });
       if (url.includes("espace-client")) {
         if (!(await page.locator("#login-form").isVisible())) throw new Error("Le formulaire de connexion n'est pas visible.");
         if (!(await page.locator("#email").isVisible()) || !(await page.locator("#password").isVisible())) throw new Error("Les champs de connexion sont absents.");
+        for (const selector of ["#guide-form", "#announcement-form", "#announcement-list", "#announcement-list-message", ".admin-shortcuts a[href='#announcement-list-panel']", ".form-back[href='#dashboard-top']"]) {
+          if (!(await page.locator(selector).count())) throw new Error("Élément de gestion absent : " + selector);
+        }
       } else {
         if (!(await page.getByRole("heading", { name: /Mission Internationale/i }).first().isVisible())) throw new Error("Le titre MIMIG de l'accueil n'est pas visible.");
         if (!(await page.locator(".home-activities").isVisible())) throw new Error("La section Activités ne s'affiche pas.");
+        if (!(await page.locator("#home-announcements").evaluate(el => el.previousElementSibling?.classList.contains("home-hero") && el.nextElementSibling?.classList.contains("home-activities")))) throw new Error("La section Annonces n'est pas entre la bannière et Nos Activités.");
       }
 
       await page.screenshot({ path: path.join(out, label + ".png"), fullPage: true });
@@ -67,6 +71,16 @@ fs.mkdirSync(out, { recursive: true });
 
   fs.writeFileSync(path.join(out, "resultats.json"), JSON.stringify({ base, checks, failures }, null, 2));
   console.log(JSON.stringify({ checks, failures }, null, 2));
+
+  const announcementPage=await browser.newPage();
+  await announcementPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",route=>route.fulfill({contentType:"text/javascript",body:"export function initializeApp(config,name){return {config,name};}"}));
+  await announcementPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",route=>route.fulfill({contentType:"text/javascript",body:"export const getFirestore=app=>({app}); export const collection=(db,name)=>name; export const where=(field,op,value)=>({field,op,value}); export const query=(collection,condition)=>({collection,condition}); export const getDocs=async q=>({docs:[{data:()=>({status:\"published\",title:\"Annonce test automatique\",text:\"Cette annonce est active aujourd’hui.\",startAt:{toDate:()=>new Date(Date.now()-3600000)},endAt:{toDate:()=>new Date(Date.now()+86400000)}})}]});"}));
+  await announcementPage.setContent('<section class="home-hero"></section><section id="home-announcements" hidden><p id="public-announcements-message"></p><div id="public-announcements-list"></div></section><section class="home-activities"></section>');
+  await announcementPage.addScriptTag({path:"site/announcements.js"});
+  await announcementPage.waitForFunction(()=>!document.querySelector("#home-announcements").hidden);
+  if (!(await announcementPage.getByRole("heading",{name:"Annonce test automatique"}).isVisible())) throw new Error("Une annonce publiée active ne s'affiche pas dans le test simulé.");
+  await announcementPage.close();
+
   await browser.close();
   if (failures.length) process.exit(1);
 })().catch(error => { console.error(error); process.exit(1); });

@@ -68,10 +68,75 @@ $("guide-form").addEventListener("submit",async e=>{
 });
 
 
-async function loadAnnouncements(){const list=$("announcement-list");if(!list||!store||!db)return;list.textContent="Chargement…";try{const snap=await store.getDocs(store.collection(db,"announcements"));const docs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));list.replaceChildren();if(!docs.length){list.textContent="Aucune annonce pour le moment.";return}for(const a of docs){const item=document.createElement("article");item.className="guide-admin-item";const badge=document.createElement("span");badge.className="guide-status "+(a.status==="published"?"is-published":"is-draft");badge.textContent=a.status==="published"?"Publié":"Brouillon";const title=document.createElement("h3");title.textContent=a.title||"Sans titre";const body=document.createElement("p");body.textContent=a.text||"";const dates=document.createElement("small");dates.textContent=(a.startAt?.toDate?.().toLocaleDateString("fr-FR")||"")+" → "+(a.endAt?.toDate?.().toLocaleDateString("fr-FR")||"");const actions=document.createElement("div");actions.className="guide-item-actions";const edit=document.createElement("button");edit.type="button";edit.textContent="Modifier";edit.onclick=()=>editAnnouncement(a);const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Supprimer";del.onclick=()=>deleteAnnouncement(a.id,a.title);actions.append(edit,del);item.append(badge,dates,title,body,actions);list.append(item)}}catch(e){list.textContent="Impossible de charger les annonces. Vérifie les règles Firestore."}}
-function editAnnouncement(a){$("announcement-id").value=a.id;$("announcement-title").value=a.title||"";$("announcement-text").value=a.text||"";$("announcement-button-label").value=a.buttonLabel||"";$("announcement-button-url").value=a.buttonUrl||"";$("announcement-start").value=toDateInput(a.startAt);$("announcement-end").value=toDateInput(a.endAt);$("announcement-form-title").textContent="Modifier l'annonce";$("announcement-cancel").hidden=false;$("announcement-form").scrollIntoView({behavior:"smooth"})}
+async function loadAnnouncements(){
+ const list=$("announcement-list");if(!list||!store||!db)return;list.textContent="Chargement des annonces…";
+ try{
+  const snap=await store.getDocs(store.collection(db,"announcements"));
+  const docs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
+  list.replaceChildren();if(!docs.length){list.textContent="Aucune annonce pour le moment.";return}
+  for(const a of docs){
+   const item=document.createElement("article");item.className="guide-admin-item";
+   const badge=document.createElement("span");badge.className="guide-status "+(a.status==="published"?"is-published":"is-draft");badge.textContent=a.status==="published"?"Publié":"Brouillon";
+   const title=document.createElement("h3");title.textContent=a.title||"Sans titre";
+   const body=document.createElement("p");body.textContent=a.text||"";
+   const dates=document.createElement("small");dates.textContent=(a.startAt?.toDate?.().toLocaleDateString("fr-FR")||"Date de début manquante")+" → "+(a.endAt?.toDate?.().toLocaleDateString("fr-FR")||"Date de fin manquante");
+   const actions=document.createElement("div");actions.className="guide-item-actions";
+   const edit=document.createElement("button");edit.type="button";edit.textContent="Modifier";edit.onclick=()=>editAnnouncement(a);
+   if(a.status!=="published"){const publish=document.createElement("button");publish.type="button";publish.className="publish-inline";publish.textContent="Publier";publish.onclick=()=>publishAnnouncement(a.id,publish);actions.append(publish)}
+   const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Supprimer";del.onclick=()=>deleteAnnouncement(a.id,a.title);
+   actions.append(edit,del);item.append(badge,dates,title,body,actions);list.append(item);
+  }
+ }catch(e){console.error("Mes annonces :",e);list.textContent="Impossible de charger les annonces. Vérifie la connexion et les règles Firestore."}
+}
+function editAnnouncement(a){
+ $("announcement-id").value=a.id;$("announcement-title").value=a.title||"";$("announcement-text").value=a.text||"";
+ $("announcement-button-label").value=a.buttonLabel||"";$("announcement-button-url").value=a.buttonUrl||"";
+ $("announcement-start").value=toDateInput(a.startAt);$("announcement-end").value=toDateInput(a.endAt);
+ $("announcement-form-title").textContent="Modifier l'annonce";$("announcement-cancel").hidden=false;
+ say("announcement-message","Vérifie les dates, puis appuie sur Publier ou Enregistrer comme brouillon.");
+ $("announcement-form").scrollIntoView({behavior:"smooth",block:"start"});
+}
 function toDateInput(t){if(!t?.toDate)return"";const d=t.toDate();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function resetAnnouncement(){$("announcement-form").reset();$("announcement-id").value="";$("announcement-form-title").textContent="Ajouter une annonce";$("announcement-cancel").hidden=true}
-async function deleteAnnouncement(id,title){if(!confirm("Supprimer définitivement l'annonce « "+(title||"sans titre")+" » ?"))return;try{await store.deleteDoc(store.doc(db,"announcements",id));say("announcement-message","Annonce supprimée.");await loadAnnouncements()}catch(e){say("announcement-message","Suppression impossible. Vérifie les règles Firestore.")}}
-const af=$("announcement-form");if(af)af.addEventListener("submit",async e=>{e.preventDefault();const status=e.submitter?.dataset.status;if(!["draft","published"].includes(status))return;const start=$("announcement-start").value,end=$("announcement-end").value;if(end<start){say("announcement-message","La date de fin doit être égale ou postérieure à la date de début.");return}const label=$("announcement-button-label").value.trim(),url=$("announcement-button-url").value.trim();if(Boolean(label)!==Boolean(url)){say("announcement-message","Renseigne le texte et le lien du bouton, ou laisse les deux vides.");return}if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch(e){say("announcement-message","Le lien doit commencer par http:// ou https://.");return}}const buttons=af.querySelectorAll('button[type="submit"]');buttons.forEach(b=>b.disabled=true);say("announcement-message","Enregistrement…");const id=$("announcement-id").value;const data={title:$("announcement-title").value.trim(),text:$("announcement-text").value.trim(),buttonLabel:label||null,buttonUrl:url||null,startAt:store.Timestamp.fromDate(new Date(start+"T00:00:00")),endAt:store.Timestamp.fromDate(new Date(end+"T23:59:59.999")),status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():null};try{if(id)await store.updateDoc(store.doc(db,"announcements",id),data);else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"announcements"),data)}resetAnnouncement();say("announcement-message",status==="published"?"Annonce publiée.":"Brouillon enregistré et privé.");await loadAnnouncements()}catch(e){say("announcement-message","Enregistrement impossible. Vérifie les règles Firestore.")}finally{buttons.forEach(b=>b.disabled=false)}});
+async function publishAnnouncement(id,button){
+ if(button?.disabled)return;
+ if(!confirm("Publier cette annonce maintenant ? Elle sera visible sur l'accueil pendant ses dates de diffusion."))return;
+ if(button)button.disabled=true;say("announcement-list-message","Publication en cours…");
+ try{
+  await store.updateDoc(store.doc(db,"announcements",id),{status:"published",publishedAt:store.serverTimestamp(),updatedAt:store.serverTimestamp()});
+  say("announcement-list-message","Annonce publiée. Elle est visible sur l'accueil si sa date de début est atteinte et sa date de fin n'est pas dépassée.");
+  await loadAnnouncements();$("announcement-list").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(e){console.error("Publication de l'annonce impossible :",e);say("announcement-list-message","La publication a échoué. Le statut n'a pas été confirmé. Vérifie Internet et les droits administrateur.");if(button)button.disabled=false}
+}
+async function deleteAnnouncement(id,title){
+ if(!confirm("Supprimer définitivement l'annonce « "+(title||"sans titre")+" » ?"))return;
+ try{await store.deleteDoc(store.doc(db,"announcements",id));say("announcement-list-message","Annonce supprimée.");await loadAnnouncements()}
+ catch(e){say("announcement-list-message","Suppression impossible. Vérifie les règles Firestore.")}
+}
+const af=$("announcement-form");
+if(af){
+ af.querySelectorAll('button[type="submit"]').forEach(b=>b.addEventListener("click",()=>{af.dataset.requestedStatus=b.dataset.status}));
+ af.addEventListener("submit",async e=>{
+  e.preventDefault();const status=e.submitter?.dataset.status||af.dataset.requestedStatus;af.dataset.requestedStatus="";
+  if(!["draft","published"].includes(status))return;
+  const title=$("announcement-title").value.trim(),textValue=$("announcement-text").value.trim(),start=$("announcement-start").value,end=$("announcement-end").value;
+  if(!title||!textValue){say("announcement-message","Renseigne le titre et le texte de l'annonce.");return}
+  if(!start||!end){say("announcement-message","Renseigne la date de début et la date de fin avant d'enregistrer.");return}
+  if(Number.isNaN(Date.parse(start+"T12:00:00"))||Number.isNaN(Date.parse(end+"T12:00:00"))){say("announcement-message","Une date n'est pas valide. Choisis à nouveau les deux dates.");return}
+  if(end<start){say("announcement-message","La date de fin doit être égale ou postérieure à la date de début.");return}
+  const label=$("announcement-button-label").value.trim(),url=$("announcement-button-url").value.trim();
+  if(Boolean(label)!==Boolean(url)){say("announcement-message","Renseigne le texte et le lien du bouton, ou laisse les deux vides.");return}
+  if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch(e){say("announcement-message","Le lien doit commencer par http:// ou https://.");return}}
+  const buttons=af.querySelectorAll('button[type="submit"]');buttons.forEach(b=>b.disabled=true);say("announcement-message","Enregistrement en cours…");
+  const id=$("announcement-id").value,[sy,sm,sd]=start.split("-").map(Number),[ey,em,ed]=end.split("-").map(Number);
+  const data={title,text:textValue,buttonLabel:label||null,buttonUrl:url||null,startAt:store.Timestamp.fromDate(new Date(sy,sm-1,sd,0,0,0,0)),endAt:store.Timestamp.fromDate(new Date(ey,em-1,ed,23,59,59,999)),status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():null};
+  try{
+   if(id)await store.updateDoc(store.doc(db,"announcements",id),data);else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"announcements"),data)}
+   resetAnnouncement();
+   if(status==="published"){say("announcement-list-message","Annonce publiée. Elle est visible sur l'accueil si sa date de début est aujourd'hui ou passée et si elle n'est pas expirée.");await loadAnnouncements();$("announcement-list").scrollIntoView({behavior:"smooth",block:"start"})}
+   else{say("announcement-message","Brouillon enregistré. Il reste privé.");say("announcement-list-message","Brouillon enregistré. Tu peux le publier directement depuis Mes annonces.");await loadAnnouncements();$("announcement-list").scrollIntoView({behavior:"smooth",block:"start"})}
+  }catch(e){console.error("Enregistrement de l'annonce impossible :",e);say("announcement-message","Enregistrement impossible. Rien n'a été confirmé. Vérifie Internet et ton compte administrateur.")}
+  finally{buttons.forEach(b=>b.disabled=false)}
+ });
+}
 $("announcement-cancel").addEventListener("click",resetAnnouncement);$("announcement-refresh").addEventListener("click",loadAnnouncements);
