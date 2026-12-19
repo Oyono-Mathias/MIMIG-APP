@@ -8,6 +8,10 @@
 - Couleurs : noir, blanc et doré.
 - Dépôt : https://github.com/Oyono-Mathias/MIMIG-APP
 - Branche principale : main.
+- Visibilité : dépôt public, décision prise et appliquée par le client le 19 décembre 2026 pour tester gratuitement GitHub Pages.
+- Le client sait que le site gratuit sera coupé si le dépôt redevient privé.
+- Avant livraison au client, décider entre garder le dépôt public, déplacer le site vers un autre hébergement, ou utiliser un nom de site propre au client.
+- Sécurité : ne jamais ajouter de mot de passe, clé privée, jeton ou autre secret dans ce dépôt public.
 
 ## Situation et ordre de priorité
 
