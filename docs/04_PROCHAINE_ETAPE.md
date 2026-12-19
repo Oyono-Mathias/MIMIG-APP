@@ -1,5 +1,7 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## Finaliser la connexion Firebase et créer le compte administrateur
+## Tester la connexion sur Android puis sécuriser Firestore
 
-Administrateur de test : `oyonomathias@gmail.com`. Créer cet utilisateur depuis Firebase Console > Authentication > Users > Add user, en choisissant son propre mot de passe; ne jamais communiquer ce mot de passe. La page `site/espace-client.html` attend encore la clé API Web (`apiKey`) dans `site/client.js`. La trouver : Paramètres du projet (roue dentée) > Général > Vos applications > application Web > SDK setup and configuration > Config. C'est une valeur publique, pas le secret Cloudinary. Ensuite tester l'accès autorisé et le refus d'un autre compte, puis déployer des règles Firestore deny-by-default avant d'activer les formulaires.
+La configuration Firebase Web est intégrée dans `site/client.js`. Le compte `oyonomathias@gmail.com` a été créé par le propriétaire. Ouvrir https://oyono-mathias.github.io/MIMIG-APP/espace-client.html, saisir cet e-mail et son propre mot de passe, vérifier que les trois boutons apparaissent, puis toucher Déconnexion. Si Firebase indique que le domaine n'est pas autorisé, ouvrir Firebase Console > Authentication > Settings > Authorized domains et ajouter `oyono-mathias.github.io`.
+
+Après le test de connexion, prochaine étape technique : établir les règles Firestore deny-by-default et une autorisation admin basée sur l'UID. Le contrôle d'e-mail dans le navigateur ne suffit pas à protéger les données. Ne pas activer les formulaires ni les uploads avant cette sécurité.

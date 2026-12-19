@@ -71,3 +71,8 @@ Les éléments toujours manquants sont les vraies photos du ministère, l'URL ex
 ## Espace client — administrateur de test (19 décembre 2026)
 
 Administrateur de test autorisé : `oyonomathias@gmail.com`. Aucun autre e-mail n'est autorisé actuellement; `mimigmission@gmail.com` n'est pas autorisé. Quand le client confirmera son adresse, elle remplacera celle de test, qui sera retirée; le client deviendra l'unique administrateur. Première interface ajoutée : `site/espace-client.html`, `site/client.css`, `site/client.js`; connexion Firebase Auth, contrôle exact de l'e-mail, déconnexion des autres comptes, récupération du mot de passe et trois boutons Ajouter un guide/annonce/photo. Les formulaires ne sont pas encore actifs. Clé API Web Firebase manquante : ne pas l'inventer; le propriétaire la récupère dans Paramètres du projet > Général > application Web > Config. Les règles Firestore strictes doivent être installées avant tout branchement de données. Aucun mot de passe demandé ni enregistré.
+
+
+## Connexion Firebase activée dans le code — 19 décembre 2026
+
+Le propriétaire a fourni la configuration de son application Web Firebase et confirmé avoir créé l'utilisateur administrateur `oyonomathias@gmail.com` dans Authentication > Users. La configuration complète est intégrée dans `site/client.js` : Project ID `studio-7350049333-61c31`, Auth domain `studio-7350049333-61c31.firebaseapp.com`, Storage bucket `studio-7350049333-61c31.firebasestorage.app`, Messaging Sender ID `401053589774`, App ID `1:401053589774:web:72c079db32e61f2f76f75f`. L'adresse de test reste l'unique adresse autorisée côté interface. Le propriétaire a choisi et conserve son mot de passe. Ne jamais l'enregistrer dans GitHub ni le demander.

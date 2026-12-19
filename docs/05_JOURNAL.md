@@ -166,3 +166,8 @@ Journal chronologique. Ajouter les nouvelles entrées en haut. Ne jamais effacer
 - Condition : solution de signature d'upload gratuite sans carte bancaire. Piste à vérifier : Cloudflare Workers gratuit; un preset Cloudinary non signé ne protège pas réellement l'accès admin.
 - Étape actuelle : le propriétaire active Email/Password dans Firebase Authentication. Ensuite, création Firestore en mode production, avec validation de la région à partir d'une capture d'écran.
 - Aucun code d'espace client écrit. Aucun changement Flutter.
+
+
+## 19 décembre 2026 — Branchement Firebase Auth
+
+Le propriétaire a envoyé la configuration complète Firebase Web et confirmé la création du compte `oyonomathias@gmail.com` dans Authentication > Users. Configuration intégrée dans `site/client.js` avec le project ID `studio-7350049333-61c31`. L'authentification e-mail/mot de passe, l'autorisation de l'adresse de test, la déconnexion automatique des autres e-mails, la récupération du mot de passe et la déconnexion manuelle sont actives dans le code. Publication Pages déclenchée par le commit; résultat à contrôler dans Actions. Les trois formulaires restent inactifs; Firestore rules restent à sécuriser avant les données.

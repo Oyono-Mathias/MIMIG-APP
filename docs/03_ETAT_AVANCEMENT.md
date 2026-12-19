@@ -81,3 +81,8 @@ Le propriétaire valide le plan de l'espace client et confirme que Firebase et C
 Condition : pas de carte bancaire. Une solution de signature Cloudinary sécurisée et gratuite sans carte doit être validée avant d'écrire le moindre code. Piste envisagée : Cloudflare Workers gratuit; à vérifier au moment de l'implémentation. Les uploads Cloudinary non signés ne sont pas considérés comme une sécurité suffisante pour un espace admin.
 
 **Étape en cours : Étape 1 — configuration Firebase par le propriétaire depuis son téléphone.** Instructions envoyées pour activer le fournisseur E-mail/Mot de passe dans Authentication. Ensuite, création Firestore en mode production; attendre une capture des régions proposées avant de choisir la région. Aucun code d'espace client, aucune règle Firestore et aucune connexion Cloudinary n'ont encore été implémentés. Flutter reste en pause.
+
+
+## Connexion Firebase — intégration du 19 décembre 2026
+
+La configuration Web complète fournie par le propriétaire est intégrée dans `site/client.js`. Le compte `oyonomathias@gmail.com` a été créé par le propriétaire dans Firebase Authentication. La connexion par e-mail/mot de passe, l'écoute de session, le refus et la déconnexion des autres e-mails, et la déconnexion volontaire sont implémentés. Les trois boutons du tableau de bord sont visibles; les formulaires ne sont pas encore actifs. Le déploiement GitHub Pages doit être vérifié après le commit. Si Firebase retourne `auth/unauthorized-domain`, ajouter `oyono-mathias.github.io` dans Authentication > Settings > Authorized domains. Règles Firestore strictes à mettre en place avant tout accès aux contenus.

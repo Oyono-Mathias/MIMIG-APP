@@ -231,3 +231,8 @@ Un preset Cloudinary unsigned peut téléverser sans serveur, mais son nom est v
 ### Étape de configuration actuelle
 
 Le plan est validé. Le propriétaire configure lui-même Firebase depuis Android : activer le fournisseur Email/Password dans Authentication, sans formulaire d'inscription publique dans le site. Ensuite créer Firestore en mode production. Ne pas sélectionner de région sans examiner les options affichées au propriétaire. Aucun code de l'espace client n'est encore écrit; Flutter reste en pause.
+
+
+## Configuration Firebase Web utilisée par l'espace client
+
+`site/client.js` initialise Firebase avec les valeurs de configuration Web communiquées par le propriétaire : `projectId: studio-7350049333-61c31`, `authDomain: studio-7350049333-61c31.firebaseapp.com`, `storageBucket: studio-7350049333-61c31.firebasestorage.app`, `messagingSenderId: 401053589774`, `appId: 1:401053589774:web:72c079db32e61f2f76f75f`. La clé API Web est intégrée au JavaScript client, où Firebase la destine à l'identification du projet; elle ne doit pas être considérée comme un secret d'accès aux données. Protéger le projet avec des règles Firestore, restrictions de clé API si approprié, et autorisations Firebase Auth. Compte admin de test : `oyonomathias@gmail.com`. Mot de passe conservé exclusivement par le propriétaire.
