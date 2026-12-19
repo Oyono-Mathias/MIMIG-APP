@@ -1,3 +1,11 @@
+# 19 décembre 2026 — Correctif affichage et Firebase non bloquant
+
+- Inspection de `site/index.html`, `site/espace-client.html`, CSS et JavaScript associés.
+- L'accueil ne dépend pas de Firebase. Dans l'espace client, les imports Firebase statiques arrêtaient le module si le CDN ne répondait pas; remplacés par des imports dynamiques protégés.
+- La page affiche désormais un message français en cas d'indisponibilité Firebase sans bloquer le formulaire HTML.
+- Project ID confirmé caractère par caractère depuis la configuration fournie : `studio-7350049333-61c31`.
+- Publication GitHub Pages à contrôler; le rendu Android reste à tester.
+
 # 19 décembre 2026 — Décision espace client, en attente de validation du plan
 
 - Le propriétaire décide que le client du ministère publiera lui-même guides de méditation, annonces/publicités et photos depuis un espace protégé par e-mail et mot de passe.

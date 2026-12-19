@@ -86,3 +86,8 @@ Condition : pas de carte bancaire. Une solution de signature Cloudinary sécuris
 ## Connexion Firebase — intégration du 19 décembre 2026
 
 La configuration Web complète fournie par le propriétaire est intégrée dans `site/client.js`. Le compte `oyonomathias@gmail.com` a été créé par le propriétaire dans Firebase Authentication. La connexion par e-mail/mot de passe, l'écoute de session, le refus et la déconnexion des autres e-mails, et la déconnexion volontaire sont implémentés. Les trois boutons du tableau de bord sont visibles; les formulaires ne sont pas encore actifs. Le déploiement GitHub Pages doit être vérifié après le commit. Si Firebase retourne `auth/unauthorized-domain`, ajouter `oyono-mathias.github.io` dans Authentication > Settings > Authorized domains. Règles Firestore strictes à mettre en place avant tout accès aux contenus.
+
+
+## Correctif Firebase non bloquant — 19 décembre 2026
+
+Le code des deux pages a été inspecté. L'accueil est statique et ne dépend pas de Firebase. Dans l'espace client, les imports Firebase statiques pouvaient arrêter tout le module si le CDN ne répondait pas. Ils sont remplacés par des imports dynamiques protégés par try/catch : le formulaire HTML reste visible et un message français indique l'indisponibilité. Les ressources de l'accueil sont versionnées pour éviter un cache Android ancien. Configuration vérifiée : projectId exact `studio-7350049333-61c31`, authDomain `studio-7350049333-61c31.firebaseapp.com`, storageBucket `studio-7350049333-61c31.firebasestorage.app`, sender ID `401053589774`, app ID `1:401053589774:web:72c079db32e61f2f76f75f`. Le test visuel Android reste indispensable.
