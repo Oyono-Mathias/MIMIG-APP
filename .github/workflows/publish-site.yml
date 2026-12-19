@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "site/**"
-      - ".github/workflows/publish-site.yml"
   workflow_dispatch:
 
 permissions:
