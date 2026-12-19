@@ -5,7 +5,9 @@
 - Tableau de bord remplacé par un gestionnaire Guides : titre, période, résumé, texte complet; enregistrer en brouillon ou publier; liste, modification et suppression.
 - La page publique effectue une requête filtrée `where('status', '==', 'published')`; les brouillons ne sont pas visibles publiquement.
 - Rendu des textes via les API DOM/textContent pour éviter l'interprétation HTML du contenu Firestore.
-- Annonces et photos non activées; aucun changement Flutter. Déploiement et tests à vérifier.
+- Annonces et photos non activées; aucun changement Flutter.
+- Run GitHub Actions `50520811304` terminé avec succès : job de déploiement et test Playwright sur pages publiées (mobile et ordinateur) tous deux verts. Le test navigateur confirme les pages publiées et les contrôles visuels/JavaScript du workflow; il ne remplace pas un test Firestore authentifié sur le téléphone.
+- Étape suivante unique : le client teste l'enregistrement d'un brouillon depuis Android avec WARP activé.
 
 # 19 décembre 2026 — Correctif affichage et Firebase non bloquant
 

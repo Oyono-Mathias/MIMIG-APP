@@ -2,7 +2,7 @@
 
 ## Étape Guides — intégration initiale (19 décembre 2026)
 
-Après confirmation du propriétaire que les règles Firestore ont été publiées, le code de gestion des guides est ajouté : formulaire avec titre, mois/période, résumé et texte complet; sauvegarde en `draft` ou publication en `published`; liste admin avec modification et suppression; page publique filtrée par `status == 'published'`. Les brouillons restent privés. Le déploiement et les tests automatiques doivent encore être contrôlés, puis un test Android réel est requis. Annonces et photos non activées; Flutter non modifié.
+Après confirmation du propriétaire que les règles Firestore ont été publiées, le code de gestion des guides est ajouté : formulaire avec titre, mois/période, résumé et texte complet; sauvegarde en `draft` ou publication en `published`; liste admin avec modification et suppression; page publique filtrée par `status == 'published'`. Les brouillons restent privés. Le déploiement GitHub Pages et le contrôle automatique Playwright mobile/ordinateur sont terminés avec succès (run 50520811304, 19 décembre 2026). Le test fonctionnel réel sur Android reste requis. Annonces et photos non activées; Flutter non modifié.
 # 03 — ÉTAT D'AVANCEMENT
 
 **Dernière mise à jour : 19 décembre 2026.**
