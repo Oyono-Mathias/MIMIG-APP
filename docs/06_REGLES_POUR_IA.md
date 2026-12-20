@@ -1,3 +1,13 @@
+## 20 décembre 2026 — Tests réels validés et limites connues
+
+51. Le propriétaire confirme que Guides (brouillon privé, publication publique, suppression), Annonces (brouillon privé, publication sur l'accueil selon les dates, suppression) et Photos (upload téléphone via Worker Cloudflare + Cloudinary, brouillon privé, publication dans photos.html, suppression Firestore et disparition du site) ont tous été testés avec succès sur Android.
+52. Les règles Firestore sont publiées : les visiteurs lisent seulement les contenus publiés dans guides, announcements et photos; seul oyonomathias@gmail.com peut créer, modifier et supprimer.
+53. oyonomathias@gmail.com est un compte de test, pas l'adresse définitive du client. Le remplacer uniquement après confirmation explicite de l'adresse du client final; ne jamais la deviner.
+54. Limite de suppression Photos : la suppression Firestore retire la photo du site, mais ne supprime pas encore le fichier image de Cloudinary. Le nettoyage Cloudinary est une tâche ultérieure. Ne pas affirmer que le fichier Cloudinary est supprimé.
+55. Lors d'une mise à jour de mémoire uniquement, ne modifier aucun fichier de code du site, aucun fichier Flutter et aucune configuration Cloudflare/Firebase.
+
+---
+
 
 ## 20 décembre 2026 — Règles du module Photos
 
@@ -58,5 +68,5 @@
 35. Comptes existants : Firebase Project ID `studio-735004933-61c31`, Auth domain `studio-735004933-61c31.firebaseapp.com`, Web App ID `1:401053589774:web:72c079db32e61f2f76f75f`; Cloudinary cloud name `dk3gqt62e`.
 36. Ces valeurs sont des identifiants/configurations publiques. Ne jamais demander la clé secrète Cloudinary, ne jamais la placer dans GitHub, et ne jamais demander le mot de passe du client.
 37. Condition absolue : pas de carte bancaire. Avant tout code d'upload Cloudinary, vérifier une solution serveur signée gratuite sans carte. Étudier Cloudflare Workers gratuit; si carte requise, arrêter et prévenir le propriétaire. Ne pas présenter un upload Cloudinary non signé comme protégé contre les tiers.
-38. Étape en cours : Étape 1, activation Email/Password dans Firebase Authentication, puis création Firestore en mode production. Attendre le retour/capture du propriétaire avant de passer à la suite.
+38. Les intégrations Guides, Annonces et Photos sont implémentées et leurs tests réels Android sont confirmés réussis. Les règles Firestore sont publiées.
 39. Pas de code espace client avant retour de l'étape Firebase; pas de modification Flutter.
