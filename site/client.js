@@ -18,7 +18,7 @@ function showGuideCoverPreview(url){const wrap=$("guide-cover-preview-wrap"),img
 function resetGuideCover(){if(guideCoverPreviewUrl){URL.revokeObjectURL(guideCoverPreviewUrl);guideCoverPreviewUrl=null}selectedGuideCover=null;guideCoverExisting=null;guideCoverRemoved=false;$("guide-cover-file").value="";showGuideCoverPreview("")}
 $("guide-cover-choose").addEventListener("click",()=>$("guide-cover-file").click());
 $("guide-cover-change").addEventListener("click",()=>$("guide-cover-file").click());
-$("guide-cover-remove").addEventListener("click",()=>{resetGuideCover();guideCoverRemoved=true;say("guide-message","La couverture sera retirée lorsque vous enregistrerez le guide.")});
+$("guide-cover-remove").addEventListener("click",()=>{if(guideCoverPreviewUrl){URL.revokeObjectURL(guideCoverPreviewUrl);guideCoverPreviewUrl=null}selectedGuideCover=null;$("guide-cover-file").value="";showGuideCoverPreview("");guideCoverRemoved=true;say("guide-message","La couverture sera retirée lorsque vous enregistrerez le guide.")});
 $("guide-cover-file").addEventListener("change",()=>{const file=$("guide-cover-file").files?.[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("guide-message","Choisissez une image JPG, PNG ou WebP de 10 Mo maximum.");$("guide-cover-file").value="";return}selectedGuideCover=file;guideCoverRemoved=false;if(guideCoverPreviewUrl)URL.revokeObjectURL(guideCoverPreviewUrl);guideCoverPreviewUrl=URL.createObjectURL(file);$("guide-cover-preview").src=guideCoverPreviewUrl;$("guide-cover-preview-wrap").hidden=false;say("guide-message","Aperçu de la couverture prêt.")});
 async function loadGuides(){
  const list=$("guide-list");list.textContent="Chargement des guides…";
