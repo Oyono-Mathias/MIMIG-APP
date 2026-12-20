@@ -229,3 +229,7 @@ Toutes les confirmations de l'espace client, y compris les publications rapides 
 ## Décision interface — chargement de connexion version 42
 
 Le chargement de l'authentification doit être un écran fixe plein écran et non un texte sous le bouton. Le logo est entouré d'un cercle doré rotatif, accompagné d'une barre animée; toute interaction est couverte pendant l'attente. En erreur, retour au formulaire avec l'e-mail conservé et message dans une carte sombre rouge discrète. Les champs de connexion doivent neutraliser le fond blanc de l'autoremplissage navigateur. La logique Firebase et la liste des deux administrateurs ne sont pas modifiées.
+
+## Décision interface — version 43
+
+Un composant de chargement plein écran unique est réutilisé pour les actions longues de l'espace client; seul son libellé varie selon l'action. Un verrou de soumission évite les doubles actions. Les résultats sont rendus dans des cartes de statut sombres : succès or/vert, erreurs rouge discret. En cas d'échec, le formulaire reste rempli. Les formulaires Guides, Annonces et Photos adoptent le thème noir/doré intégral, y compris champs date, textarea, select, zone de fichier et aperçu. La logique métier et les autorisations restent intactes.
