@@ -278,3 +278,8 @@ La page `site/horaires.html` est désormais noire et dorée de haut en bas, avec
 Modifications enregistrées dans site/espace-client.html et site/client.js. Le style des trois listes est noir et doré, titres blancs corrigés, résumés gris clair, dates en haut à droite, statuts en haut à gauche, actions tactiles côte à côte et aperçus photo conservés. Actualiser est gardé sous forme de petit bouton sombre doré à droite.
 
 La fenêtre de suppression est personnalisée et affiche le bon type (guide/annonce/photo) et le titre réel. Annulation par bouton ou clic extérieur; validation exécute la suppression et recharge la liste. Les confirmations de publication ont aussi été converties pour éliminer les boîtes natives partout. Vérification du code : zéro appel confirm() ou alert() dans site/client.js. Test réel Android après publication encore requis.
+
+
+## Version 42 — chargement et erreurs de connexion
+
+L'écran de connexion plein écran a été ajouté dans `site/espace-client.html` et son affichage piloté dans `site/client.js`. Le formulaire est masqué pendant l'authentification; le loader noir/doré présente logo, cercle rotatif, textes et barre animée. Réussite : fermeture du loader et ouverture du tableau de bord. Erreur : fermeture du loader, retour au formulaire, e-mail conservé et message dans une carte sombre bordée de rouge. Les champs e-mail/mot de passe gardent fond sombre et texte blanc avec les règles CSS anti-autofill. Cache client v42. Les deux comptes autorisés sont conservés. Test réel Android et vérification du déploiement GitHub Pages restent à effectuer.
