@@ -1,3 +1,12 @@
+# ÉTAT ACTUEL — 20 décembre 2026 (mise à jour Photos)
+
+Le Worker Cloudflare `mimig-photo-signature` est déployé et configuré. Vérification directe de ses bindings Production le 20 décembre 2026 : `FIREBASE_PROJECT_ID` (plain_text), `CLOUDINARY_CLOUD_NAME` (plain_text), `CLOUDINARY_API_KEY` (plain_text) et `CLOUDINARY_API_SECRET` (secret_text) sont tous présents. La valeur du secret n'a pas été lue ni exposée. Le code Worker a été étendu pour signer les uploads et les suppressions d'images dans le dossier fixe `mimig/photos`, après vérification cryptographique du Firebase ID token et de l'adresse exacte `oyonomathias@gmail.com`.
+
+Le troisième module Photos est maintenant codé dans le site : formulaire admin avec aperçu local, titre, description facultative, catégorie, brouillon/publication; transfert direct navigateur vers Cloudinary après signature du Worker; métadonnées dans Firestore; liste Mes photos (aperçu, statut, Modifier, Publier pour brouillon, Supprimer); galerie publique séparée `site/photos.html` qui lit uniquement les documents `published`. Les livraisons de la galerie utilisent les transformations Cloudinary `f_auto,q_auto,w_1000,c_limit` et le chargement paresseux. Les images sont redimensionnées/compressées en WebP côté navigateur quand le navigateur le permet, avec conservation d'un fallback au fichier d'origine.
+
+Les règles complètes Guides + Annonces + Photos sont dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Le propriétaire doit les coller intégralement et cliquer Publier dans Firebase avant de tester les opérations Photos. Le code Guides et Annonces n'a pas été modifié; les pages Flutter restent intactes. Le déploiement GitHub Pages et le test navigateur Actions sont à vérifier après le commit final. Les tests réels sur Android (signature Worker, upload Cloudinary, Firestore, publication, galerie et suppression) restent à effectuer par le propriétaire. Aucun secret n'a été ajouté à GitHub.
+
+---
 
 
 ## Connexion Cloudflare Workers Builds depuis GitHub — 19 décembre 2026
