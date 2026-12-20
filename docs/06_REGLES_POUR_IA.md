@@ -12,7 +12,7 @@
 40. Le propriétaire confirme que le Worker Cloudflare `mimig-photo-signature` existe et fournit son URL `https://mimig-photo-signature.oyonomathias.workers.dev`. Pour mettre à jour son code, utiliser désormais Cloudflare Workers Builds connecté au dépôt GitHub; ne plus demander de copier-coller le code dans l'éditeur Cloudflare.
 41. Le fichier `wrangler.toml` doit rester à la racine et conserver `name = "mimig-photo-signature"` et `main = "worker/mimig-photo-signature.js"`. Le nom doit correspondre exactement au Worker existant dans Cloudflare.
 42. Dans Workers Builds pour ce dépôt : Build command vide; Deploy command `npx wrangler deploy`; Root directory vide (racine par défaut `/`). Branche de production `main`.
-43. Ne jamais placer les variables runtime ou secrets Cloudinary dans GitHub, `wrangler.toml`, le Build command ou les variables de build. Le propriétaire les saisira uniquement dans les paramètres runtime du Worker Cloudflare.
+43. Ne jamais placer un secret Cloudinary dans GitHub, `wrangler.toml`, le Build command ou les variables de build. Les seules valeurs publiques `FIREBASE_PROJECT_ID`, `CLOUDINARY_CLOUD_NAME` et `CLOUDINARY_API_KEY` peuvent être déclarées dans `[vars]` de `wrangler.toml` pour que Workers Builds les conserve. `CLOUDINARY_API_SECRET` reste uniquement un Secret dans Cloudflare.
 44. Ne déclarer la connexion ni le déploiement réussis qu'après que le propriétaire a confirmé le résultat Cloudflare ou qu'un statut de déploiement vérifiable a été observé.
 # 06 — RÈGLES OBLIGATOIRES POUR TOUTE IA
 
