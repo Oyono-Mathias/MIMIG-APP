@@ -28,3 +28,8 @@ Faire un contrôle visuel sur téléphone Android de `site/espace-client.html?v=
 ## Vérification de la nouvelle navigation — 20 décembre 2026
 
 Après publication GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=28` sur Android. Vérifier connexion et déconnexion, navigation entre les quatre écrans, compteurs, ouverture/fermeture des aides, ajout et modification des trois contenus, retour sans enregistrer et retour automatique à la liste après enregistrement. Confirmer que les opérations Firestore et l'envoi Cloudinary fonctionnent comme avant.
+
+
+## Test après correctifs espace client — 20 décembre 2026
+
+Ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=29` après réussite du workflow Pages. Vérifier sur Android : (1) le bloc « ESPACE PRIVÉ » est visible avant connexion et disparaît après connexion; (2) « ← Accueil » est seul sur sa ligne et le titre doré est dessous dans Guides, Annonces et Photos; (3) icônes maison, livre ouvert, haut-parleur et paysage sont claires et dorées sur cartes/navigation; (4) connexion, déconnexion, formulaires, création, modification, publication, suppression, compteurs et aides repliables fonctionnent toujours.
