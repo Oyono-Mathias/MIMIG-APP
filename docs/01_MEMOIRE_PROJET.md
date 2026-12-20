@@ -156,3 +156,8 @@ Le propriétaire confirme le test complet sur téléphone Android : brouillon pr
 Le propriétaire demande un formulaire Photos : sélectionner une image du téléphone, titre, description facultative, catégorie, enregistrer en brouillon ou publier; gestion Mes photos (Brouillon/Publié, Modifier, Supprimer); galerie publique affichant uniquement les photos publiées; images allégées automatiquement pour connexion faible. Cloudinary cloud name `dk3gqt62e`. Seul `oyonomathias@gmail.com` est autorisé à envoyer. Aucun visiteur ne doit pouvoir téléverser vers Cloudinary.
 
 Contraintes absolues : aucune carte bancaire; la clé secrète Cloudinary ne doit jamais être demandée, envoyée dans la conversation ou stockée dans GitHub. Étudier un Cloudflare Worker gratuit qui vérifie le jeton Firebase Authentication et l'e-mail exact avant de signer l'upload Cloudinary. Ne pas commencer le code avant création et vérification du compte Cloudflare et configuration du secret directement dans le tableau de bord Cloudflare par le propriétaire. Avancer une seule étape à la fois.
+
+
+## Aide intégrée à l'espace client — 20 décembre 2026
+
+La page `site/espace-client.html` présente maintenant, juste au-dessus de chacun des formulaires Guides, Annonces et Photos, un petit encadré d'aide en français simple. Chaque encadré explique les étapes de saisie, la différence entre brouillon privé et publication publique; celui des photos rappelle d'attendre la fin de l'envoi sans fermer la page. Présentation mobile-first, fond noir, texte blanc et accents dorés. Aucun formulaire, bouton, code Firebase/Cloudinary/Cloudflare, règle Firestore ou fichier Flutter n'a été modifié.
