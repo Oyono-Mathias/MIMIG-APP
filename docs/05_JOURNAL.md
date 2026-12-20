@@ -316,3 +316,7 @@ Réorganisation de `site/espace-client.html` en Accueil, Guides, Annonces et Pho
 ## 20 décembre 2026 — Retouches visuelles ciblées espace client
 
 À la demande du propriétaire, modification de `site/espace-client.html` seulement. Le bloc d'introduction est désormais caché lorsque le dashboard est affiché; le lien Retour et l'étiquette de section sont empilés; les icônes des cartes et de la navigation sont des SVG inline dorés. Aucune modification de `site/client.js`, Firebase, Firestore, Cloudinary, Cloudflare, Flutter ou des autres pages. Commit : `a96b3937413c773f1204dda828c552840fc3932c`. Version de test : `?v=29`.
+
+## 20 décembre 2026 — Retour aux couleurs initiales des aides
+
+Correction ciblée dans `site/espace-client.html` : les trois encadrés d'aide ont maintenant un fond noir dans tous les états; titre et flèche dorés; étapes blanc cassé en caractères plus grands; bordure dorée fine. Aucun texte d'étape ni comportement n'a été modifié. Aucun autre fichier de code ni service externe touché. Commit : `5d521e05f39b19eea2e75ad566851c6f8d9774c9`. Test prévu avec `?v=30`.
