@@ -16,7 +16,7 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
  const snap=await fs.getDocs(q);const guides=snap.docs.map(d=>d.data()).sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
  list.replaceChildren();
  if(!guides.length){message.textContent="Aucun guide n'est publié pour le moment. Revenez bientôt.";return}
- message.textContent="";
+ message.remove();
  for(const g of guides){
   const article=make("article","guide-card"),cardCover=coverImage(g.coverImageUrl,g.title,"guide-card-cover");
   if(cardCover)article.append(cardCover);
@@ -25,10 +25,11 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
   article.append(make("p","guide-summary",g.summary||""));
   const price=formatPrice(g.price);if(price){const p=make("p","guide-price","Prix : ");p.append(make("strong","",price));article.append(p)}
   article.append(orderLink(g.title));
-  const details=make("details","guide-presentation"),body=make("div","guide-text");
-  details.append(make("summary","","Voir la présentation"));
-  const readerCover=coverImage(g.coverImageUrl,g.title,"guide-reader-cover");if(readerCover)body.append(readerCover);
+  const details=make("details","guide-presentation"),body=make("div","guide-text"),toggle=make("summary","","Voir la présentation");
+  details.append(toggle);
   String(g.content||"").split(/\n{2,}/).forEach(p=>body.append(make("p","",p)));
-  body.append(orderLink(g.title));details.append(body);article.append(details);list.append(article);
+  body.append(orderLink(g.title));details.append(body);
+  details.addEventListener("toggle",()=>{toggle.textContent=details.open?"Fermer la présentation":"Voir la présentation"});
+  article.append(details);list.append(article);
  }
  }catch(e){console.error("Guides publics :",e);message.textContent="Les guides ne peuvent pas être chargés pour le moment. Vérifiez votre connexion Internet et revenez plus tard."}})();
