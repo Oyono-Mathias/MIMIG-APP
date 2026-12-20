@@ -137,7 +137,7 @@ Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter
 
 Le propriétaire confirme le test complet sur téléphone Android : brouillon privé; annonce publiée visible sur l'accueil lorsque sa date de début est arrivée; annonces de test supprimées; section Annonces automatiquement absente lorsqu'il ne reste aucune annonce active. Le module Annonces est validé. Ne pas le modifier pendant le chantier Photos, sauf demande explicite ou bug confirmé.
 
-## Troisième formulaire — Photos (préparation, pas encore codé)
+## Historique — préparation du troisième formulaire Photos (supersédée le 20 décembre 2026)
 
 Le propriétaire demande un formulaire Photos : sélectionner une image du téléphone, titre, description facultative, catégorie, enregistrer en brouillon ou publier; gestion Mes photos (Brouillon/Publié, Modifier, Supprimer); galerie publique affichant uniquement les photos publiées; images allégées automatiquement pour connexion faible. Cloudinary cloud name `dk3gqt62e`. Seul `oyonomathias@gmail.com` est autorisé à envoyer. Aucun visiteur ne doit pouvoir téléverser vers Cloudinary.
 
