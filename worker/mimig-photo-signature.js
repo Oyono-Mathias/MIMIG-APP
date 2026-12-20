@@ -16,7 +16,7 @@
  */
 
 const ALLOWED_ORIGIN = "https://oyono-mathias.github.io";
-const ADMIN_EMAIL = "oyonomathias@gmail.com";
+const ADMIN_EMAILS = new Set(["oyonomathias@gmail.com", "mimigmission@gmail.com"]);
 const CLOUDINARY_FOLDER = "mimig/photos";
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 
@@ -97,7 +97,7 @@ async function verifyFirebaseIdToken(token, projectId) {
   );
   if (!valid) throw new Error("Signature du jeton Firebase incorrecte.");
 
-  if (claims.email !== ADMIN_EMAIL) {
+  if (!ADMIN_EMAILS.has((claims.email || "").trim().toLowerCase())) {
     throw new Error("Ce compte n'est pas autorisé à envoyer des photos.");
   }
 
