@@ -275,3 +275,13 @@ Le propriétaire a signalé qu'une annonce commencée aujourd'hui restait absent
 Corrections : validation française du titre, texte, deux dates, ordre chronologique et paire bouton/lien; création des dates à partir des composants locaux année/mois/jour pour éviter les décalages UTC; confirmation et mise à jour du statut published, publishedAt et updatedAt depuis le formulaire ou directement depuis la liste; messages de succès/échec visibles dans Mes annonces; rechargement de la liste et défilement automatique après publication; raccourcis vers les formulaires et listes et liens Retour au tableau de bord. La section publique conserve une requête Firestore limitée à status == published, filtre les dates en JavaScript et n'apparaît qu'après rendu des annonces actives. Elle reste entre la bannière et Nos Activités.
 
 Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter n'a été modifié. Le test automatisé contrôle le placement de la section publique, le rendu d'une annonce active simulée et la structure des pages; il ne modifie pas la base Firebase réelle. La publication réelle d'une annonce reste à confirmer par le propriétaire sur Android après déploiement.
+
+
+## 20 décembre 2026 — Vérification et publication du module Photos
+
+- Vérification de la branche `main` et des fichiers Photos : formulaire `#photo-form`, aperçu local, sélection JPG/PNG/WebP (10 Mo max), titre, description facultative, catégorie, brouillon/publication, liste Mes photos, modification, publication des brouillons, suppression et retour au tableau de bord.
+- Vérification du transfert : jeton Firebase ID transmis au Worker Cloudflare; signature limitée au dossier `mimig/photos`; envoi direct du navigateur vers Cloudinary; métadonnées dans Firestore. Aucun secret n'est présent dans le dépôt.
+- Vérification de la galerie `site/photos.html` : lecture filtrée `status == published`, transformations `f_auto,q_auto,w_1000,c_limit`, `loading=lazy`, `decoding=async`.
+- Règles complètes des collections `guides`, `announcements` et `photos` disponibles dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Le propriétaire doit encore les coller et les publier dans Firebase avant le test fonctionnel Photos.
+- GitHub Actions `Publish MIMIG website` run 50607584294 (#80) : `completed / success`; publication Pages et tests Playwright mobile/ordinateur réussis. Le test Photos utilise des données simulées; il ne teste pas l'authentification réelle, Cloudinary ni Firestore réel.
+- Guides et Annonces conservés sans modification. Prochaine étape unique : publier les règles Firestore complètes, puis tester Photos sur Android bouton par bouton.
