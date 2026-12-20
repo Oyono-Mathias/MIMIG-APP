@@ -486,3 +486,11 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 ## Version 40 — Détails techniques
 
 `site/horaires.html` utilise `body.schedule-page` et `section.schedule-content`; les deux horaires et leurs textes sont conservés, la carte adresse contient une seule occurrence de l'adresse, et le bouton conserve `https://wa.me/23675866706`. Les icônes horloge, position et WhatsApp sont des SVG inline. `site/styles.css` ajoute des règles limitées à `.schedule-page` et `.schedule-content`, avec ajustements sous 360 px; les règles du footer partagé ne sont pas touchées. Cache-busters Horaires `styles.css?v=40` et `script.js?v=40`. Dans `site/client.js`, seul l'appel qui affichait le message technique au chargement est supprimé. `site/espace-client.html` charge `client.js?v=40`; aucune fonction d'authentification n'est modifiée.
+
+
+## Version 41 — détails techniques listes et confirmations
+
+- site/espace-client.html : cache CSS client client.css?v=41, script métier client.js?v=41; styles locaux ciblés aux écrans screen-guides, screen-announcements, screen-photos; panneau de liste transparent; cartes .guide-admin-item sombres, bordure or, texte explicite; .photo-admin-item conserve une image large; boutons Actualiser gardés à droite.
+- Fenêtre #mimig-confirm avec role=dialog, aria-modal, overlay sombre, carte noire bordure dorée, SVG poubelle, titre et message via textContent; annulation par bouton, clic extérieur ou Échap; validation par bouton rouge. Les publications rapides réutilisent le composant avec un état doré distinct.
+- site/client.js : les cinq appels confirm() (trois suppressions, deux publications rapides) remplacés par await window.mimigConfirm(...). Vérification statique : aucun confirm( ni alert( restant. Après accord, les mêmes opérations Firestore/Cloudinary et rechargements de listes s'exécutent.
+- Aucun changement aux règles Firestore, Firebase config, Cloudinary, Worker Cloudflare, pages publiques, menu, footer public, Flutter ou autorisations admin.
