@@ -208,3 +208,8 @@ Ajoutés et enregistrés dans `site/espace-client.html` : trois encadrés explic
 ## Espace client restructuré — 20 décembre 2026
 
 La page `site/espace-client.html` comporte maintenant quatre écrans de navigation (Accueil, Guides, Annonces, Photos), une barre fixe inférieure et trois écrans de formulaire distincts. Les cartes d'accueil affichent les nombres d'éléments trouvés dans les listes Firestore chargées. Les aides sont repliables et fermées par défaut. Les actions Modifier ouvrent le formulaire correspondant; les boutons de retour ramènent à la liste; après succès de sauvegarde, l'écran de liste correspondant est réaffiché. Le code métier `client.js` et tous les services externes restent inchangés. Cette restructuration vient d'être enregistrée; les contrôles automatiques et le test Android réel restent à effectuer après publication.
+
+
+## Correctifs espace client — 20 décembre 2026
+
+Commit de code : `a96b3937413c773f1204dda828c552840fc3932c`. Seul `site/espace-client.html` a été modifié. Contrôles structurels : introduction identifiée et masquée via classe d'état authentifié synchronisée avec l'attribut `hidden` du tableau de bord; titres de section forcés sur des lignes distinctes; sept éléments SVG inline présents (trois cartes et quatre destinations de navigation); anciens glyphes remplacés. Les formulaires, IDs, gestionnaires métier et `site/client.js` restent inchangés. La validation visuelle et fonctionnelle sur téléphone Android reste à faire après publication.
