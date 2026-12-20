@@ -1,3 +1,10 @@
+## 20 décembre 2026 — Troisième formulaire Photos
+
+Le propriétaire confirme que les quatre bindings Production du Worker sont présents, y compris le secret Cloudinary saisi directement dans Cloudflare. Décision : utiliser le Worker `mimig-photo-signature` pour vérifier le Firebase ID token et signer côté serveur l'upload et la suppression des fichiers; le navigateur envoie les octets directement à Cloudinary dans `mimig/photos`. Le secret ne doit jamais être lu, copié ou ajouté à GitHub.
+
+Les métadonnées photo sont stockées dans Firestore, collection `photos`; les visiteurs ne lisent que les documents publiés, l'admin `oyonomathias@gmail.com` peut gérer tous les documents. Les images publiques sont servies via les transformations Cloudinary automatiques de format/qualité et largeur, avec chargement différé. Les guides et annonces sont préservés.
+
+---
 
 
 ## 19 décembre 2026 — Déploiement Worker via Cloudflare Workers Builds
