@@ -164,3 +164,8 @@ Décision appliquée : intégrer les consignes d'utilisation directement au-dess
 ## Navigation de l'espace client — 20 décembre 2026
 
 Décision appliquée : transformer `site/espace-client.html` en écrans séparés sans rechargement de page. Navigation inférieure fixe à quatre destinations, affichée uniquement dans le tableau de bord connecté; formulaires dédiés avec retour à la liste; cartes d'accueil avec nombres de contenus calculés à partir des listes chargées. Les trois aides existantes sont repliables par défaut. Le JavaScript métier `site/client.js` est volontairement inchangé afin de préserver les opérations déjà validées.
+
+
+## 20 décembre 2026 — Trois retouches visuelles espace client
+
+Décision appliquée dans `site/espace-client.html` seulement : masquer le bloc d'introduction après authentification; séparer visuellement le lien Retour Accueil du petit titre de section; remplacer les caractères/icônes approximatifs par des SVG inline dorés pour Accueil, Guides, Annonces et Photos. Aucun changement de fonction, service externe, logique métier ou autre page. Contrôle réel sur Android après publication requis.
