@@ -1,12 +1,20 @@
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
-## À faire par le propriétaire dans Firebase
+## État actuel : les trois modules sont validés
 
-Avant de tester le nouveau module Photos, ouvrir Firebase Console > Firestore Database > Règles, remplacer entièrement les règles actuelles par le contenu de `docs/REGLES_FIRESTORE_ACTUELLES.txt`, puis appuyer sur **Publier**.
+Le propriétaire confirme les tests réels réussis sur Android :
+- Guides : brouillon privé, publication publique, suppression.
+- Annonces : brouillon privé, publication sur l'accueil selon les dates, suppression.
+- Photos : upload depuis le téléphone via Cloudinary et le Worker `mimig-photo-signature`, brouillon privé, publication dans `photos.html`, suppression Firestore et disparition du site.
+- Règles Firestore publiées : visiteurs en lecture uniquement sur les contenus publiés; seul `oyonomathias@gmail.com` peut créer, modifier et supprimer.
 
-Ces règles conservent les accès existants aux guides et annonces et ajoutent la collection `photos`. Les visiteurs non connectés lisent uniquement les documents dont `status == 'published'`. Seul `oyonomathias@gmail.com` peut créer, modifier et supprimer dans les trois collections.
+L'adresse `oyonomathias@gmail.com` est un compte de test. **Prochaine action à réaliser seulement lorsque le client final aura confirmé son adresse e-mail : remplacer l'adresse de test par l'adresse confirmée dans les contrôles d'accès et les règles Firestore, puis tester l'accès administrateur.** Ne pas deviner cette adresse et ne pas utiliser `mimigmission@gmail.com` sans confirmation explicite.
 
-Après avoir publié les règles, ouvrir le site sur Android avec Internet et WARP si nécessaire, puis tester les boutons Photos dans l'ordre indiqué dans la réponse de livraison : brouillon, publication, galerie publique, modification et suppression. Ne pas utiliser de photos confidentielles pour le premier test.
+## Limite connue à planifier plus tard
+
+Lorsqu'une photo est supprimée, ses métadonnées Firestore sont supprimées et elle disparaît du site, mais son fichier reste dans Cloudinary. Prévoir une opération de nettoyage des fichiers orphelins Cloudinary dans une étape ultérieure. Ne pas prétendre que la suppression Cloudinary fonctionne actuellement.
+
+Aucune modification du code du site n'est demandée pour le moment.
 
 URL espace client : https://oyono-mathias.github.io/MIMIG-APP/espace-client.html
 URL galerie : https://oyono-mathias.github.io/MIMIG-APP/photos.html
