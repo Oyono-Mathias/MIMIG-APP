@@ -198,3 +198,8 @@ Le propriétaire confirme le test fonctionnel complet sur son téléphone Androi
 ## Photos — étape de préparation
 
 Aucun formulaire photo, Worker ou upload n'est encore créé. Contraintes confirmées : compte administrateur unique `oyonomathias@gmail.com`; Cloudinary cloud name `dk3gqt62e`; aucune carte bancaire; secret Cloudinary exclusivement dans les Secrets du Worker Cloudflare; vérification Firebase Auth côté serveur avant signature; galerie publique limitée aux photos publiées; brouillons privés; images dérivées compressées/redimensionnées pour affichage mobile. Prochaine action : le propriétaire crée uniquement son compte Cloudflare, en sélectionnant le plan Free et en s'arrêtant si une carte bancaire est demandée.
+
+
+## Guides d'aide de l'espace client — 20 décembre 2026
+
+Ajoutés et enregistrés dans `site/espace-client.html` : trois encadrés explicatifs placés avant les formulaires Guides, Annonces et Photos. Le texte indique les étapes de saisie, le comportement des brouillons et publications, les dates des annonces et la consigne de ne pas fermer la page pendant l'upload photo. Style compact mobile-first noir/blanc/doré. Modification limitée à cette page pour le code du site. Aucun test Android réel de ces nouveaux encadrés n'est encore confirmé; faire un contrôle visuel après publication.
