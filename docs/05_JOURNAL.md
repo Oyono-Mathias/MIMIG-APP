@@ -324,3 +324,7 @@ Correction ciblée dans `site/espace-client.html` : les trois encadrés d'aide o
 ## 20 décembre 2026 — Correction renforcée des trois encadrés d'aide
 
 Retour Android : le titre de l'aide Annonces était noir et les étapes restaient sur fond blanc malgré la version précédente. Vérification de `site/espace-client.html` et des feuilles `site/client.css` / `site/styles.css`. Une règle générale de fond blanc existe pour `.guide-admin-panel` et `.guide-list-panel` dans `client.css`, sans cibler directement les aides. Pour rendre le résultat robuste face à la cascade, le CSS local de `espace-client.html` impose désormais fond noir et couleurs sur tous les éléments internes des trois aides. Les expressions déjà présentes « Enregistrer comme brouillon » et « Publier » sont enveloppées dans strong pour le doré gras; aucun mot n'est changé. Le script intégré reste identique. Commit : `4806125900d5afeff965b39b6605afc7a884189d`. Publication et test Android à confirmer.
+
+## 20 décembre 2026 — Relance propre de la publication Pages
+
+Après l'échec d'une relance partielle du run précédent (deux artefacts `github-pages` dans le même run), une nouvelle exécution complète du workflow `Publish MIMIG website` est déclenchée par ce commit sur `main`. Aucun fichier de code, workflow, réglage Firebase/Cloudinary/Cloudflare ou contenu public n'est modifié pour cette relance. Attendre le succès du déploiement et du test-publication avant de confirmer la version `espace-client.html?v=31`.
