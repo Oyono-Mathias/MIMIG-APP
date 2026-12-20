@@ -43,7 +43,6 @@ function resetGuide(){$("guide-form").reset();$("guide-id").value="";$("guide-fo
    if(!isAdminEmail(user.email)){await authSdk.signOut(auth);showLogin();say("login-message","Accès refusé : cette adresse e-mail n'est pas autorisée.");return}
    show(user);await loadGuides();await loadAnnouncements();await loadPhotos();
   });
-  say("login-message","Page prête. Connexion sécurisée disponible.");
  }catch(e){say("login-message","Firebase ne répond pas. Vérifie Internet puis réessaie.");}
 })();
 form.addEventListener("submit",async e=>{
