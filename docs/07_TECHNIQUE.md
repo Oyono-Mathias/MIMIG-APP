@@ -494,3 +494,11 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - Fenêtre #mimig-confirm avec role=dialog, aria-modal, overlay sombre, carte noire bordure dorée, SVG poubelle, titre et message via textContent; annulation par bouton, clic extérieur ou Échap; validation par bouton rouge. Les publications rapides réutilisent le composant avec un état doré distinct.
 - site/client.js : les cinq appels confirm() (trois suppressions, deux publications rapides) remplacés par await window.mimigConfirm(...). Vérification statique : aucun confirm( ni alert( restant. Après accord, les mêmes opérations Firestore/Cloudinary et rechargements de listes s'exécutent.
 - Aucun changement aux règles Firestore, Firebase config, Cloudinary, Worker Cloudflare, pages publiques, menu, footer public, Flutter ou autorisations admin.
+
+
+## Version 42 — détails techniques connexion
+
+- `site/espace-client.html` : cache-busters `client.css?v=42` et `client.js?v=42`; ajout du composant `#mimig-login-loading` et styles locaux responsive Android-first. Overlay fixed couvrant le viewport, z-index supérieur à l'interface, logo `assets/logo-mimig-officiel.webp`, anneau CSS `mimig-spin`, barre `mimig-progress` et footer court.
+- `site/client.js` : fonctions de présentation `showLoginLoader` / `hideLoginLoader`; démarrage du loader à la soumission, retrait à la réussite ou à l'échec. Le message « Connexion en cours… » n'est plus affecté à `#login-message`. Les erreurs Auth courantes sont traduites en français; l'e-mail n'est pas vidé en cas d'erreur. La logique `signInWithEmailAndPassword`, vérification de l'e-mail administrateur et chargement du tableau de bord restent conservés.
+- CSS : carte d'erreur sombre bordée rouge; styles `:-webkit-autofill` et `-webkit-text-fill-color` pour les champs de connexion.
+- Aucun changement aux données Firebase/Firestore, aux règles, Cloudinary, Worker Cloudflare, pages publiques, menu, pied de page partagé ou Flutter.
