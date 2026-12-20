@@ -74,7 +74,7 @@ $("guide-form").addEventListener("submit",async e=>{
  const data={title:$("guide-title").value.trim(),period:$("guide-period").value.trim(),summary:$("guide-summary").value.trim(),content:$("guide-content").value.trim(),status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():null};
  try{if(id){await store.updateDoc(store.doc(db,"guides",id),data)}else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"guides"),data)}
  resetGuide();say("guide-message",status==="published"?"Guide publié. Il sera visible sur le site public.":"Brouillon enregistré. Il reste privé.");await loadGuides();
- }catch(e){say("guide-message","Enregistrement impossible. Vérifie les règles Firestore et ton compte administrateur.");}
+ }catch(e){say("guide-message","Enregistrement impossible. Vérifiez votre connexion et vos autorisations administrateur.");}
  finally{buttons.forEach(b=>b.disabled=false);hideActionLoader();}
 });
 
@@ -284,7 +284,7 @@ if(photoForm){
   }catch(error){
    console.error("Enregistrement photo :",error);
    if(uploaded)try{await destroyCloudinaryPhoto(uploaded.publicId)}catch(cleanupError){console.error("Nettoyage du nouvel upload :",cleanupError)}
-   say("photo-message",error.message||"Enregistrement impossible. Vérifie Internet et les autorisations.");
+   say("photo-message","Envoi impossible. Vérifiez votre connexion et les informations du formulaire, puis réessayez.");
   }finally{buttons.forEach(button=>button.disabled=false);hideActionLoader()}
  });
 }
