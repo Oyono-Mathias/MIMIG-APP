@@ -235,3 +235,8 @@ Code dans `site/espace-client.html`, commit `ca19d57c66e3d44d36f6cb3dc171295b4c0
 - Annonces : section masquée quand elle ne contient pas d'annonce active; aucune note technique publique trouvée. Photos : messages visiteurs déjà adaptés.
 - Aucun script métier, espace client, Firebase, Firestore, Cloudinary, Cloudflare ou Flutter modifié.
 - Publication et vérification visuelle Android à confirmer après Actions et test sur téléphone.
+
+
+## Page Facebook officielle — lien confirmé (20 décembre 2026)
+
+URL officielle fournie par le client : https://www.facebook.com/profile.php?id=61596511640736. Le lien est présent dans les pieds de page publics (Accueil, Présentation, Activités, Guides, Photos, Horaires, Contacts, Dons) et dans le panneau Facebook de la page Contacts. Tous les liens ouvrent un nouvel onglet avec `target="_blank"` et `rel="noopener noreferrer"`. Le script public ne bloque plus les clics Facebook avec l'ancien gestionnaire provisoire. L'espace client `site/espace-client.html` n'est pas concerné. Aucune fonction métier ni service externe n'a été modifié.
