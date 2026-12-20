@@ -9,10 +9,10 @@
  *   CLOUDINARY_API_SECRET = (Secret; add directly in Cloudflare, never GitHub)
  *
  * Request: POST application/json { "idToken": "<Firebase ID token>" }
- * Response: { cloudName, apiKey, timestamp, folder, signature }
- *
- * This endpoint only signs uploads into the fixed folder "mimig/photos".
- * The caller must upload directly to Cloudinary using the returned values.
+ * Upload request: { idToken }
+ * Delete request: { idToken, action: "destroy", publicId }
+ * The caller transfers files directly to Cloudinary; this Worker never receives image bytes.
+ * Uploads and deletions are restricted to the fixed folder "mimig/photos".
  */
 
 const ALLOWED_ORIGIN = "https://oyono-mathias.github.io";
@@ -159,6 +159,27 @@ export default {
       await verifyFirebaseIdToken(body.idToken, env.FIREBASE_PROJECT_ID);
 
       const timestamp = Math.floor(Date.now() / 1000);
+
+      if (body.action === "destroy") {
+        const publicId = typeof body.publicId === "string" ? body.publicId : "";
+        if (!publicId.startsWith(CLOUDINARY_FOLDER + "/") || publicId.length > 255) {
+          return json({ error: "Photo à supprimer non autorisée." }, 400);
+        }
+        const signedParams = {
+          public_id: publicId,
+          timestamp: String(timestamp)
+        };
+        const signature = await makeCloudinarySignature(signedParams, env.CLOUDINARY_API_SECRET);
+        return json({
+          action: "destroy",
+          cloudName: env.CLOUDINARY_CLOUD_NAME,
+          apiKey: env.CLOUDINARY_API_KEY,
+          timestamp,
+          publicId,
+          signature
+        });
+      }
+
       const signedParams = {
         folder: CLOUDINARY_FOLDER,
         timestamp: String(timestamp)
@@ -166,6 +187,7 @@ export default {
       const signature = await makeCloudinarySignature(signedParams, env.CLOUDINARY_API_SECRET);
 
       return json({
+        action: "upload",
         cloudName: env.CLOUDINARY_CLOUD_NAME,
         apiKey: env.CLOUDINARY_API_KEY,
         timestamp,
