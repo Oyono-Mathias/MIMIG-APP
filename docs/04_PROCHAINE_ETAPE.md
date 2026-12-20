@@ -45,3 +45,8 @@ Après le commit `4806125900d5afeff965b39b6605afc7a884189d`, vérifier que le wo
 ## Étape en cours — vérifier la refonte des formulaires (20 décembre 2026)
 
 Le code de présentation est commité dans `site/espace-client.html` (commit `ca19d57c66e3d44d36f6cb3dc171295b4c0f6bff`). Prochaine action : vérifier l'exécution GitHub Actions déclenchée par ce commit, lire les éventuels échecs de test, puis fournir `espace-client.html?v=32` uniquement si la publication est confirmée. Le propriétaire doit ensuite tester les trois formulaires sur Android, particulièrement le sélecteur de photo et le maintien des onglets actifs.
+
+
+## Page Facebook officielle — lien confirmé (20 décembre 2026)
+
+URL officielle fournie par le client : https://www.facebook.com/profile.php?id=61596511640736. Le lien est présent dans les pieds de page publics (Accueil, Présentation, Activités, Guides, Photos, Horaires, Contacts, Dons) et dans le panneau Facebook de la page Contacts. Tous les liens ouvrent un nouvel onglet avec `target="_blank"` et `rel="noopener noreferrer"`. Le script public ne bloque plus les clics Facebook avec l'ancien gestionnaire provisoire. L'espace client `site/espace-client.html` n'est pas concerné. Aucune fonction métier ni service externe n'a été modifié.
