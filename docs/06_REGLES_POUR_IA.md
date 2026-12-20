@@ -1,4 +1,13 @@
 
+## 20 décembre 2026 — Règles du module Photos
+
+45. Le Worker Cloudflare `mimig-photo-signature` possède les quatre bindings Production vérifiés. Pour `CLOUDINARY_API_SECRET`, ne vérifier que la présence/type; ne jamais lire ou afficher la valeur.
+46. Le Worker vérifie le Firebase ID token côté serveur et n'autorise que `oyonomathias@gmail.com`. Il signe les uploads dans le dossier fixe `mimig/photos` et les suppressions seulement si le `public_id` commence par ce dossier.
+47. Ne jamais mettre le secret Cloudinary dans le code client, GitHub, les logs, les docs ou la conversation.
+48. Les photos vont dans Cloudinary; Firestore collection `photos` conserve les métadonnées et le statut. Les visiteurs doivent requêter uniquement `status == 'published'`; les brouillons restent privés.
+49. Les règles Firestore officielles complètes sont dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Toute mise à jour doit conserver les règles déjà validées des collections `guides` et `announcements`.
+50. Ne pas modifier les modules Guides et Annonces ni le code Flutter pendant le chantier Photos, sauf demande explicite ou bug confirmé.
+
 
 40. Le propriétaire confirme que le Worker Cloudflare `mimig-photo-signature` existe et fournit son URL `https://mimig-photo-signature.oyonomathias.workers.dev`. Pour mettre à jour son code, utiliser désormais Cloudflare Workers Builds connecté au dépôt GitHub; ne plus demander de copier-coller le code dans l'éditeur Cloudflare.
 41. Le fichier `wrangler.toml` doit rester à la racine et conserver `name = "mimig-photo-signature"` et `main = "worker/mimig-photo-signature.js"`. Le nom doit correspondre exactement au Worker existant dans Cloudflare.
