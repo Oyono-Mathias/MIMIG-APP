@@ -175,3 +175,7 @@ Dans `site/espace-client.html` uniquement : le bloc d'introduction « ESPACE PRI
 ## Couleurs des trois aides de publication — 20 décembre 2026
 
 Dans `site/espace-client.html` uniquement, les trois accordéons d'aide Guides, Annonces et Photos retrouvent un fond noir uniforme lorsqu'ils sont fermés comme ouverts. Le titre et la flèche restent dorés; les étapes sont blanc cassé, avec une taille de caractère augmentée pour la lecture sur Android; une fine bordure dorée entoure chaque encadré. Les textes des étapes et le comportement ouvrir/fermer sont inchangés. Version de test : `espace-client.html?v=30`.
+
+## 20 décembre 2026 — Correction renforcée des couleurs des trois aides
+
+Après le retour Android signalant un intérieur blanc et un titre noir, le fichier vérifié est `site/espace-client.html`, qui contient les trois aides Guides, Annonces et Photos servies par GitHub Pages. Le CSS des aides a été renforcé avec des sélecteurs explicites et `!important` sur le fond noir de l'encadré, du bouton titre, du panneau ouvert, de la liste et de chaque étape; les titres/chevrons sont dorés et les étapes blanches en caractères plus grands. Les expressions existantes « Enregistrer comme brouillon » et « Publier » sont enveloppées dans `<strong>` pour les afficher en doré gras. Aucun texte, script, fonction, fichier de service ou autre page n'a été modifié. Commit code : `4806125900d5afeff965b39b6605afc7a884189d`. Publication et contrôle Android à confirmer séparément.
