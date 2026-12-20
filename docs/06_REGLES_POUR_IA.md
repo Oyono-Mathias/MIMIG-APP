@@ -93,3 +93,7 @@ Les trois aides `guide-help`, `announcement-help` et `photo-help` utilisent les 
 ## Règle complémentaire — aides espace client (20 décembre 2026)
 
 Pour toute correction visuelle des trois aides Guides/Annonces/Photos, le fichier concerné est `site/espace-client.html`. Contrôler aussi les styles généraux dans `site/client.css` et `site/styles.css`. Ne pas supposer qu'une règle sur le conteneur suffit : imposer le fond noir au conteneur, bouton, panneau ouvert, liste et éléments d'étape; forcer le titre/chevron dorés et les étapes blanches. Les mentions existantes « Enregistrer comme brouillon » et « Publier » doivent être dorées et grasses sans modifier les mots. Ne pas toucher au JavaScript métier ni aux autres pages.
+
+## Préserver les fonctions lors des changements visuels de formulaires
+
+Les trois formulaires de `site/espace-client.html` utilisent des IDs reliés à `site/client.js`. Toute refonte doit conserver exactement ces IDs, `data-status="draft"` / `data-status="published"`, le champ `#photo-file`, l'aperçu `#photo-preview-wrap` / `#photo-preview`, et les contrôles d'annulation/modification. Ne pas changer les gestionnaires ni les services Firebase/Cloudinary pour une demande purement visuelle. Quand un input file est masqué visuellement, garder l'élément original et un label associé par `for` afin que le sélecteur Android reste accessible. Vérifier l'ordre et le statut de chaque bouton ainsi que la navigation en mode formulaire.

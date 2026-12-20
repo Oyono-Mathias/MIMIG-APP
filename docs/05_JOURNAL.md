@@ -328,3 +328,13 @@ Retour Android : le titre de l'aide Annonces était noir et les étapes restaien
 ## 20 décembre 2026 — Relance propre de la publication Pages
 
 Après l'échec d'une relance partielle du run précédent (deux artefacts `github-pages` dans le même run), une nouvelle exécution complète du workflow `Publish MIMIG website` est déclenchée par ce commit sur `main`. Aucun fichier de code, workflow, réglage Firebase/Cloudinary/Cloudflare ou contenu public n'est modifié pour cette relance. Attendre le succès du déploiement et du test-publication avant de confirmer la version `espace-client.html?v=31`.
+
+
+### Refonte visuelle des trois formulaires — 20 décembre 2026
+
+- Commit code : `ca19d57c66e3d44d36f6cb3dc171295b4c0f6bff` — `site/espace-client.html` uniquement.
+- Bandeau noir, bouton Retour tactile, icône SVG dorée circulaire et titre doré pour chacun des trois formulaires.
+- Champs crème, bordures dorées et focus marqué; résumé guide 2 lignes, texte complet 5 lignes (agrandissable/défilable); champs d'annonce facultatifs repliés sous Options supplémentaires; dates en grille adaptative.
+- Sélecteur photo natif masqué visuellement mais toujours conservé avec le même ID et le même gestionnaire `change`; grande zone cliquable personnalisée, aperçu existant conservé et rappel des formats/limite.
+- Boutons ordonnés Publier puis Enregistrer comme brouillon; les deux `data-status` restent inchangés. Barre basse visible sur les formulaires, onglet correspondant actif.
+- `site/client.js`, `site/client.css`, règles Firestore, Firebase, Cloudinary, Cloudflare, Flutter et autres pages non modifiés. Vérification Actions et test Android encore requis.

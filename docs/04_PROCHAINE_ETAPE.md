@@ -41,3 +41,7 @@ Après réussite du workflow GitHub Pages, ouvrir `https://oyono-mathias.github.
 ## Mise à jour — 20 décembre 2026
 
 Après le commit `4806125900d5afeff965b39b6605afc7a884189d`, vérifier que le workflow GitHub Pages publie bien la branche `main`, puis demander au propriétaire de tester `espace-client.html?v=31` sur Android, en ouvrant les trois aides. Ne pas toucher aux fonctions, textes, Firebase/Firestore, Cloudinary, Cloudflare, Flutter ni aux autres pages. Si un défaut persiste après le déploiement, examiner le rendu et le cache du téléphone avant tout nouveau changement.
+
+## Étape en cours — vérifier la refonte des formulaires (20 décembre 2026)
+
+Le code de présentation est commité dans `site/espace-client.html` (commit `ca19d57c66e3d44d36f6cb3dc171295b4c0f6bff`). Prochaine action : vérifier l'exécution GitHub Actions déclenchée par ce commit, lire les éventuels échecs de test, puis fournir `espace-client.html?v=32` uniquement si la publication est confirmée. Le propriétaire doit ensuite tester les trois formulaires sur Android, particulièrement le sélecteur de photo et le maintien des onglets actifs.
