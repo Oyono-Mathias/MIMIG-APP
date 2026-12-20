@@ -213,3 +213,7 @@ La page `site/espace-client.html` comporte maintenant quatre écrans de navigati
 ## Correctifs espace client — 20 décembre 2026
 
 Commit de code : `a96b3937413c773f1204dda828c552840fc3932c`. Seul `site/espace-client.html` a été modifié. Contrôles structurels : introduction identifiée et masquée via classe d'état authentifié synchronisée avec l'attribut `hidden` du tableau de bord; titres de section forcés sur des lignes distinctes; sept éléments SVG inline présents (trois cartes et quatre destinations de navigation); anciens glyphes remplacés. Les formulaires, IDs, gestionnaires métier et `site/client.js` restent inchangés. La validation visuelle et fonctionnelle sur téléphone Android reste à faire après publication.
+
+## Correctif couleurs des aides — 20 décembre 2026
+
+Commit : `5d521e05f39b19eea2e75ad566851c6f8d9774c9`. Seul `site/espace-client.html` a été modifié. Vérifications structurelles : trois accordéons présents; les trois titres sont conservés; fond noir appliqué à l'encadré et au panneau ouvert; texte des étapes blanc cassé en 1.05rem avec interligne 1.6; titre et flèche dorés; textes des étapes d'origine conservés. Les gestionnaires d'ouverture/fermeture n'ont pas été touchés. Test Android après publication requis.
