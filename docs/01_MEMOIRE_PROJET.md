@@ -1,10 +1,24 @@
+## ÉTAT CONFIRMÉ — 20 décembre 2026 : trois modules validés sur Android
+
+Le propriétaire confirme que les tests fonctionnels réels sont terminés et réussis :
+- **Guides** : création d'un brouillon resté privé, publication visible publiquement, suppression testée.
+- **Annonces** : brouillon privé, publication visible sur la page d'accueil selon les dates de début et de fin, suppression testée.
+- **Photos** : sélection/envoi depuis le téléphone via Cloudinary après signature du Worker Cloudflare `mimig-photo-signature`; brouillon privé; publication visible dans la galerie publique `photos.html`; suppression testée dans Firestore et disparition de la photo du site.
+- **Règles Firestore publiées** : les visiteurs ne lisent que les guides, annonces et photos publiés. Seul `oyonomathias@gmail.com` peut créer, modifier et supprimer dans ces collections. Cette adresse est un **compte administrateur de test**, à remplacer plus tard par l'adresse e-mail confirmée du client final.
+
+**Limite connue de suppression Photos :** la suppression retire la photo de Firestore et la rend invisible sur le site, mais le fichier image correspondant reste dans Cloudinary. Le nettoyage des fichiers orphelins Cloudinary est reporté à une étape ultérieure. Ne pas annoncer que le fichier Cloudinary est supprimé.
+
+Les tests ci-dessus sont des tests réels confirmés par le propriétaire sur son téléphone, distincts des tests automatisés Playwright. Aucun code du site ne doit être modifié lors d'une simple mise à jour de mémoire.
+
+---
+
 # ÉTAT ACTUEL — 20 décembre 2026 (mise à jour Photos)
 
 Le Worker Cloudflare `mimig-photo-signature` est déployé et configuré. Vérification directe de ses bindings Production le 20 décembre 2026 : `FIREBASE_PROJECT_ID` (plain_text), `CLOUDINARY_CLOUD_NAME` (plain_text), `CLOUDINARY_API_KEY` (plain_text) et `CLOUDINARY_API_SECRET` (secret_text) sont tous présents. La valeur du secret n'a pas été lue ni exposée. Le code Worker a été étendu pour signer les uploads et les suppressions d'images dans le dossier fixe `mimig/photos`, après vérification cryptographique du Firebase ID token et de l'adresse exacte `oyonomathias@gmail.com`.
 
 Le troisième module Photos est maintenant codé dans le site : formulaire admin avec aperçu local, titre, description facultative, catégorie, brouillon/publication; transfert direct navigateur vers Cloudinary après signature du Worker; métadonnées dans Firestore; liste Mes photos (aperçu, statut, Modifier, Publier pour brouillon, Supprimer); galerie publique séparée `site/photos.html` qui lit uniquement les documents `published`. Les livraisons de la galerie utilisent les transformations Cloudinary `f_auto,q_auto,w_1000,c_limit` et le chargement paresseux. Les images sont redimensionnées/compressées en WebP côté navigateur quand le navigateur le permet, avec conservation d'un fallback au fichier d'origine.
 
-Les règles complètes Guides + Annonces + Photos sont dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Le propriétaire doit les coller intégralement et cliquer Publier dans Firebase avant de tester les opérations Photos. Le code Guides et Annonces n'a pas été modifié; les pages Flutter restent intactes. Le déploiement GitHub Pages et le test navigateur Actions sont à vérifier après le commit final. Les tests réels sur Android (signature Worker, upload Cloudinary, Firestore, publication, galerie et suppression) restent à effectuer par le propriétaire. Aucun secret n'a été ajouté à GitHub.
+Les règles complètes Guides + Annonces + Photos sont dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Le propriétaire a confirmé que ces règles ont été publiées dans Firebase et que les opérations Photos ont été testées avec succès sur Android. Le code Guides et Annonces n'a pas été modifié; les pages Flutter restent intactes. Le déploiement GitHub Pages et les tests navigateur Actions ont été vérifiés; les tests fonctionnels Android Photos sont confirmés réussis par le propriétaire. Le propriétaire confirme les tests réels Android réussis : upload Cloudinary via Worker, brouillon privé, publication dans la galerie et suppression Firestore. Limite : le fichier image supprimé reste dans Cloudinary et devra être nettoyé plus tard. Aucun secret n'a été ajouté à GitHub.
 
 ---
 
