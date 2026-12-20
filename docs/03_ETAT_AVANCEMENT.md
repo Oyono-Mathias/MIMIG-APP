@@ -225,3 +225,13 @@ Commit `4806125900d5afeff965b39b6605afc7a884189d` dans `site/espace-client.html`
 ## Présentation des trois formulaires — code commité, publication à contrôler (20 décembre 2026)
 
 Code dans `site/espace-client.html`, commit `ca19d57c66e3d44d36f6cb3dc171295b4c0f6bff`. Changements de présentation : bandeaux noirs et icônes SVG dorées; bouton Retour dans le bandeau; champs crème et focus doré; zones de texte réduites; zone photo personnalisée conservant le même input file et le même aperçu; détails facultatifs d'annonce dans `details`; dates groupées en grille; boutons Publier puis Brouillon; barre de navigation basse visible et onglet lié au formulaire actif. Aucun fichier métier ni service externe modifié. L'exécution GitHub Actions doit encore confirmer la publication et les contrôles.
+
+
+## Correction présentation publique — version 33 (20 décembre 2026)
+
+- `site/guides.html` : suppression de l'encadré technique; `guides.js` conserve le compteur des guides publiés et le message simple quand aucun guide n'est publié.
+- `site/styles.css` : alignement logo + MIMIG dans les pieds de page classiques et dans le pied de page de l'accueil/galerie; style du message d'état Guides.
+- `styles.css?v=33` référencé sur les huit pages publiques pour éviter l'ancien CSS en cache.
+- Annonces : section masquée quand elle ne contient pas d'annonce active; aucune note technique publique trouvée. Photos : messages visiteurs déjà adaptés.
+- Aucun script métier, espace client, Firebase, Firestore, Cloudinary, Cloudflare ou Flutter modifié.
+- Publication et vérification visuelle Android à confirmer après Actions et test sur téléphone.
