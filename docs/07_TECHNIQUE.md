@@ -1,3 +1,36 @@
+## 20 décembre 2026 — Architecture Photos effectivement implémentée
+
+### Cloudflare Worker
+
+`worker/mimig-photo-signature.js` vérifie la signature RS256 du Firebase ID token avec les clés publiques Google, les claims du projet et l'adresse exacte `oyonomathias@gmail.com`. L'action par défaut signe les paramètres `folder=mimig/photos` et `timestamp`. L'action `destroy` accepte uniquement un `public_id` commençant par `mimig/photos/` et signe `public_id` + `timestamp`. Le navigateur ne reçoit jamais le secret Cloudinary; le Worker ne reçoit jamais le fichier image. CORS autorise l'origine GitHub Pages du site MIMIG.
+
+Bindings Production vérifiés : `FIREBASE_PROJECT_ID`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` en texte; `CLOUDINARY_API_SECRET` en secret. Ne jamais inspecter la valeur du secret.
+
+### Formulaire administrateur
+
+`site/espace-client.html` contient `#photo-form` et `#photo-list`. `site/client.js` demande un jeton via `auth.currentUser.getIdToken()`, appelle le Worker, puis envoie le fichier directement à `https://api.cloudinary.com/v1_1/{cloud}/image/upload`. Les images de plus de 10 Mo ou non JPG/PNG/WebP sont refusées. Si possible, le navigateur réduit la plus grande dimension à 1600 px et encode en WebP qualité 0,82; si le navigateur ne peut pas le faire, le fichier d'origine est envoyé. En cas d'édition, l'image existante est conservée si aucun nouveau fichier n'est choisi. Une nouvelle image remplace l'ancienne après sauvegarde Firestore.
+
+### Modèle Firestore `photos/{photoId}`
+
+- `title` : string obligatoire.
+- `description` : string facultative (vide si absente).
+- `category` : string obligatoire.
+- `imageUrl` : URL Cloudinary d'origine.
+- `optimizedUrl` : URL de livraison Cloudinary `f_auto,q_auto,w_1000,c_limit`.
+- `publicId` : identifiant Cloudinary utilisé pour suppression signée.
+- `bytes`, `width`, `height`, `format` : métadonnées du fichier.
+- `status` : `draft` ou `published`.
+- `createdAt`, `updatedAt`, `publishedAt` : timestamps.
+
+Les pages publiques ne chargent que `status == 'published'`. `site/photos.html` utilise `site/photos.js`, affiche les images avec `loading="lazy"` et `decoding="async"`; les textes sont ajoutés via `textContent`.
+
+### Règles Firestore
+
+`docs/REGLES_FIRESTORE_ACTUELLES.txt` contient le fichier complet à coller : lecture publique limitée aux documents publiés pour les collections guides, announcements et photos; création/modification/suppression réservées à `oyonomathias@gmail.com`; refus global pour toutes les autres collections.
+
+### Tests et déploiement
+
+Le workflow `.github/workflows/publish-site.yml` vérifie la syntaxe de client.js, photos.js et Worker, puis publie le dossier site/ et lance Playwright sur l'accueil et l'espace client; un test simulé vérifie la galerie filtrée et le lazy loading. Le résultat du dernier run doit être consulté avant livraison.
 
 
 ## Cloudflare Workers Builds — configuration Wrangler du Worker MIMIG
