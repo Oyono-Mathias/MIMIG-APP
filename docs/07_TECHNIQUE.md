@@ -445,3 +445,8 @@ Fichier réellement concerné et publié par le workflow Pages : `site/espace-cl
 ## Formulaires admin — présentation version 32 (20 décembre 2026)
 
 Le fichier `site/espace-client.html` contient désormais les styles inline `.form-header-band`, `.form-header-icon`, `.form-extra-options`, `.announcement-date-grid` et `.photo-upload-zone`. Les trois formulaires gardent leurs IDs d'origine et leurs fonctions métier dans `site/client.js`. Le champ fichier `#photo-file` reste l'input réel utilisé par le gestionnaire `change` et la soumission; le label `.photo-upload-zone` ouvre le sélecteur, tandis que `#photo-preview-wrap` reste le conteneur de l'aperçu. `show(name)` conserve la navigation basse visible et associe `guide-form`→`guides`, `announcement-form`→`announcements`, `photo-form`→`photos`. Les deux boutons de soumission conservent `data-status` et leurs valeurs; seul l'ordre visuel/HTML et le style sont changés.
+
+
+## CSS public version 33 — pied de page et guides
+
+Le fichier partagé `site/styles.css` contient les règles `.footer-brand` (pied de page classique) et `.home-footer` (accueil et galerie) pour placer logo et MIMIG sur une même ligne, alignés verticalement. Le paragraphe institutionnel, les liens et les mentions restent sur les lignes suivantes. Le paragraphe `#public-guides-message` dans `.reading-width` reçoit un style d'état propre. Les pages publiques utilisent `styles.css?v=33`. Le script `site/guides.js` continue de fournir le compteur et le message d'absence; aucune logique JavaScript n'a été changée.
