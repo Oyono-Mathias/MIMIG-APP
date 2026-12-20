@@ -509,3 +509,14 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - site/client.js : showActionLoader(label) et hideActionLoader() réutilisent #mimig-login-loading; actionBusy empêche le double déclenchement. Branché sur les enregistrements Guide/Annonce/Photo, publications rapides Annonce/Photo, suppressions après confirmation, déconnexion et boutons Actualiser. Les anciens textes de progression inline ont été supprimés. say() classe les messages en success/error/info pour le style des cartes. Les erreurs des formulaires sont traduites en français et les formulaires ne sont réinitialisés qu'après succès.
 - Les appels métier signInWithEmailAndPassword, updateDoc, addDoc, deleteDoc, uploads et suppressions Cloudinary ne sont pas remplacés. Les deux emails admin restent inchangés.
 - Aucun changement aux pages publiques, menu, footer, règles Firestore, Cloudinary, Worker Cloudflare ou code Flutter.
+
+
+
+## Version 44 — couvertures des guides
+
+- `site/espace-client.html` : cache-busters `client.css?v=44` et `client.js?v=44`; section facultative `#guide-cover-file`, aperçu `#guide-cover-preview`, actions `#guide-cover-change` et `#guide-cover-remove`. Présentation mobile-first, image `object-fit: contain`.
+- `site/client.js` : état local `selectedGuideCover`, `guideCoverExisting`, `guideCoverRemoved`; édition et réinitialisation préservent l'image existante. Upload par `uploadPhotoToCloudinary()` et suppression éventuelle via `destroyCloudinaryPhoto()`, fonctions du module Photos existant. Firestore guide : `coverImageUrl`, `coverPublicId`; pas de modification des règles.
+- `site/client.css` : vignette `.guide-admin-cover` dans Mes guides.
+- `site/guides.js` : affiche l'image avant le titre et une deuxième fois au-dessus du contenu dans le panneau ouvert, uniquement si `coverImageUrl` existe.
+- `site/guides.html` : styles responsive `.guide-cover-image`, `object-fit: contain`, largeur entière, hauteur automatique; caches version 44.
+- Aucun guide n'a été supprimé ou migré. Accueil : aucune liste/carte de guide actuellement présente; seulement le lien du menu.
