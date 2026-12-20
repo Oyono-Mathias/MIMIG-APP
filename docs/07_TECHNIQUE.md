@@ -520,3 +520,14 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - `site/guides.js` : affiche l'image avant le titre et une deuxième fois au-dessus du contenu dans le panneau ouvert, uniquement si `coverImageUrl` existe.
 - `site/guides.html` : styles responsive `.guide-cover-image`, `object-fit: contain`, largeur entière, hauteur automatique; caches version 44.
 - Aucun guide n'a été supprimé ou migré. Accueil : aucune liste/carte de guide actuellement présente; seulement le lien du menu.
+
+
+## Version 45 — modèle de prix et commandes WhatsApp des guides
+
+- Collection Firestore existante `guides`; aucun nouveau collection ou changement de règles.
+- Nouveau champ facultatif `price`: nombre entier en FCFA; le formulaire écrit `null` lorsque le champ est vide. Les anciens documents sans ce champ restent compatibles.
+- Formulaire : `#guide-price`, input numérique `inputmode="numeric"`, placé après le résumé et avant le texte complet. `editGuide()` préremplit la valeur; `form.reset()` vide le champ après succès/réinitialisation.
+- Mes guides : prix affiché dans `.guide-admin-price` seulement si nombre positif, sous le résumé.
+- Page publique : `site/guides.js` formate `price` via `Intl.NumberFormat("fr-FR")`; pas de ligne prix si absent/invalide. Le lien de commande encode un message dynamique avec le titre et pointe vers `https://wa.me/23675866706?text=...`.
+- Couverture : `coverImageUrl` affichée avec `object-fit: contain` dans la carte et la présentation. Le lien « Voir la présentation » révèle le texte complet et le bouton Commander placé après ce texte.
+- Fichiers v45 : `site/guides.html`, `site/guides.js`, `site/espace-client.html`, `site/client.js`, `site/client.css`. Cache-busters `styles.css?v=45`, `guides.js?v=45`, `client.css?v=45`, `client.js?v=45`.
