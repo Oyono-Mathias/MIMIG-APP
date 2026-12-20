@@ -205,3 +205,23 @@ body{overflow-x:hidden;background:#fbfaf7}.site-header{background:#080808;positi
  .site-header .main-nav .menu-link{min-height:36px;padding:5px 8px;font-size:.9rem}
  .site-header .main-nav .menu-extra-links .menu-link{min-height:32px;font-size:.81rem}
 }
+
+/* Version 40 — page Horaires noir et doré, mobile-first */
+body.schedule-page{background:#080808!important;color:#fff;min-height:100vh}
+.schedule-page #contenu{background:#080808}
+.schedule-page .page-hero{background:#080808;padding:48px 18px 24px}
+.schedule-page .page-hero .eyebrow{color:#e4c66f;letter-spacing:.18em;text-transform:uppercase}
+.schedule-page .page-hero h1{font-size:clamp(1.9rem,7vw,2.7rem);margin:8px auto}
+.schedule-page .page-hero p{color:#bdb8ac;font-size:.98rem}
+.schedule-content{max-width:760px!important;padding:14px 16px 36px!important}
+.schedule-content .schedule-card{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:13px;margin:11px 0;padding:14px;background:#131313;border:1px solid rgba(213,179,90,.42);border-radius:16px;box-shadow:none;min-width:0}
+.schedule-content .day{width:54px;height:54px;border:1px solid #a98743;border-radius:13px;background:#090909;color:#e4c66f;font-size:.95rem}
+.schedule-details{min-width:0}.schedule-content .schedule-card h2{margin:0;color:#fff;font-size:1.08rem;line-height:1.25}.schedule-content .schedule-card p{margin:2px 0 3px;color:#aaa;font-size:.82rem;line-height:1.35}
+.schedule-content .schedule-card .time{display:flex;align-items:center;gap:7px;color:#e4c66f;font-size:.92rem;font-weight:850;line-height:1.3;white-space:normal}
+.schedule-content .time svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.schedule-content .location-card{display:flex;align-items:center;gap:13px;margin:18px 0;padding:15px;background:#131313;border:1px solid rgba(213,179,90,.42);border-radius:16px;min-width:0}
+.schedule-content .card-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #a98743;border-radius:13px;background:#090909;color:#e4c66f}
+.schedule-content .card-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.schedule-content .location-details{min-width:0}.schedule-content .location-card h2{margin:0 0 3px;color:#fff;font-size:1.02rem;line-height:1.3}.schedule-content .location-card p{margin:0;color:#c1bdb4;font-size:.84rem;line-height:1.45;overflow-wrap:anywhere}
+.schedule-content .center{margin-top:20px}.schedule-content .schedule-whatsapp{width:100%;max-width:520px;min-height:56px;padding:13px 16px;border-radius:13px;gap:10px;text-align:center;line-height:1.3;font-size:.94rem}.schedule-whatsapp svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:360px){.schedule-content{padding-left:12px!important;padding-right:12px!important}.schedule-content .schedule-card{grid-template-columns:50px minmax(0,1fr);gap:10px;padding:12px}.schedule-content .day{width:48px;height:48px}.schedule-content .location-card{align-items:flex-start;padding:13px}.schedule-content .schedule-whatsapp{font-size:.86rem}}
