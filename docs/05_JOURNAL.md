@@ -301,3 +301,8 @@ Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter
 - Règles complètes des collections `guides`, `announcements` et `photos` disponibles dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Le propriétaire doit encore les coller et les publier dans Firebase avant le test fonctionnel Photos.
 - GitHub Actions `Publish MIMIG website` run 50607584294 (#80) : `completed / success`; publication Pages et tests Playwright mobile/ordinateur réussis. Le test Photos utilise des données simulées; il ne teste pas l'authentification réelle, Cloudinary ni Firestore réel.
 - Guides et Annonces conservés sans modification. Prochaine étape unique : publier les règles Firestore complètes, puis tester Photos sur Android bouton par bouton.
+
+
+### 20 décembre 2026 — Aides de publication dans l'espace client
+
+Ajout dans `site/espace-client.html` de trois encadrés d'aide, au-dessus des formulaires Guides, Annonces et Photos. Ils expliquent en langage simple comment remplir, enregistrer en brouillon ou publier, les dates de diffusion des annonces et l'attente pendant l'envoi des photos. Styles intégrés à la page, adaptés au mobile et aux couleurs noir, blanc et doré. Aucun autre code applicatif ni service externe touché.
