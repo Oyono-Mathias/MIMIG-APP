@@ -30,7 +30,7 @@ async function loadGuides(){
  }catch(e){list.textContent="Impossible de charger les guides. Vérifie la connexion et les règles Firestore.";}
 }
 function editGuide(g){$("guide-id").value=g.id;$("guide-title").value=g.title||"";$("guide-period").value=g.period||"";$("guide-summary").value=g.summary||"";$("guide-content").value=g.content||"";$("guide-form-title").textContent="Modifier le guide";$("guide-cancel").hidden=false;$("guide-form").scrollIntoView({behavior:"smooth",block:"start"});}
-async function deleteGuide(id,title){if(!confirm("Supprimer définitivement le guide « "+(title||"sans titre")+" » ?"))return;try{await store.deleteDoc(store.doc(db,"guides",id));say("guide-message","Guide supprimé.");await loadGuides()}catch(e){say("guide-message","Suppression impossible. Vérifie les règles Firestore et Internet.");}}
+async function deleteGuide(id,title){const ok=await window.mimigConfirm({title:"Supprimer ce guide ?",message:"« "+(title||"sans titre")+" » sera supprimé définitivement. Cette action ne peut pas être annulée."});if(!ok)return;try{await store.deleteDoc(store.doc(db,"guides",id));say("guide-message","Guide supprimé.");await loadGuides()}catch(e){say("guide-message","Suppression impossible. Vérifie les règles Firestore et Internet.");}}
 function resetGuide(){$("guide-form").reset();$("guide-id").value="";$("guide-form-title").textContent="Ajouter un guide de méditation";$("guide-cancel").hidden=true;}
 (async()=>{
  try{
@@ -100,7 +100,7 @@ function toDateInput(t){if(!t?.toDate)return"";const d=t.toDate();return d.getFu
 function resetAnnouncement(){$("announcement-form").reset();$("announcement-id").value="";$("announcement-form-title").textContent="Ajouter une annonce";$("announcement-cancel").hidden=true}
 async function publishAnnouncement(id,button){
  if(button?.disabled)return;
- if(!confirm("Publier cette annonce maintenant ? Elle sera visible sur l'accueil pendant ses dates de diffusion."))return;
+ if(!await window.mimigConfirm({kind:"publish",title:"Publier cette annonce ?",message:"Elle sera visible sur l'accueil pendant ses dates de diffusion.",confirmLabel:"Oui, publier",cancelLabel:"Non, annuler"}))return;
  if(button)button.disabled=true;say("announcement-list-message","Publication en cours…");
  try{
   await store.updateDoc(store.doc(db,"announcements",id),{status:"published",publishedAt:store.serverTimestamp(),updatedAt:store.serverTimestamp()});
@@ -109,7 +109,7 @@ async function publishAnnouncement(id,button){
  }catch(e){console.error("Publication de l'annonce impossible :",e);say("announcement-list-message","La publication a échoué. Le statut n'a pas été confirmé. Vérifie Internet et les droits administrateur.");if(button)button.disabled=false}
 }
 async function deleteAnnouncement(id,title){
- if(!confirm("Supprimer définitivement l'annonce « "+(title||"sans titre")+" » ?"))return;
+ if(!await window.mimigConfirm({title:"Supprimer cette annonce ?",message:"« "+(title||"sans titre")+" » sera supprimée définitivement. Cette action ne peut pas être annulée."}))return;
  try{await store.deleteDoc(store.doc(db,"announcements",id));say("announcement-list-message","Annonce supprimée.");await loadAnnouncements()}
  catch(e){say("announcement-list-message","Suppression impossible. Vérifie les règles Firestore.")}
 }
@@ -236,13 +236,13 @@ function editPhoto(photo){
  say("photo-message","Tu peux modifier les informations ou choisir une nouvelle photo.");$("photo-form").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function publishPhoto(id,button){
- if(button?.disabled)return;if(!confirm("Publier cette photo ? Elle apparaîtra dans la galerie publique MIMIG."))return;
+ if(button?.disabled)return;if(!await window.mimigConfirm({kind:"publish",title:"Publier cette photo ?",message:"Elle apparaîtra dans la galerie publique MIMIG.",confirmLabel:"Oui, publier",cancelLabel:"Non, annuler"}))return;
  button.disabled=true;say("photo-list-message","Publication en cours…");
  try{await store.updateDoc(store.doc(db,"photos",id),{status:"published",publishedAt:store.serverTimestamp(),updatedAt:store.serverTimestamp()});say("photo-list-message","Photo publiée. Elle est maintenant visible dans la galerie publique.");await loadPhotos();$("photo-list").scrollIntoView({behavior:"smooth",block:"start"})}
  catch(error){console.error(error);say("photo-list-message","Publication impossible. Vérifie les règles Firestore et Internet.");button.disabled=false}
 }
 async function deletePhoto(id,title,publicId){
- if(!confirm("Supprimer définitivement la photo « "+(title||"sans titre")+" » ?"))return;
+ if(!await window.mimigConfirm({title:"Supprimer cette photo ?",message:"« "+(title||"sans titre")+" » sera supprimée définitivement. Cette action ne peut pas être annulée."}))return;
  try{
   await store.deleteDoc(store.doc(db,"photos",id));
   let cleanup="";try{await destroyCloudinaryPhoto(publicId)}catch(error){console.error("Nettoyage Cloudinary :",error);cleanup=" Le fichier image reste à nettoyer dans Cloudinary."}
