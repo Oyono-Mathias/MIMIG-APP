@@ -18,10 +18,14 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    match /photos/{photoId} {
+      allow get, list: if isAdmin()
+        || resource.data.status == 'published';
+      allow create, update, delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
   }
 }
-
-Requêtes publiques : guides et annonces doivent filtrer status == 'published'. La page d'accueil filtre en plus les annonces par dates. Seul le compte oyonomathias@gmail.com peut créer, modifier et supprimer.
