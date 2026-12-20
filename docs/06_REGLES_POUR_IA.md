@@ -126,3 +126,6 @@ Attention : le Worker Cloudflare `worker/mimig-photo-signature.js` est toujours 
 
 
 54. Pour la refonte de connexion version 39, conserver le thème noir et doré et l'approche Android-first. Le bouton œil ne fait qu'alterner l'affichage du champ mot de passe; ne pas modifier Firebase Auth. Garder les deux administrateurs autorisés déjà configurés, sans remplacer l'adresse du propriétaire. Ne jamais préremplir l'e-mail ni ajouter de secret. La présentation de connexion est indépendante des écrans et formulaires du tableau de bord.
+
+
+55. Version 40 : pour Horaires, conserver le fond noir intégral, les cartes compactes noir/doré, les deux rendez-vous exacts, l'adresse en une seule occurrence et le lien WhatsApp déjà présent. Ne jamais modifier le pied de page partagé. Pour la connexion, retirer seulement le message technique initial demandé, sans toucher à la logique d'authentification, aux deux administrateurs ou aux messages d'erreur.
