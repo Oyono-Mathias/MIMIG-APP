@@ -343,3 +343,8 @@ Après l'échec d'une relance partielle du run précédent (deux artefacts `gith
 ## 20 décembre 2026 — présentation publique version 33
 
 Demande : retirer la note technique des Guides, vérifier les messages publics Annonces/Photos, et aligner logo + MIMIG dans tous les pieds de page. Modifications limitées au HTML Guides, au CSS partagé et au paramètre de cache CSS des huit pages publiques. Les états dynamiques et fonctions existantes sont conservés. Publication à vérifier via GitHub Actions.
+
+
+## Page Facebook officielle — lien confirmé (20 décembre 2026)
+
+URL officielle fournie par le client : https://www.facebook.com/profile.php?id=61596511640736. Le lien est présent dans les pieds de page publics (Accueil, Présentation, Activités, Guides, Photos, Horaires, Contacts, Dons) et dans le panneau Facebook de la page Contacts. Tous les liens ouvrent un nouvel onglet avec `target="_blank"` et `rel="noopener noreferrer"`. Le script public ne bloque plus les clics Facebook avec l'ancien gestionnaire provisoire. L'espace client `site/espace-client.html` n'est pas concerné. Aucune fonction métier ni service externe n'a été modifié.
