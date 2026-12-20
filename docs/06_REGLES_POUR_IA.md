@@ -136,3 +136,8 @@ Attention : le Worker Cloudflare `worker/mimig-photo-signature.js` est toujours 
 Pour les listes admin Guides, Annonces et Photos, utiliser le thème noir/doré : aucun grand panneau blanc autour de la liste, cartes charbon, bordure dorée discrète, badge état en haut à gauche, date/période en haut à droite, titre blanc gras, description gris clair et boutons Modifier/Supprimer tactiles. Conserver les images des photos et le bouton Actualiser sombre doré aligné à droite.
 
 Ne jamais utiliser confirm() ni alert() dans l'espace client. Toute confirmation utilisateur doit utiliser la fenêtre MIMIG accessible via window.mimigConfirm, présente dans site/espace-client.html. Pour suppression, fournir le titre exact selon le type et le vrai nom de l'élément. Le refus ou clic extérieur annule sans action; l'acceptation déclenche ensuite la fonction métier existante. Les confirmations de publication doivent également rester personnalisées.
+
+
+## Règle interface version 42 — connexion
+
+Le bouton Se connecter déclenche un écran de chargement plein écran noir/doré, avec logo officiel rond, anneau doré rotatif, nom MIMIG, textes de patience, barre de progression animée et devise en bas. Le formulaire est caché pendant l'attente; ne jamais laisser un texte rose de chargement sous la carte ni permettre plusieurs soumissions. À la réussite, retirer le loader et laisser le flux d'authentification afficher Accueil. À l'erreur, retirer le loader, revenir au formulaire, conserver l'e-mail et afficher une erreur française dans une carte sombre à bordure rouge discrète. Les champs de connexion doivent rester sombres et blancs même en autofill. Ne pas modifier Firebase Auth, les deux administrateurs autorisés, les écrans de gestion, les services externes ni Flutter.
