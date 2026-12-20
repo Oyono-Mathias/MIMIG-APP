@@ -481,3 +481,8 @@ Attention : le Worker Cloudflare `worker/mimig-photo-signature.js` est toujours 
 ## 20 décembre 2026 — Connexion espace client version 39
 
 Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client.js`. Le HTML contient le nouveau bloc de connexion et un petit script de présentation pour le bouton œil (type password/text, attributs aria synchronisés). Le CSS noir/doré de connexion est ajouté en fin de `client.css`; les styles existants des formulaires et du tableau de bord sont préservés. Cache-busters `styles.css?v=39`, `client.css?v=39`, `client.js?v=39`. Dans `client.js`, seul le message de déconnexion est vidé au lieu d'afficher « Tu es déconnecté »; aucune fonction Firebase ni contrôle d'autorisation n'est changé. Les administrateurs restent les deux adresses déjà autorisées.
+
+
+## Version 40 — Détails techniques
+
+`site/horaires.html` utilise `body.schedule-page` et `section.schedule-content`; les deux horaires et leurs textes sont conservés, la carte adresse contient une seule occurrence de l'adresse, et le bouton conserve `https://wa.me/23675866706`. Les icônes horloge, position et WhatsApp sont des SVG inline. `site/styles.css` ajoute des règles limitées à `.schedule-page` et `.schedule-content`, avec ajustements sous 360 px; les règles du footer partagé ne sont pas touchées. Cache-busters Horaires `styles.css?v=40` et `script.js?v=40`. Dans `site/client.js`, seul l'appel qui affichait le message technique au chargement est supprimé. `site/espace-client.html` charge `client.js?v=40`; aucune fonction d'authentification n'est modifiée.
