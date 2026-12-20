@@ -70,3 +70,8 @@
 37. Condition absolue : pas de carte bancaire. Avant tout code d'upload Cloudinary, vérifier une solution serveur signée gratuite sans carte. Étudier Cloudflare Workers gratuit; si carte requise, arrêter et prévenir le propriétaire. Ne pas présenter un upload Cloudinary non signé comme protégé contre les tiers.
 38. Les intégrations Guides, Annonces et Photos sont implémentées et leurs tests réels Android sont confirmés réussis. Les règles Firestore sont publiées.
 39. Pas de code espace client avant retour de l'étape Firebase; pas de modification Flutter.
+
+
+## Modification du 20 décembre 2026 — aides de l'espace client
+
+Les encadrés d'aide Guides, Annonces et Photos sont présents dans `site/espace-client.html`. Conserver les textes et leur emplacement au-dessus de chaque formulaire lors des futures modifications, sauf demande explicite. Ils ne changent pas les formulaires ni la logique de publication. Ne pas modifier Firebase, Cloudinary, Cloudflare, Firestore ou Flutter pour cette fonctionnalité.
