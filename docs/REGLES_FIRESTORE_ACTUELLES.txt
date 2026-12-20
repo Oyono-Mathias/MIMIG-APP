@@ -1,9 +1,17 @@
+// VERSION À PUBLIER MANUELLEMENT PAR LE PROPRIÉTAIRE — 2 ADMINISTRATEURS
+// Ne pas considérer ces règles comme publiées tant qu'elles n'ont pas été collées
+// dans Firebase Console puis publiées.
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == 'oyonomathias@gmail.com';
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'oyonomathias@gmail.com',
+          'mimigmission@gmail.com'
+        ];
     }
 
     match /guides/{guideId} {
