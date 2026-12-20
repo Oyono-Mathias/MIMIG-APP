@@ -418,3 +418,8 @@ Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter
 - Galerie publique : ne charge que `status == 'published'`.
 - Images légères : demander à Cloudinary des variantes de livraison optimisées (redimensionnement, format automatique et qualité automatique, par exemple `f_auto,q_auto,w_...`); conserver l'original côté Cloudinary et utiliser la version optimisée dans la galerie.
 - Statut : architecture prévue seulement; aucun Worker, formulaire, collection ou règle photo n'est encore créé.
+
+
+## Aides utilisateur de l'espace client — 20 décembre 2026
+
+Les aides sont intégrées directement dans `site/espace-client.html` : styles `.client-help` et trois blocs HTML avant `#guide-form`, `#announcement-form` et `#photo-form`. La présentation utilise un fond noir, texte blanc, bordure dorée, titres dorés et texte suffisamment grand pour téléphone. Aucun nouveau fichier, dépendance ou appel JavaScript ajouté; les formulaires et scripts existants restent inchangés.
