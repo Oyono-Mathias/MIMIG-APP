@@ -37,3 +37,7 @@ Ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=29` aprè
 ## Vérifier les couleurs des aides — 20 décembre 2026
 
 Après réussite du workflow GitHub Pages, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=30`. Sur Android, contrôler les trois aides Guides, Annonces et Photos : encadré noir fermé et ouvert, titre et flèche dorés, étapes blanc cassé et faciles à lire, bordure dorée fine. Vérifier également que chaque aide s'ouvre et se ferme normalement.
+
+## Mise à jour — 20 décembre 2026
+
+Après le commit `4806125900d5afeff965b39b6605afc7a884189d`, vérifier que le workflow GitHub Pages publie bien la branche `main`, puis demander au propriétaire de tester `espace-client.html?v=31` sur Android, en ouvrant les trois aides. Ne pas toucher aux fonctions, textes, Firebase/Firestore, Cloudinary, Cloudflare, Flutter ni aux autres pages. Si un défaut persiste après le déploiement, examiner le rendu et le cache du téléphone avant tout nouveau changement.
