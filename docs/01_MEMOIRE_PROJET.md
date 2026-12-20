@@ -166,3 +166,8 @@ La page `site/espace-client.html` présente maintenant, juste au-dessus de chacu
 ## Restructuration de l'espace client — 20 décembre 2026
 
 La page `site/espace-client.html` est réorganisée en une interface de type application mobile : écran Accueil, écran Mes guides, écran Mes annonces, écran Mes photos, et écrans de formulaire séparés pour ajouter ou modifier chaque type de contenu. Une barre de navigation fixe en bas donne accès à Accueil, Guides, Annonces et Photos après connexion seulement. L'accueil affiche les compteurs calculés à partir des éléments réellement rendus dans les listes chargées depuis Firestore, ainsi que l'e-mail connecté et l'action Déconnexion. Les aides de publication sont repliables et fermées par défaut. Les formulaires conservent leurs champs, identifiants et boutons d'origine. La logique de `client.js`, Firebase, Firestore, Cloudinary, le Worker et Flutter n'a pas été modifiée.
+
+
+## Correctifs visuels de l'espace client — 20 décembre 2026
+
+Dans `site/espace-client.html` uniquement : le bloc d'introduction « ESPACE PRIVÉ » est masqué dès que le tableau de bord est connecté et reste visible sur la connexion; les liens « ← Accueil » et les titres dorés des écrans Guides, Annonces et Photos sont affichés sur deux lignes distinctes; les icônes des trois cartes et de la navigation basse sont remplacées par des SVG intégrés dorés (maison, livre ouvert, haut-parleur, paysage). Les fonctions métier et `site/client.js` ne sont pas modifiés. Version de test demandée : `espace-client.html?v=29`. Test Android réel à effectuer.
