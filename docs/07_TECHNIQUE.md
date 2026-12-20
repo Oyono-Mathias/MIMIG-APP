@@ -428,3 +428,8 @@ Les aides sont intégrées directement dans `site/espace-client.html` : styles `
 ## Navigation multi-écrans de l'espace client — 20 décembre 2026
 
 Implémentation HTML/CSS/JavaScript de présentation dans `site/espace-client.html` uniquement. Écrans `screen-home`, `screen-guides`, `screen-announcements`, `screen-photos`, puis `screen-guide-form`, `screen-announcement-form` et `screen-photo-form`. Barre fixe `bottom-admin-nav`; attribut `hidden` utilisé pour n'afficher qu'un écran. Les compteurs observent les listes DOM existantes (`guide-list`, `announcement-list`, `photo-list`) et comptent les cartes rendues après chargement Firestore. Les aides utilisent des boutons `.help-toggle` et panneaux `.help-content`. Les gestionnaires de présentation ramènent à la liste après message de réussite. Les fonctions de données, formulaires, authentification et upload restent dans `site/client.js`, inchangé.
+
+
+## Espace client — ajustements visuels 20 décembre 2026
+
+`site/espace-client.html` : `#client-intro` reste visible sur la connexion; la classe `is-authenticated` sur `body` est synchronisée par MutationObserver avec l'attribut `hidden` de `#dashboard`, et masque l'introduction lorsque l'admin est connecté. `.screen-back` est un élément block et `.screen-heading .client-eyebrow` s'affiche en block pour séparer le retour du titre. Les cartes et la barre basse contiennent des SVG inline utilisant `currentColor`, avec couleur dorée héritée du style des icônes. Aucun nouveau fichier ni dépendance.
