@@ -161,3 +161,8 @@ Contraintes absolues : aucune carte bancaire; la clé secrète Cloudinary ne doi
 ## Aide intégrée à l'espace client — 20 décembre 2026
 
 La page `site/espace-client.html` présente maintenant, juste au-dessus de chacun des formulaires Guides, Annonces et Photos, un petit encadré d'aide en français simple. Chaque encadré explique les étapes de saisie, la différence entre brouillon privé et publication publique; celui des photos rappelle d'attendre la fin de l'envoi sans fermer la page. Présentation mobile-first, fond noir, texte blanc et accents dorés. Aucun formulaire, bouton, code Firebase/Cloudinary/Cloudflare, règle Firestore ou fichier Flutter n'a été modifié.
+
+
+## Restructuration de l'espace client — 20 décembre 2026
+
+La page `site/espace-client.html` est réorganisée en une interface de type application mobile : écran Accueil, écran Mes guides, écran Mes annonces, écran Mes photos, et écrans de formulaire séparés pour ajouter ou modifier chaque type de contenu. Une barre de navigation fixe en bas donne accès à Accueil, Guides, Annonces et Photos après connexion seulement. L'accueil affiche les compteurs calculés à partir des éléments réellement rendus dans les listes chargées depuis Firestore, ainsi que l'e-mail connecté et l'action Déconnexion. Les aides de publication sont repliables et fermées par défaut. Les formulaires conservent leurs champs, identifiants et boutons d'origine. La logique de `client.js`, Firebase, Firestore, Cloudinary, le Worker et Flutter n'a pas été modifiée.
