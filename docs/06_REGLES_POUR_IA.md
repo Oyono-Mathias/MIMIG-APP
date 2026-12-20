@@ -89,3 +89,7 @@ Pour les corrections de présentation de `site/espace-client.html`, conserver to
 ## Préservation des aides de l'espace client — 20 décembre 2026
 
 Les trois aides `guide-help`, `announcement-help` et `photo-help` utilisent les classes `.help-accordion`, `.help-toggle` et `.help-content` dans `site/espace-client.html`. Pour une retouche visuelle, ne pas modifier les textes HTML, les attributs `aria-expanded`/`aria-controls`, les IDs ni le gestionnaire de clic qui ouvre/ferme les panneaux. Palette attendue : fond noir pour conteneur et contenu, texte des étapes blanc cassé, titre et chevron dorés, bordure dorée fine.
+
+## Règle complémentaire — aides espace client (20 décembre 2026)
+
+Pour toute correction visuelle des trois aides Guides/Annonces/Photos, le fichier concerné est `site/espace-client.html`. Contrôler aussi les styles généraux dans `site/client.css` et `site/styles.css`. Ne pas supposer qu'une règle sur le conteneur suffit : imposer le fond noir au conteneur, bouton, panneau ouvert, liste et éléments d'étape; forcer le titre/chevron dorés et les étapes blanches. Les mentions existantes « Enregistrer comme brouillon » et « Publier » doivent être dorées et grasses sans modifier les mots. Ne pas toucher au JavaScript métier ni aux autres pages.
