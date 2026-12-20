@@ -43,13 +43,19 @@ fs.mkdirSync(out, { recursive: true });
       if (url.includes("espace-client")) {
         if (!(await page.locator("#login-form").isVisible())) throw new Error("Le formulaire de connexion n'est pas visible.");
         if (!(await page.locator("#email").isVisible()) || !(await page.locator("#password").isVisible())) throw new Error("Les champs de connexion sont absents.");
-        for (const selector of ["#guide-form", "#announcement-form", "#announcement-list", "#announcement-list-message", "#photo-form", "#photo-file", "#photo-preview", "#photo-title", "#photo-description", "#photo-category", "#photo-list", "#photo-list-message", ".admin-shortcuts a[href='#photo-list-panel']", ".form-back[href='#dashboard-top']"]) {
-          if (!(await page.locator(selector).count())) throw new Error("Élément de gestion absent : " + selector);
+        for (const selector of ["#screen-home", "#screen-guides", "#screen-announcements", "#screen-photos", "#guide-form", "#announcement-form", "#photo-form", "#guide-list", "#announcement-list", "#photo-list", "#bottom-admin-nav", "button[data-nav-screen='home']", "button[data-nav-screen='guides']", "button[data-nav-screen='announcements']", "button[data-nav-screen='photos']", "#photo-file", "#photo-preview", "#photo-title", "#photo-description", "#photo-category"]) {
+          if (!(await page.locator(selector).count())) throw new Error("Élément de l'interface actuelle absent : " + selector);
         }
-      } else {
+      } else if (url === base) {
         if (!(await page.getByRole("heading", { name: /Mission Internationale/i }).first().isVisible())) throw new Error("Le titre MIMIG de l'accueil n'est pas visible.");
         if (!(await page.locator(".home-activities").isVisible())) throw new Error("La section Activités ne s'affiche pas.");
         if (!(await page.locator("#home-announcements").evaluate(el => el.previousElementSibling?.classList.contains("home-hero") && el.nextElementSibling?.classList.contains("home-activities")))) throw new Error("La section Annonces n'est pas entre la bannière et Nos Activités.");
+      } else {
+        if (!(await page.locator(".main-nav .menu-link.is-current[aria-current='page']").count())) throw new Error("La page publique n'identifie pas son entrée de menu active.");
+        if (await page.locator(".main-nav > .menu-link").count() !== 8) throw new Error("Le menu public ne contient pas les 8 pages attendues.");
+        if (!(await page.locator(".mimig-unified-footer").count())) throw new Error("Le pied de page unifié est absent.");
+        if (await page.locator(".mimig-footer-links a").count() !== 5) throw new Error("Les 5 liens du pied de page sont absents.");
+        if (!(await page.locator(".whatsapp-float[href='https://wa.me/23675866706']").count())) throw new Error("Le bouton WhatsApp flottant n'utilise pas le numéro officiel.");
       }
 
       await page.screenshot({ path: path.join(out, label + ".png"), fullPage: true });
@@ -66,6 +72,9 @@ fs.mkdirSync(out, { recursive: true });
 
   await inspect("accueil-mobile", base, true);
   await inspect("accueil-ordinateur", base, false);
+  for (const [slug, label] of [["presentation", "presentation"], ["activites", "activites"], ["guides", "guides"], ["photos", "photos"], ["horaires", "horaires"], ["contacts", "contacts"], ["dons", "dons"]]) {
+    await inspect(label + "-mobile", new URL(slug + ".html", base).href, true);
+  }
   await inspect("espace-client-mobile", new URL("espace-client.html", base).href, true);
   await inspect("espace-client-ordinateur", new URL("espace-client.html", base).href, false);
 
