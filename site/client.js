@@ -220,12 +220,13 @@ async function loadPhotos(){
    const badge=document.createElement("span");badge.className="guide-status "+(photo.status==="published"?"is-published":"is-draft");badge.textContent=photo.status==="published"?"Publié":"Brouillon";
    const title=document.createElement("h3");title.textContent=photo.title||"Sans titre";
    const category=document.createElement("small");category.textContent=photo.category||"Sans catégorie";
+   const photoDate=photo.updatedAt?.toDate?.()||photo.createdAt?.toDate?.();const dateLabel=document.createElement("small");dateLabel.className="photo-admin-date";dateLabel.textContent=photoDate?photoDate.toLocaleDateString("fr-FR"):"";
    const actions=document.createElement("div");actions.className="guide-item-actions";
    const edit=document.createElement("button");edit.type="button";edit.textContent="Modifier";edit.onclick=()=>editPhoto(photo);
    actions.append(edit);
    if(photo.status!=="published"){const publish=document.createElement("button");publish.type="button";publish.className="publish-inline";publish.textContent="Publier";publish.onclick=()=>publishPhoto(photo.id,publish);actions.append(publish)}
    const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Supprimer";del.onclick=()=>deletePhoto(photo.id,photo.title,photo.publicId);actions.append(del);
-   details.append(badge,title,category,actions);item.append(img,details);list.append(item);
+   details.append(badge,dateLabel,title,category,actions);item.append(img,details);list.append(item);
   }
  }catch(error){console.error("Mes photos :",error);list.textContent="Impossible de charger les photos. Vérifie les règles Firestore et Internet."}
 }
