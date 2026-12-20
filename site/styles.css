@@ -97,3 +97,18 @@ body{overflow-x:hidden;background:#fbfaf7}.site-header{background:#080808;positi
 .announcement-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;color:#514b41}
 .announcement-dates{display:block;font-size:.78rem;color:#827d72;margin:14px 0}
 .announcement-card .button{display:inline-flex;margin-top:5px;text-decoration:none}
+
+/* Galerie Photos MIMIG : images responsives, lazy-load et texte lisible */
+.photo-page-hero{padding:62px 18px 48px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(213,179,90,.18),transparent 60%),#090909;color:#fff}
+.photo-page-hero h1{font:clamp(2.3rem,8vw,3.8rem)/1.1 Georgia,serif;margin:12px 0}
+.photo-page-hero h1 em{color:#e2bc64;font-style:normal}
+.photo-page-hero p{max-width:620px;margin:0 auto;color:#ddd}
+.public-photo-section{padding:38px 14px 54px;min-height:280px;background:#f8f6f0}
+.public-photo-section>.home-section-head,.public-photo-section>#public-photos-message,.public-photo-grid{max-width:1080px;margin-left:auto;margin-right:auto}
+.public-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+.public-photo-card{overflow:hidden;background:#fff;border:1px solid #e5ddcb;border-radius:15px;box-shadow:0 8px 24px #211a0d0b}
+.public-photo-image{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e4d9}
+.public-photo-body{padding:14px 16px 17px}
+.public-photo-category{display:inline-block;color:#806020;font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.public-photo-body h3{font:700 1.16rem/1.3 Georgia,serif;margin:7px 0}
+.public-photo-body p{color:#625d54;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 0}
