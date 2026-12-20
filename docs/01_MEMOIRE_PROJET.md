@@ -188,3 +188,8 @@ Le commit `ca19d57c66e3d44d36f6cb3dc171295b4c0f6bff` modifie uniquement la prés
 ## Présentation publique — correction version 33 (20 décembre 2026)
 
 Le site public masque désormais le texte technique d'introduction de la page Guides. L'état vide affiche uniquement le message destiné aux visiteurs; lorsqu'il existe des guides publiés, le compteur et les cartes continuent d'être affichés. Les messages publics des annonces et de la galerie photos restent formulés pour les visiteurs. Les pieds de page des pages publiques alignent horizontalement le logo rond et le mot MIMIG, centrés verticalement avec un espacement régulier. Aucun code métier ni service distant n'a été modifié.
+
+
+## Page Facebook officielle — lien confirmé (20 décembre 2026)
+
+URL officielle fournie par le client : https://www.facebook.com/profile.php?id=61596511640736. Le lien est présent dans les pieds de page publics (Accueil, Présentation, Activités, Guides, Photos, Horaires, Contacts, Dons) et dans le panneau Facebook de la page Contacts. Tous les liens ouvrent un nouvel onglet avec `target="_blank"` et `rel="noopener noreferrer"`. Le script public ne bloque plus les clics Facebook avec l'ancien gestionnaire provisoire. L'espace client `site/espace-client.html` n'est pas concerné. Aucune fonction métier ni service externe n'a été modifié.
