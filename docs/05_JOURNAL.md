@@ -379,3 +379,10 @@ La page `site/espace-client.html` adopte une présentation noir et doré, Androi
 ## 20 décembre 2026 — Version 40 : page Horaires et connexion
 
 La page `site/horaires.html` est désormais noire et dorée de haut en bas, avec cartes compactes et responsives Android-first. Les horaires et descriptions restent inchangés : Jeudi, « Rencontre du jeudi », 16h00–18h00; Vendredi, « Rencontre du vendredi », 12h00–13h00. La carte « Notre lieu de rencontre » affiche une seule fois : « 200 m derrière la Maison des Jeunes de Boy-Rabe, Bangui, République Centrafricaine. » L'icône de position reprend le pictogramme SVG du pied de page. Le bouton WhatsApp garde son lien `https://wa.me/23675866706`. Le pied de page normal reste inchangé. Sur la page de connexion, le message technique initial « Page prête. Connexion sécurisée disponible. » est supprimé; aucun texte n'apparaît à vide. La logique de connexion, les administrateurs, les fonctions, le menu, les autres pages, Firebase, Firestore, Cloudinary, Cloudflare et Flutter ne sont pas modifiés.
+
+
+## 20 décembre 2026 — Version 41, listes et fenêtre personnalisée
+
+Correction demandée par le propriétaire : cartes de listes noir et or dans Guides/Annonces/Photos, titres blancs visibles, descriptions gris clair, statut et date en ligne supérieure, actions tactiles et aperçu photo. Le bouton Actualiser est conservé en haut à droite, petit et sombre bordure dorée.
+
+Fenêtre de confirmation MIMIG ajoutée dans site/espace-client.html; le comportement de confirmation dans site/client.js est relié à cette fenêtre pour les suppressions et les publications rapides. Aucun appel natif confirm() ou alert() ne reste dans ce fichier. Le code de suppression Firestore, le nettoyage Cloudinary existant, le rechargement des listes et les autres opérations métier sont préservés. Cache de l'espace client : client.css?v=41, client.js?v=41; lien de test espace-client.html?v=41. Test Android à effectuer après déploiement.
