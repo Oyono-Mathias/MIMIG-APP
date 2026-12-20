@@ -4,7 +4,7 @@
 
 `worker/mimig-photo-signature.js` vérifie la signature RS256 du Firebase ID token avec les clés publiques Google, les claims du projet et l'adresse exacte `oyonomathias@gmail.com`. L'action par défaut signe les paramètres `folder=mimig/photos` et `timestamp`. L'action `destroy` accepte uniquement un `public_id` commençant par `mimig/photos/` et signe `public_id` + `timestamp`. Le navigateur ne reçoit jamais le secret Cloudinary; le Worker ne reçoit jamais le fichier image. CORS autorise l'origine GitHub Pages du site MIMIG.
 
-Bindings Production vérifiés : `FIREBASE_PROJECT_ID`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` en texte; `CLOUDINARY_API_SECRET` en secret. Ne jamais inspecter la valeur du secret.
+Les valeurs publiques `FIREBASE_PROJECT_ID`, `CLOUDINARY_CLOUD_NAME` et `CLOUDINARY_API_KEY` sont déclarées dans `[vars]` de `wrangler.toml` afin que chaque déploiement Workers Builds les conserve. `CLOUDINARY_API_SECRET` reste uniquement comme binding secret dans Cloudflare. Les quatre bindings Production ont été vérifiés par nom et type; ne jamais inspecter la valeur du secret.
 
 ### Formulaire administrateur
 
