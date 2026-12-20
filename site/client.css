@@ -53,3 +53,7 @@
 
 /* Couvertures des guides dans Mes guides */
 .guide-admin-cover{display:block;width:100%;max-height:190px;object-fit:contain;background:#111;border:1px solid #b99645;border-radius:11px;margin:10px 0}
+
+/* Version 45 — prix facultatif dans Mes guides */
+.guide-admin-price{margin:7px 0 10px!important;color:#e4c66f!important;font-size:.88rem!important;font-weight:850!important}
+#guide-price{background:#101010!important;color:#fff!important;border:1px solid #8b7138!important;border-radius:11px!important;min-height:50px;padding:12px;font-size:1rem;color-scheme:dark}
