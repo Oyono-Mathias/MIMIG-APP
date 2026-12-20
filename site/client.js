@@ -35,11 +35,11 @@ async function loadGuides(){
    top.append(badge,period);
    const title=document.createElement("h3");title.textContent=g.title||"Sans titre";
    if(g.coverImageUrl){const cover=document.createElement("img");cover.className="guide-admin-cover";cover.src=g.coverImageUrl;cover.alt="Couverture — "+(g.title||"guide");cover.loading="lazy";cover.decoding="async";article.append(cover)}
-   const summary=document.createElement("p");summary.textContent=g.summary||"";const priceValue=Number(g.price);if(Number.isFinite(priceValue)&&priceValue>0){const price=document.createElement("p");price.className="guide-admin-price";price.textContent="Prix : "+new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(priceValue)+" FCFA";article.append(price)}
+   const summary=document.createElement("p");summary.textContent=g.summary||"";const priceValue=Number(g.price);let price=null;if(Number.isFinite(priceValue)&&priceValue>0){price=document.createElement("p");price.className="guide-admin-price";price.textContent="Prix : "+new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(priceValue)+" FCFA"}
    const actions=document.createElement("div");actions.className="guide-item-actions";
    const edit=document.createElement("button");edit.type="button";edit.textContent="Modifier";edit.addEventListener("click",()=>editGuide(g));
    const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Supprimer";del.addEventListener("click",()=>deleteGuide(g.id,g.title));
-   actions.append(edit,del);article.append(top,title,summary,actions);list.append(article);
+   actions.append(edit,del);article.append(top,title,summary);if(price)article.append(price);article.append(actions);list.append(article);
   }
  }catch(e){list.textContent="Impossible de charger les guides. Vérifie la connexion et les règles Firestore.";}
 }
