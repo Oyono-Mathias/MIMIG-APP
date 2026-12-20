@@ -76,3 +76,8 @@ Attention : le Worker Cloudflare `worker/mimig-photo-signature.js` est toujours 
 ## Vérification version 39 — connexion espace client
 
 Après réussite de GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=39` sur Android. Vérifier que tout tient sur l'écran, que l'e-mail est vide, que l'œil affiche/masque le mot de passe, que Mot de passe oublié fonctionne, que les deux administrateurs peuvent se connecter, puis contrôler les écrans Guides, Annonces, Photos et leurs formulaires sans régression. Aucune modification Firebase ou des services externes n'est prévue.
+
+
+## Test version 40 — Horaires et connexion
+
+Après réussite de GitHub Actions, tester `https://oyono-mathias.github.io/MIMIG-APP/horaires.html?v=40` sur Android : fond noir jusqu'au footer, jeudi 16h00–18h00, vendredi 12h00–13h00, adresse une seule fois et bouton WhatsApp fonctionnel. Tester aussi `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=40` : aucun texte technique rose et aucun message initial à vide. Ne pas modifier les services externes.
