@@ -1,4 +1,15 @@
-# MISE À JOUR — 20 décembre 2026 : MODULE PHOTOS
+# ÉTAT CONFIRMÉ — 20 décembre 2026 : TESTS RÉELS RÉUSSIS
+
+Le propriétaire confirme que les trois modules sont maintenant testés sur son téléphone Android :
+
+- **Guides** : brouillon privé, publication publique et suppression testés avec succès.
+- **Annonces** : brouillon privé, publication sur l'accueil respectant les dates de diffusion, suppression testés avec succès.
+- **Photos** : envoi depuis le téléphone via Worker Cloudflare `mimig-photo-signature` et Cloudinary, brouillon privé, publication visible dans `photos.html`, suppression testée avec succès côté Firestore et disparition du site.
+- **Règles Firestore** : publiées. Les visiteurs lisent seulement les contenus publiés des collections `guides`, `announcements` et `photos`. Seul `oyonomathias@gmail.com` peut créer, modifier et supprimer. C'est un compte de test, à remplacer plus tard par l'adresse confirmée du client final.
+
+**Limite connue :** supprimer une photo retire le document Firestore et la photo n'est plus visible sur le site, mais le fichier reste dans Cloudinary. Le nettoyage des fichiers Cloudinary orphelins est à faire ultérieurement.
+
+## Historique d'implémentation du module Photos
 
 ## Cloudflare vérifié
 
@@ -18,7 +29,7 @@ Les fichiers Guides et Annonces n'ont pas été modifiés. Le Flutter n'a pas é
 
 ## Vérifications
 
-Syntaxe JavaScript de `site/client.js`, `site/photos.js`, du Worker (après adaptation de syntaxe module) et du test Playwright : vérifiée par analyse syntaxique. Le workflow GitHub Actions a été exécuté le 20 décembre 2026 : run 50607584294 (#80), statut `completed / success`. Les jobs `deploy` et `test-publication` sont tous deux verts; syntaxe, publication Pages et contrôle Playwright mobile/ordinateur réussis. Le test photos utilise des données Firebase simulées : il ne valide pas encore un upload Cloudinary réel, les règles Firebase installées ni un téléphone Android physique. Tests réels Android et publication effective des règles Firestore restent en attente.
+Syntaxe JavaScript de `site/client.js`, `site/photos.js`, du Worker (après adaptation de syntaxe module) et du test Playwright : vérifiée par analyse syntaxique. Le workflow GitHub Actions a été exécuté le 20 décembre 2026 : run 50607584294 (#80), statut `completed / success`. Les jobs `deploy` et `test-publication` sont tous deux verts; syntaxe, publication Pages et contrôle Playwright mobile/ordinateur réussis. Le test photos utilise des données Firebase simulées : il ne valide pas encore un upload Cloudinary réel, les règles Firebase installées ni un téléphone Android physique. Tests réels Android et publication des règles Firestore : terminés et réussis selon la confirmation du propriétaire. Limite restante : nettoyage différé des fichiers Cloudinary après suppression.
 
 ---
 
