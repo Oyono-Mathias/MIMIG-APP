@@ -233,3 +233,9 @@ Le chargement de l'authentification doit être un écran fixe plein écran et no
 ## Décision interface — version 43
 
 Un composant de chargement plein écran unique est réutilisé pour les actions longues de l'espace client; seul son libellé varie selon l'action. Un verrou de soumission évite les doubles actions. Les résultats sont rendus dans des cartes de statut sombres : succès or/vert, erreurs rouge discret. En cas d'échec, le formulaire reste rempli. Les formulaires Guides, Annonces et Photos adoptent le thème noir/doré intégral, y compris champs date, textarea, select, zone de fichier et aperçu. La logique métier et les autorisations restent intactes.
+
+
+
+## 21 décembre 2026 — Couverture facultative pour les guides
+
+Décision appliquée : ajouter une image facultative à chaque guide, stockée sur Cloudinary et référencée dans Firestore par `coverImageUrl` et `coverPublicId`. Le flux d'upload est identique à Photos (signature Worker, aucun secret dans le navigateur ou GitHub). Les guides existants sans image restent valides. Les images publiques sont rendues en entier avec `object-fit: contain` pour préserver prix, textes et numéros imprimés sur les affiches. La logique de statut, brouillon, publication, modification et suppression est conservée; aucune règle Firestore, Worker Cloudflare, annonce, photo, authentification, menu, footer ou code Flutter n'est modifié.
