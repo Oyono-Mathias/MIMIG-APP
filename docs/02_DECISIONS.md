@@ -181,3 +181,8 @@ Le propriétaire a signalé que la précédente retouche ne supprimait pas visue
 ## Décision — présentation des formulaires espace client (20 décembre 2026)
 
 La refonte est limitée à `site/espace-client.html` et aux styles/scripts de présentation inline. Aucun changement à `site/client.js`, `site/client.css`, aux règles Firestore, à Firebase, Cloudinary, Cloudflare, Flutter ou aux autres pages. Les contrôles d'action conservent `data-status="published"` et `data-status="draft"`; la sélection photo conserve `#photo-file`, l'aperçu `#photo-preview-wrap` et `#photo-preview`. La barre basse reste visible dans les formulaires et garde Guides/Annonces/Photos actifs selon l'écran ouvert.
+
+
+## Page Facebook officielle — lien confirmé (20 décembre 2026)
+
+URL officielle fournie par le client : https://www.facebook.com/profile.php?id=61596511640736. Le lien est présent dans les pieds de page publics (Accueil, Présentation, Activités, Guides, Photos, Horaires, Contacts, Dons) et dans le panneau Facebook de la page Contacts. Tous les liens ouvrent un nouvel onglet avec `target="_blank"` et `rel="noopener noreferrer"`. Le script public ne bloque plus les clics Facebook avec l'ancien gestionnaire provisoire. L'espace client `site/espace-client.html` n'est pas concerné. Aucune fonction métier ni service externe n'a été modifié.
