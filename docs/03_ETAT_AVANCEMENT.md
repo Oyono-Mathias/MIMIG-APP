@@ -217,3 +217,7 @@ Commit de code : `a96b3937413c773f1204dda828c552840fc3932c`. Seul `site/espace-c
 ## Correctif couleurs des aides — 20 décembre 2026
 
 Commit : `5d521e05f39b19eea2e75ad566851c6f8d9774c9`. Seul `site/espace-client.html` a été modifié. Vérifications structurelles : trois accordéons présents; les trois titres sont conservés; fond noir appliqué à l'encadré et au panneau ouvert; texte des étapes blanc cassé en 1.05rem avec interligne 1.6; titre et flèche dorés; textes des étapes d'origine conservés. Les gestionnaires d'ouverture/fermeture n'ont pas été touchés. Test Android après publication requis.
+
+## 20 décembre 2026 — Correctif CSS aides espace client
+
+Commit `4806125900d5afeff965b39b6605afc7a884189d` dans `site/espace-client.html`. Les trois aides ont maintenant des règles explicites de fond noir pour le conteneur, le titre, le panneau ouvert, la liste et chaque étape; titre et chevron dorés; étapes blanches avec taille 1.08rem; mentions « Enregistrer comme brouillon » et « Publier » en doré gras. Les libellés et phrases restent inchangés. Le script intégré est identique avant/après. Le code est commité; publication GitHub Pages et validation sur Android restent à vérifier.
