@@ -81,3 +81,8 @@ Après réussite de GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMI
 ## Test version 40 — Horaires et connexion
 
 Après réussite de GitHub Actions, tester `https://oyono-mathias.github.io/MIMIG-APP/horaires.html?v=40` sur Android : fond noir jusqu'au footer, jeudi 16h00–18h00, vendredi 12h00–13h00, adresse une seule fois et bouton WhatsApp fonctionnel. Tester aussi `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=40` : aucun texte technique rose et aucun message initial à vide. Ne pas modifier les services externes.
+
+
+## Prochaine vérification — espace client version 41
+
+Tester sur Android https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=41 après succès du workflow GitHub Pages : ouvrir Mes guides, Mes annonces et Mes photos; vérifier cartes, titres, dates, statuts, boutons et aperçu photo. Pour chaque type, tester « Non, garder », toucher hors de la fenêtre puis « Oui, supprimer » sur un élément de test. Vérifier également la confirmation personnalisée de publication. Ne pas modifier Firebase/Firestore, Cloudinary, Cloudflare ni Flutter pour ce test.
