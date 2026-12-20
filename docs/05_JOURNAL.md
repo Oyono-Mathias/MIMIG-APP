@@ -338,3 +338,8 @@ Après l'échec d'une relance partielle du run précédent (deux artefacts `gith
 - Sélecteur photo natif masqué visuellement mais toujours conservé avec le même ID et le même gestionnaire `change`; grande zone cliquable personnalisée, aperçu existant conservé et rappel des formats/limite.
 - Boutons ordonnés Publier puis Enregistrer comme brouillon; les deux `data-status` restent inchangés. Barre basse visible sur les formulaires, onglet correspondant actif.
 - `site/client.js`, `site/client.css`, règles Firestore, Firebase, Cloudinary, Cloudflare, Flutter et autres pages non modifiés. Vérification Actions et test Android encore requis.
+
+
+## 20 décembre 2026 — présentation publique version 33
+
+Demande : retirer la note technique des Guides, vérifier les messages publics Annonces/Photos, et aligner logo + MIMIG dans tous les pieds de page. Modifications limitées au HTML Guides, au CSS partagé et au paramètre de cache CSS des huit pages publiques. Les états dynamiques et fonctions existantes sont conservés. Publication à vérifier via GitHub Actions.
