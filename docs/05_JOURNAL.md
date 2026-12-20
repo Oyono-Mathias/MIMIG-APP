@@ -1,3 +1,19 @@
+## 20 décembre 2026 — Confirmation des tests réels réussis : Guides, Annonces, Photos
+
+Le propriétaire confirme que les essais fonctionnels sur son téléphone Android sont terminés et réussis :
+- Guides : brouillon privé, publication publique et suppression testés.
+- Annonces : brouillon privé, publication sur la page d'accueil en respectant les dates de début/fin, et suppression testés.
+- Photos : sélection et envoi depuis le téléphone vers Cloudinary après signature du Worker Cloudflare mimig-photo-signature; brouillon privé; publication visible dans la galerie publique photos.html; suppression testée côté Firestore et photo disparue du site.
+- Règles Firestore publiées : visiteurs en lecture seulement sur les documents publiés des collections guides, announcements et photos; seul oyonomathias@gmail.com peut créer, modifier et supprimer.
+
+L'adresse oyonomathias@gmail.com est un compte administrateur de test et devra être remplacée par l'adresse confirmée du client final lorsqu'elle sera connue.
+
+**Limite connue :** lors de la suppression d'une photo, le document Firestore est supprimé et la photo n'est plus visible sur le site, mais le fichier reste dans Cloudinary. Le nettoyage de ces fichiers Cloudinary est reporté à plus tard.
+
+Aucun code du site n'a été modifié dans cette mise à jour de mémoire. Les modules Guides et Annonces restent validés et ne doivent pas être altérés sans demande explicite.
+
+---
+
 ## 20 décembre 2026 — Création du troisième formulaire Photos
 
 - Vérification Cloudflare : quatre bindings Production présents; secret confirmé uniquement par présence et type.
