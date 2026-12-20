@@ -80,3 +80,8 @@ Les encadrés d'aide Guides, Annonces et Photos sont présents dans `site/espace
 ## Restructuration espace client — 20 décembre 2026
 
 L'interface de `site/espace-client.html` est organisée en écrans contrôlés côté navigateur. Préserver les IDs des éléments de formulaire et de liste utilisés par `site/client.js`. La logique métier se trouve dans `site/client.js` et ne doit pas être changée lors d'une simple évolution de présentation. La barre inférieure ne doit être visible qu'après connexion et pas sur les écrans de formulaire. Les aides doivent rester repliables et fermées par défaut. Ne pas modifier les services Firebase/Firestore, Cloudinary, Worker ou Flutter sans demande explicite.
+
+
+## Règle de préservation — retouches visuelles espace client (20 décembre 2026)
+
+Pour les corrections de présentation de `site/espace-client.html`, conserver tous les IDs, formulaires et gestionnaires existants. L'état connecté est déterminé par `#dashboard[hidden]`; ne pas modifier `site/client.js` pour masquer l'introduction. Utiliser des SVG inline simples, sans dépendance ni image externe, pour les icônes. Toute modification limitée demandée par le propriétaire doit laisser Firebase/Firestore/Cloudinary/Cloudflare, Flutter et les autres pages intacts.
