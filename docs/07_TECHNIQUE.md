@@ -437,3 +437,7 @@ Implémentation HTML/CSS/JavaScript de présentation dans `site/espace-client.ht
 ## CSS des trois aides — 20 décembre 2026
 
 Dans `site/espace-client.html`, `.help-accordion` porte la bordure dorée et le fond noir; `.help-toggle` utilise un fond noir, texte doré et chevron doré; `.help-content` garde le fond noir et le texte blanc cassé; `.help-content li` utilise une taille de 1.05rem et interligne 1.6 pour l'écran mobile. Les panneaux sont masqués par l'attribut `hidden`; le gestionnaire existant bascule `hidden` et `aria-expanded`. Aucun texte ou script n'a été modifié pour ce correctif.
+
+## Aides Guides / Annonces / Photos — correctif CSS 20 décembre 2026
+
+Fichier réellement concerné et publié par le workflow Pages : `site/espace-client.html` (le workflow publie le dossier `site/`). Les aides sont des sections `.help-accordion`, titres `.help-toggle`, panneaux `.help-content`, listes `ol` et étapes `li`. La feuille `site/client.css` contient une règle de fond blanc pour `.guide-admin-panel,.guide-list-panel`; cette règle ne cible pas directement les aides, mais le CSS local des aides doit être explicite sur chaque niveau pour éviter les fonds/couleurs inattendus. Le correctif commit `4806125900d5afeff965b39b6605afc7a884189d` force fond noir sur tous les éléments internes, titre/chevron dorés, étapes blanches et plus grandes, mots existants « Enregistrer comme brouillon » / « Publier » dorés gras. Aucun JavaScript n'a été modifié.
