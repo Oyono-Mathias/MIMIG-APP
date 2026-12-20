@@ -4,9 +4,13 @@ const firebaseConfig={apiKey:"AIzaSyAYN8fUCcSHlr30KPWhSygg4k8qGHulk18",authDomai
 const $=id=>document.getElementById(id);
 const form=$("login-form"),panel=$("login-panel"),dash=$("dashboard"),msg=$("login-message"),loginBtn=$("login-button"),email=$("email"),password=$("password"),loginLoader=$("mimig-login-loading");
 let auth=null,db=null,authSdk=null,store=null;
-const say=(id,text)=>{const el=$(id);if(el)el.textContent=text};
-const hideLoginLoader=()=>{if(loginLoader)loginLoader.hidden=true;document.body.classList.remove("is-login-loading");if(dash.hidden)panel.hidden=false};
-const showLoginLoader=()=>{if(loginLoader)loginLoader.hidden=false;document.body.classList.add("is-login-loading");panel.hidden=true;if(msg)msg.textContent=""};
+const say=(id,text)=>{const el=$(id);if(!el)return;el.textContent=text;const value=String(text||"").toLowerCase();el.dataset.state=!value?"":/(impossible|échoué|échec|erreur|refusé|incorrect|vérifiez|vérifie|pas autorisé|ne répond pas)/.test(value)?"error":/(publié|publiée|supprimé|supprimée|enregistré|enregistrée|envoyé|envoyée|réussi)/.test(value)?"success":"info"};
+let actionBusy=false;
+const setLoaderText=value=>{const node=$("mimig-loading-status");if(node)node.textContent=value};
+function hideActionLoader(){if(loginLoader)loginLoader.hidden=true;document.body.classList.remove("is-login-loading");actionBusy=false}
+function showActionLoader(value){if(actionBusy)return false;actionBusy=true;setLoaderText(value);if(loginLoader)loginLoader.hidden=false;document.body.classList.add("is-login-loading");return true}
+const hideLoginLoader=()=>{hideActionLoader();if(dash.hidden)panel.hidden=false};
+const showLoginLoader=()=>{actionBusy=true;setLoaderText("Connexion en cours...");if(loginLoader)loginLoader.hidden=false;document.body.classList.add("is-login-loading");panel.hidden=true;if(msg)msg.textContent=""};
 const show=user=>{hideLoginLoader();panel.hidden=true;dash.hidden=false;$("signed-email").textContent=user.email||""};
 const showLogin=()=>{hideLoginLoader();dash.hidden=true;panel.hidden=false};
 async function loadGuides(){
@@ -32,7 +36,13 @@ async function loadGuides(){
  }catch(e){list.textContent="Impossible de charger les guides. Vérifie la connexion et les règles Firestore.";}
 }
 function editGuide(g){$("guide-id").value=g.id;$("guide-title").value=g.title||"";$("guide-period").value=g.period||"";$("guide-summary").value=g.summary||"";$("guide-content").value=g.content||"";$("guide-form-title").textContent="Modifier le guide";$("guide-cancel").hidden=false;$("guide-form").scrollIntoView({behavior:"smooth",block:"start"});}
-async function deleteGuide(id,title){const ok=await window.mimigConfirm({title:"Supprimer ce guide ?",message:"« "+(title||"sans titre")+" » sera supprimé définitivement. Cette action ne peut pas être annulée."});if(!ok)return;try{await store.deleteDoc(store.doc(db,"guides",id));say("guide-message","Guide supprimé.");await loadGuides()}catch(e){say("guide-message","Suppression impossible. Vérifie les règles Firestore et Internet.");}}
+async function deleteGuide(id,title){
+ const ok=await window.mimigConfirm({title:"Supprimer ce guide ?",message:"« "+(title||"sans titre")+" » sera supprimé définitivement. Cette action ne peut pas être annulée."});if(!ok)return;
+ if(!showActionLoader("Suppression en cours..."))return;
+ try{await store.deleteDoc(store.doc(db,"guides",id));say("guide-message","Guide supprimé.");await loadGuides()}
+ catch(e){console.error(e);say("guide-message","Suppression impossible. Vérifiez votre connexion et vos autorisations.")}
+ finally{hideActionLoader()}
+}
 function resetGuide(){$("guide-form").reset();$("guide-id").value="";$("guide-form-title").textContent="Ajouter un guide de méditation";$("guide-cancel").hidden=true;}
 (async()=>{
  try{
@@ -55,18 +65,17 @@ form.addEventListener("submit",async e=>{
  finally{loginBtn.disabled=false;if(dash.hidden)hideLoginLoader();}
 });
 $("forgot-button").addEventListener("click",async()=>{if(!auth){say("login-message","Firebase est indisponible.");return}if(!email.value.trim()){say("login-message","Saisis d'abord ton adresse e-mail.");return}try{await authSdk.sendPasswordResetEmail(auth,email.value.trim());say("login-message","Si ce compte existe, un e-mail de réinitialisation a été envoyé.");}catch(e){say("login-message","Impossible d'envoyer l'e-mail. Vérifie Internet et réessaie.");}});
-$("logout-button").addEventListener("click",async()=>{if(auth)try{await authSdk.signOut(auth)}catch(e){}showLogin();say("login-message","");});
+$("logout-button").addEventListener("click",async()=>{if(!auth||!showActionLoader("Déconnexion en cours..."))return;try{await authSdk.signOut(auth);say("login-message","")}catch(e){hideActionLoader();say("login-message","Déconnexion impossible. Vérifiez votre connexion puis réessayez.")}});
 $("guide-cancel").addEventListener("click",resetGuide);
 $("guide-refresh").addEventListener("click",loadGuides);
 $("guide-form").addEventListener("submit",async e=>{
  e.preventDefault();const status=e.submitter?.dataset.status;if(!["draft","published"].includes(status))return;
- const buttons=$("guide-form").querySelectorAll('button[type="submit"]');buttons.forEach(b=>b.disabled=true);say("guide-message","Enregistrement en cours…");
- const id=$("guide-id").value;
+ const buttons=$("guide-form").querySelectorAll('button[type="submit"]');const id=$("guide-id").value;const loaderText=status==="published"?"Publication en cours...":(id?"Enregistrement en cours...":"Enregistrement du brouillon...");if(!showActionLoader(loaderText))return;buttons.forEach(b=>b.disabled=true);
  const data={title:$("guide-title").value.trim(),period:$("guide-period").value.trim(),summary:$("guide-summary").value.trim(),content:$("guide-content").value.trim(),status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():null};
  try{if(id){await store.updateDoc(store.doc(db,"guides",id),data)}else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"guides"),data)}
  resetGuide();say("guide-message",status==="published"?"Guide publié. Il sera visible sur le site public.":"Brouillon enregistré. Il reste privé.");await loadGuides();
  }catch(e){say("guide-message","Enregistrement impossible. Vérifie les règles Firestore et ton compte administrateur.");}
- finally{buttons.forEach(b=>b.disabled=false);}
+ finally{buttons.forEach(b=>b.disabled=false);hideActionLoader();}
 });
 
 
@@ -103,17 +112,18 @@ function resetAnnouncement(){$("announcement-form").reset();$("announcement-id")
 async function publishAnnouncement(id,button){
  if(button?.disabled)return;
  if(!await window.mimigConfirm({kind:"publish",title:"Publier cette annonce ?",message:"Elle sera visible sur l'accueil pendant ses dates de diffusion.",confirmLabel:"Oui, publier",cancelLabel:"Non, annuler"}))return;
- if(button)button.disabled=true;say("announcement-list-message","Publication en cours…");
- try{
-  await store.updateDoc(store.doc(db,"announcements",id),{status:"published",publishedAt:store.serverTimestamp(),updatedAt:store.serverTimestamp()});
-  say("announcement-list-message","Annonce publiée. Elle est visible sur l'accueil si sa date de début est atteinte et sa date de fin n'est pas dépassée.");
-  await loadAnnouncements();$("announcement-list").scrollIntoView({behavior:"smooth",block:"start"});
- }catch(e){console.error("Publication de l'annonce impossible :",e);say("announcement-list-message","La publication a échoué. Le statut n'a pas été confirmé. Vérifie Internet et les droits administrateur.");if(button)button.disabled=false}
+ if(!showActionLoader("Publication en cours..."))return;
+ if(button)button.disabled=true;
+ try{await store.updateDoc(store.doc(db,"announcements",id),{status:"published",publishedAt:store.serverTimestamp(),updatedAt:store.serverTimestamp()});say("announcement-list-message","Annonce publiée. Elle est visible sur l'accueil selon ses dates de diffusion.");await loadAnnouncements();$("announcement-list").scrollIntoView({behavior:"smooth",block:"start"})}
+ catch(e){console.error(e);say("announcement-list-message","La publication a échoué. Vérifiez votre connexion et vos autorisations.");if(button)button.disabled=false}
+ finally{hideActionLoader()}
 }
 async function deleteAnnouncement(id,title){
  if(!await window.mimigConfirm({title:"Supprimer cette annonce ?",message:"« "+(title||"sans titre")+" » sera supprimée définitivement. Cette action ne peut pas être annulée."}))return;
+ if(!showActionLoader("Suppression en cours..."))return;
  try{await store.deleteDoc(store.doc(db,"announcements",id));say("announcement-list-message","Annonce supprimée.");await loadAnnouncements()}
- catch(e){say("announcement-list-message","Suppression impossible. Vérifie les règles Firestore.")}
+ catch(e){say("announcement-list-message","Suppression impossible. Vérifiez votre connexion et vos autorisations.")}
+ finally{hideActionLoader()}
 }
 const af=$("announcement-form");
 if(af){
@@ -129,8 +139,8 @@ if(af){
   const label=$("announcement-button-label").value.trim(),url=$("announcement-button-url").value.trim();
   if(Boolean(label)!==Boolean(url)){say("announcement-message","Renseigne le texte et le lien du bouton, ou laisse les deux vides.");return}
   if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch(e){say("announcement-message","Le lien doit commencer par http:// ou https://.");return}}
-  const buttons=af.querySelectorAll('button[type="submit"]');buttons.forEach(b=>b.disabled=true);say("announcement-message","Enregistrement en cours…");
-  const id=$("announcement-id").value,[sy,sm,sd]=start.split("-").map(Number),[ey,em,ed]=end.split("-").map(Number);
+  const buttons=af.querySelectorAll('button[type="submit"]');const id=$("announcement-id").value;if(!showActionLoader(status==="published"?"Publication en cours...":(id?"Enregistrement en cours...":"Enregistrement du brouillon...")))return;buttons.forEach(b=>b.disabled=true);
+  const [sy,sm,sd]=start.split("-").map(Number),[ey,em,ed]=end.split("-").map(Number);
   const data={title,text:textValue,buttonLabel:label||null,buttonUrl:url||null,startAt:store.Timestamp.fromDate(new Date(sy,sm-1,sd,0,0,0,0)),endAt:store.Timestamp.fromDate(new Date(ey,em-1,ed,23,59,59,999)),status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():null};
   try{
    if(id)await store.updateDoc(store.doc(db,"announcements",id),data);else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"announcements"),data)}
@@ -138,7 +148,7 @@ if(af){
    if(status==="published"){say("announcement-list-message","Annonce publiée. Elle est visible sur l'accueil si sa date de début est aujourd'hui ou passée et si elle n'est pas expirée.");await loadAnnouncements();$("announcement-list").scrollIntoView({behavior:"smooth",block:"start"})}
    else{say("announcement-message","Brouillon enregistré. Il reste privé.");say("announcement-list-message","Brouillon enregistré. Tu peux le publier directement depuis Mes annonces.");await loadAnnouncements();$("announcement-list").scrollIntoView({behavior:"smooth",block:"start"})}
   }catch(e){console.error("Enregistrement de l'annonce impossible :",e);say("announcement-message","Enregistrement impossible. Rien n'a été confirmé. Vérifie Internet et ton compte administrateur.")}
-  finally{buttons.forEach(b=>b.disabled=false)}
+  finally{buttons.forEach(b=>b.disabled=false);hideActionLoader()}
  });
 }
 $("announcement-cancel").addEventListener("click",resetAnnouncement);$("announcement-refresh").addEventListener("click",loadAnnouncements);
@@ -239,18 +249,20 @@ function editPhoto(photo){
  say("photo-message","Tu peux modifier les informations ou choisir une nouvelle photo.");$("photo-form").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function publishPhoto(id,button){
- if(button?.disabled)return;if(!await window.mimigConfirm({kind:"publish",title:"Publier cette photo ?",message:"Elle apparaîtra dans la galerie publique MIMIG.",confirmLabel:"Oui, publier",cancelLabel:"Non, annuler"}))return;
- button.disabled=true;say("photo-list-message","Publication en cours…");
+ if(button?.disabled)return;
+ if(!await window.mimigConfirm({kind:"publish",title:"Publier cette photo ?",message:"Elle apparaîtra dans la galerie publique MIMIG.",confirmLabel:"Oui, publier",cancelLabel:"Non, annuler"}))return;
+ if(!showActionLoader("Publication en cours..."))return;
+ button.disabled=true;
  try{await store.updateDoc(store.doc(db,"photos",id),{status:"published",publishedAt:store.serverTimestamp(),updatedAt:store.serverTimestamp()});say("photo-list-message","Photo publiée. Elle est maintenant visible dans la galerie publique.");await loadPhotos();$("photo-list").scrollIntoView({behavior:"smooth",block:"start"})}
- catch(error){console.error(error);say("photo-list-message","Publication impossible. Vérifie les règles Firestore et Internet.");button.disabled=false}
+ catch(error){console.error(error);say("photo-list-message","Publication impossible. Vérifiez votre connexion et vos autorisations.");button.disabled=false}
+ finally{hideActionLoader()}
 }
 async function deletePhoto(id,title,publicId){
  if(!await window.mimigConfirm({title:"Supprimer cette photo ?",message:"« "+(title||"sans titre")+" » sera supprimée définitivement. Cette action ne peut pas être annulée."}))return;
- try{
-  await store.deleteDoc(store.doc(db,"photos",id));
-  let cleanup="";try{await destroyCloudinaryPhoto(publicId)}catch(error){console.error("Nettoyage Cloudinary :",error);cleanup=" Le fichier image reste à nettoyer dans Cloudinary."}
-  say("photo-list-message","Photo supprimée de la galerie et de Mes photos."+cleanup);await loadPhotos();
- }catch(error){console.error(error);say("photo-list-message","Suppression impossible dans Firestore. Vérifie les règles et Internet.")}
+ if(!showActionLoader("Suppression en cours..."))return;
+ try{await store.deleteDoc(store.doc(db,"photos",id));let cleanup="";try{await destroyCloudinaryPhoto(publicId)}catch(error){console.error("Nettoyage Cloudinary :",error);cleanup=" Le fichier image reste à nettoyer dans Cloudinary."}say("photo-list-message","Photo supprimée de la galerie et de Mes photos."+cleanup);await loadPhotos()}
+ catch(error){console.error(error);say("photo-list-message","Suppression impossible. Vérifiez votre connexion et vos autorisations.")}
+ finally{hideActionLoader()}
 }
 if(photoForm){
  photoForm.querySelectorAll('button[type="submit"]').forEach(button=>button.addEventListener("click",()=>{photoForm.dataset.requestedStatus=button.dataset.status}));
@@ -260,7 +272,7 @@ if(photoForm){
   const title=$("photo-title").value.trim(),description=$("photo-description").value.trim(),category=$("photo-category").value,id=$("photo-id").value;
   if(!title||!category){say("photo-message","Renseigne le titre et choisis une catégorie.");return}
   if(!selectedPhotoFile&&!photoExisting){say("photo-message","Choisis d'abord une photo dans ton téléphone.");return}
-  const buttons=photoForm.querySelectorAll('button[type="submit"]');buttons.forEach(button=>button.disabled=true);say("photo-message","Préparation et envoi sécurisé de la photo…");
+  const buttons=photoForm.querySelectorAll('button[type="submit"]');if(!showActionLoader("Envoi de la photo en cours..."))return;buttons.forEach(button=>button.disabled=true);
   let uploaded=null;
   try{
    if(selectedPhotoFile)uploaded=await uploadPhotoToCloudinary(selectedPhotoFile);
@@ -273,7 +285,7 @@ if(photoForm){
    console.error("Enregistrement photo :",error);
    if(uploaded)try{await destroyCloudinaryPhoto(uploaded.publicId)}catch(cleanupError){console.error("Nettoyage du nouvel upload :",cleanupError)}
    say("photo-message",error.message||"Enregistrement impossible. Vérifie Internet et les autorisations.");
-  }finally{buttons.forEach(button=>button.disabled=false)}
+  }finally{buttons.forEach(button=>button.disabled=false);hideActionLoader()}
  });
 }
 $("photo-cancel").addEventListener("click",resetPhoto);$("photo-refresh").addEventListener("click",loadPhotos);
