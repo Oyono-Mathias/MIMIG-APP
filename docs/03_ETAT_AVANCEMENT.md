@@ -203,3 +203,8 @@ Aucun formulaire photo, Worker ou upload n'est encore créé. Contraintes confir
 ## Guides d'aide de l'espace client — 20 décembre 2026
 
 Ajoutés et enregistrés dans `site/espace-client.html` : trois encadrés explicatifs placés avant les formulaires Guides, Annonces et Photos. Le texte indique les étapes de saisie, le comportement des brouillons et publications, les dates des annonces et la consigne de ne pas fermer la page pendant l'upload photo. Style compact mobile-first noir/blanc/doré. Modification limitée à cette page pour le code du site. Aucun test Android réel de ces nouveaux encadrés n'est encore confirmé; faire un contrôle visuel après publication.
+
+
+## Espace client restructuré — 20 décembre 2026
+
+La page `site/espace-client.html` comporte maintenant quatre écrans de navigation (Accueil, Guides, Annonces, Photos), une barre fixe inférieure et trois écrans de formulaire distincts. Les cartes d'accueil affichent les nombres d'éléments trouvés dans les listes Firestore chargées. Les aides sont repliables et fermées par défaut. Les actions Modifier ouvrent le formulaire correspondant; les boutons de retour ramènent à la liste; après succès de sauvegarde, l'écran de liste correspondant est réaffiché. Le code métier `client.js` et tous les services externes restent inchangés. Cette restructuration vient d'être enregistrée; les contrôles automatiques et le test Android réel restent à effectuer après publication.
