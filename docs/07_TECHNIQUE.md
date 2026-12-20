@@ -423,3 +423,8 @@ Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter
 ## Aides utilisateur de l'espace client — 20 décembre 2026
 
 Les aides sont intégrées directement dans `site/espace-client.html` : styles `.client-help` et trois blocs HTML avant `#guide-form`, `#announcement-form` et `#photo-form`. La présentation utilise un fond noir, texte blanc, bordure dorée, titres dorés et texte suffisamment grand pour téléphone. Aucun nouveau fichier, dépendance ou appel JavaScript ajouté; les formulaires et scripts existants restent inchangés.
+
+
+## Navigation multi-écrans de l'espace client — 20 décembre 2026
+
+Implémentation HTML/CSS/JavaScript de présentation dans `site/espace-client.html` uniquement. Écrans `screen-home`, `screen-guides`, `screen-announcements`, `screen-photos`, puis `screen-guide-form`, `screen-announcement-form` et `screen-photo-form`. Barre fixe `bottom-admin-nav`; attribut `hidden` utilisé pour n'afficher qu'un écran. Les compteurs observent les listes DOM existantes (`guide-list`, `announcement-list`, `photo-list`) et comptent les cartes rendues après chargement Firestore. Les aides utilisent des boutons `.help-toggle` et panneaux `.help-content`. Les gestionnaires de présentation ramènent à la liste après message de réussite. Les fonctions de données, formulaires, authentification et upload restent dans `site/client.js`, inchangé.
