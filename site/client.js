@@ -54,7 +54,7 @@ form.addEventListener("submit",async e=>{
  finally{loginBtn.disabled=false;}
 });
 $("forgot-button").addEventListener("click",async()=>{if(!auth){say("login-message","Firebase est indisponible.");return}if(!email.value.trim()){say("login-message","Saisis d'abord ton adresse e-mail.");return}try{await authSdk.sendPasswordResetEmail(auth,email.value.trim());say("login-message","Si ce compte existe, un e-mail de réinitialisation a été envoyé.");}catch(e){say("login-message","Impossible d'envoyer l'e-mail. Vérifie Internet et réessaie.");}});
-$("logout-button").addEventListener("click",async()=>{if(auth)try{await authSdk.signOut(auth)}catch(e){}showLogin();say("login-message","Tu es déconnecté.");});
+$("logout-button").addEventListener("click",async()=>{if(auth)try{await authSdk.signOut(auth)}catch(e){}showLogin();say("login-message","");});
 $("guide-cancel").addEventListener("click",resetGuide);
 $("guide-refresh").addEventListener("click",loadGuides);
 $("guide-form").addEventListener("submit",async e=>{
