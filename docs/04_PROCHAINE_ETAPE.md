@@ -86,3 +86,8 @@ Après réussite de GitHub Actions, tester `https://oyono-mathias.github.io/MIMI
 ## Prochaine vérification — espace client version 41
 
 Tester sur Android https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=41 après succès du workflow GitHub Pages : ouvrir Mes guides, Mes annonces et Mes photos; vérifier cartes, titres, dates, statuts, boutons et aperçu photo. Pour chaque type, tester « Non, garder », toucher hors de la fenêtre puis « Oui, supprimer » sur un élément de test. Vérifier également la confirmation personnalisée de publication. Ne pas modifier Firebase/Firestore, Cloudinary, Cloudflare ni Flutter pour ce test.
+
+
+## Test Android — espace client version 42
+
+Après succès de GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=42`. Tester un compte valide : écran noir/doré visible pendant la connexion puis arrivée sur Accueil. Tester un mot de passe erroné : loader masqué, formulaire réaffiché, e-mail conservé et erreur lisible dans la carte rouge discrète. Vérifier aussi le remplissage automatique des champs : fond sombre et texte blanc. Enfin parcourir Accueil, Guides, Annonces, Photos et les formulaires. Ne pas modifier Firebase, Firestore, Cloudinary, Cloudflare ou Flutter pour ces tests.
