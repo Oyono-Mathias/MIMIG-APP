@@ -1,3 +1,7 @@
+## 21 décembre 2026 — Version 45 : prix et commande des guides
+
+Refonte commerciale de la page publique Guides : fond noir intégral, cartes charbon à bordure dorée discrète, affiches entières sans recadrage, période en doré, titre blanc, résumé gris clair, prix facultatif en FCFA, bouton doré « Commander sur WhatsApp » et lien « Voir la présentation ». La commande ouvre le numéro +236 75 86 67 06 avec un message dynamique « Bonjour, je veux commander le guide [titre]. ». La présentation développée est également noir/doré, montre la couverture en entier et ajoute le bouton Commander après le texte. Retrait du compteur de guides et du badge MIMIG. Dans le formulaire admin, ajout du champ facultatif Prix (FCFA) entre Résumé et Texte complet; `site/client.js` enregistre `price` comme nombre ou `null`, préremplit la modification et affiche le montant dans Mes guides. Le guide « Vaincre la distraction » n'a pas été édité; le prix sera saisi par le client. Fichiers modifiés : `site/guides.html`, `site/guides.js`, `site/espace-client.html`, `site/client.js`, `site/client.css`. Cache-busters v45. Aucune modification aux autres pages, menu, footer, annonces, photos, Firestore rules, Cloudinary, Cloudflare, secrets ou Flutter. Publication Pages et test Android à confirmer.
+
 ## 20 décembre 2026 — Confirmation des tests réels réussis : Guides, Annonces, Photos
 
 Le propriétaire confirme que les essais fonctionnels sur son téléphone Android sont terminés et réussis :
