@@ -287,3 +287,9 @@ L'écran de connexion plein écran a été ajouté dans `site/espace-client.html
 ## Version 43 — chargement global et formulaires sombres
 
 L'écran de chargement de connexion est réutilisé pour publier, enregistrer un brouillon, enregistrer une modification, supprimer un guide/une annonce/une photo, envoyer/publier une photo, se déconnecter et actualiser les listes. Le texte du loader est changé selon l'action. Les messages de progression en ligne ont été retirés des opérations; succès et erreurs sont affichés dans des cartes sombres avec bordures or/vert ou rouge. Les formulaires restent remplis en cas d'erreur. Les trois formulaires sont en noir/doré, y compris dates, champs, zones de texte, sélecteurs et aperçu photo. Cache-busters espace client v43. Vérification de syntaxe JavaScript et contrôles statiques réussis; test Android réel et publication Pages à confirmer.
+
+
+
+## Version 44 — couvertures facultatives des guides (21 décembre 2026)
+
+Code ajouté : formulaire admin avec sélection/aperçu immédiat, remplacement et retrait de la couverture; upload via les fonctions Cloudinary déjà utilisées par Photos; métadonnées `coverImageUrl` et `coverPublicId` dans les documents `guides`; vignette dans Mes guides; image entière avant le titre sur la page publique et au-dessus du texte développé. L'image est facultative. Les erreurs d'upload/enregistrement sont affichées en français et les champs texte ne sont pas réinitialisés en cas d'échec. Le brouillon « Vaincre la distraction » n'a fait l'objet d'aucune opération de suppression ni de migration. Aucun changement aux règles Firestore ou au Worker. Accueil : pas de cartes de guides, uniquement le lien de menu; aucun contenu de couverture fictif ajouté. Tests Android et publication Pages restent à confirmer.
