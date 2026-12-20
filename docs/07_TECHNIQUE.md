@@ -531,3 +531,10 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - Page publique : `site/guides.js` formate `price` via `Intl.NumberFormat("fr-FR")`; pas de ligne prix si absent/invalide. Le lien de commande encode un message dynamique avec le titre et pointe vers `https://wa.me/23675866706?text=...`.
 - Couverture : `coverImageUrl` affichée avec `object-fit: contain` dans la carte et la présentation. Le lien « Voir la présentation » révèle le texte complet et le bouton Commander placé après ce texte.
 - Fichiers v45 : `site/guides.html`, `site/guides.js`, `site/espace-client.html`, `site/client.js`, `site/client.css`. Cache-busters `styles.css?v=45`, `guides.js?v=45`, `client.css?v=45`, `client.js?v=45`.
+
+
+## Version 48 — détails techniques page publique Guides
+
+- `site/guides.html` : cache-busters `styles.css?v=48` et `guides.js?v=48`; styles locaux `.guides-page .reading-width>#public-guides-message` annulent fond blanc, bordure, ombre et padding du style historique partagé; `.guide-text` et ses paragraphes imposent alignement gauche, gris clair et interligne 1.8.
+- `site/guides.js` : après récupération réussie de guides publiés, `message.remove()` retire entièrement le conteneur d'état/ancien compteur. Le message reste affiché s'il n'y a aucun guide ou si le chargement échoue. Le bloc ouvert contient uniquement le texte puis le bouton de commande; aucun second élément `img` de couverture. L'événement `toggle` met à jour le summary selon `details.open`.
+- La carte principale (couverture, période, titre, résumé, prix, commande) et les données Firestore restent inchangées. Aucun changement de schéma, de règles ou de données.
