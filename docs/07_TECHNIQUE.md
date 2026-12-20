@@ -502,3 +502,10 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - `site/client.js` : fonctions de présentation `showLoginLoader` / `hideLoginLoader`; démarrage du loader à la soumission, retrait à la réussite ou à l'échec. Le message « Connexion en cours… » n'est plus affecté à `#login-message`. Les erreurs Auth courantes sont traduites en français; l'e-mail n'est pas vidé en cas d'erreur. La logique `signInWithEmailAndPassword`, vérification de l'e-mail administrateur et chargement du tableau de bord restent conservés.
 - CSS : carte d'erreur sombre bordée rouge; styles `:-webkit-autofill` et `-webkit-text-fill-color` pour les champs de connexion.
 - Aucun changement aux données Firebase/Firestore, aux règles, Cloudinary, Worker Cloudflare, pages publiques, menu, pied de page partagé ou Flutter.
+
+## Version 43 — détails techniques
+
+- site/espace-client.html : références client.css?v=43 et client.js?v=43; l'élément #mimig-loading-status reçoit le libellé d'action. CSS responsive Android-first ajouté après les styles existants pour overlay, verrouillage visuel, cartes de formulaire et contrôles sombres. Dates et contrôles utilisent color-scheme: dark; styles :-webkit-autofill neutralisent le fond clair.
+- site/client.js : showActionLoader(label) et hideActionLoader() réutilisent #mimig-login-loading; actionBusy empêche le double déclenchement. Branché sur les enregistrements Guide/Annonce/Photo, publications rapides Annonce/Photo, suppressions après confirmation, déconnexion et boutons Actualiser. Les anciens textes de progression inline ont été supprimés. say() classe les messages en success/error/info pour le style des cartes. Les erreurs des formulaires sont traduites en français et les formulaires ne sont réinitialisés qu'après succès.
+- Les appels métier signInWithEmailAndPassword, updateDoc, addDoc, deleteDoc, uploads et suppressions Cloudinary ne sont pas remplacés. Les deux emails admin restent inchangés.
+- Aucun changement aux pages publiques, menu, footer, règles Firestore, Cloudinary, Worker Cloudflare ou code Flutter.
