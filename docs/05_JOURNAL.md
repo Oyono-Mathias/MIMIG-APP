@@ -311,3 +311,8 @@ Ajout dans `site/espace-client.html` de trois encadrés d'aide, au-dessus des fo
 ### 20 décembre 2026 — Restructuration de l'espace client
 
 Réorganisation de `site/espace-client.html` en Accueil, Guides, Annonces et Photos, avec barre de navigation fixe en bas après connexion. Les cartes d'accueil présentent les compteurs des listes de contenus, l'adresse connectée et la déconnexion. Les listes ont un bouton d'ajout, une aide repliable par défaut et les contenus existants. Les formulaires sont séparés dans des écrans dédiés avec retour. Les identifiants et champs des formulaires ont été conservés. `site/client.js`, Firebase, règles Firestore, Cloudinary, Worker Cloudflare, Flutter et les autres pages n'ont pas été modifiés.
+
+
+## 20 décembre 2026 — Retouches visuelles ciblées espace client
+
+À la demande du propriétaire, modification de `site/espace-client.html` seulement. Le bloc d'introduction est désormais caché lorsque le dashboard est affiché; le lien Retour et l'étiquette de section sont empilés; les icônes des cartes et de la navigation sont des SVG inline dorés. Aucune modification de `site/client.js`, Firebase, Firestore, Cloudinary, Cloudflare, Flutter ou des autres pages. Commit : `a96b3937413c773f1204dda828c552840fc3932c`. Version de test : `?v=29`.
