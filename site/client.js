@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const form=$("login-form"),panel=$("login-panel"),dash=$("dashboard"),msg=$("login-message"),loginBtn=$("login-button"),email=$("email"),password=$("password"),loginLoader=$("mimig-login-loading");
 let auth=null,db=null,authSdk=null,store=null;
 const say=(id,text)=>{const el=$(id);if(el)el.textContent=text};
-const hideLoginLoader=()=>{if(loginLoader)loginLoader.hidden=true;document.body.classList.remove("is-login-loading")};
+const hideLoginLoader=()=>{if(loginLoader)loginLoader.hidden=true;document.body.classList.remove("is-login-loading");if(dash.hidden)panel.hidden=false};
 const showLoginLoader=()=>{if(loginLoader)loginLoader.hidden=false;document.body.classList.add("is-login-loading");panel.hidden=true;if(msg)msg.textContent=""};
 const show=user=>{hideLoginLoader();panel.hidden=true;dash.hidden=false;$("signed-email").textContent=user.email||""};
 const showLogin=()=>{hideLoginLoader();dash.hidden=true;panel.hidden=false};
