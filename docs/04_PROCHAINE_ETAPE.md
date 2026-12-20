@@ -23,3 +23,8 @@ URL galerie : https://oyono-mathias.github.io/MIMIG-APP/photos.html
 ## Après ajout des aides de publication — 20 décembre 2026
 
 Faire un contrôle visuel sur téléphone Android de `site/espace-client.html?v=27` après la réussite de GitHub Actions. Vérifier que les trois encadrés sont lisibles et placés au-dessus du bon formulaire, sans gêner les champs ni les boutons. Aucun autre changement n'est requis pour cette petite amélioration.
+
+
+## Vérification de la nouvelle navigation — 20 décembre 2026
+
+Après publication GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=28` sur Android. Vérifier connexion et déconnexion, navigation entre les quatre écrans, compteurs, ouverture/fermeture des aides, ajout et modification des trois contenus, retour sans enregistrer et retour automatique à la liste après enregistrement. Confirmer que les opérations Firestore et l'envoi Cloudinary fonctionnent comme avant.
