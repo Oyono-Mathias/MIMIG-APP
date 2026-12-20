@@ -7,7 +7,6 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email_verified == true
         && request.auth.token.email in [
           'oyonomathias@gmail.com',
           'mimigmission@gmail.com'
