@@ -1,3 +1,26 @@
+# MISE À JOUR — 20 décembre 2026 : MODULE PHOTOS
+
+## Cloudflare vérifié
+
+Le Worker `mimig-photo-signature` contient les quatre bindings Production : `FIREBASE_PROJECT_ID` (plain_text), `CLOUDINARY_CLOUD_NAME` (plain_text), `CLOUDINARY_API_KEY` (plain_text), `CLOUDINARY_API_SECRET` (secret_text). Seule la présence/type du secret a été vérifiée; sa valeur n'a pas été consultée. Le Worker signe les uploads dans `mimig/photos` et peut signer la suppression d'un public_id appartenant à ce dossier, après vérification du Firebase ID token et de l'e-mail administrateur.
+
+## Code Photos ajouté
+
+- `site/espace-client.html` : formulaire Ajouter une photo et liste Mes photos; aperçu avant envoi; titre; description facultative; catégorie; boutons brouillon/publication; modifier, publier les brouillons et supprimer; retour au tableau de bord.
+- `site/client.js` : signature Worker avec le jeton Firebase; compression WebP/redimensionnement local si pris en charge; envoi direct Cloudinary; métadonnées Firestore; suppression Cloudinary signée.
+- `site/photos.html` et `site/photos.js` : galerie publique, requête filtrée `status == 'published'`, insertion sécurisée par textContent, images optimisées et lazy loading.
+- `site/client.css` et `site/styles.css` : styles mobiles et galerie.
+- `site/index.html` et `site/sitemap.xml` : lien public Photos.
+- `worker/mimig-photo-signature.js` : signature d'upload et de suppression limitée à `mimig/photos`.
+- `docs/REGLES_FIRESTORE_ACTUELLES.txt` : règles complètes des trois collections.
+
+Les fichiers Guides et Annonces n'ont pas été modifiés. Le Flutter n'a pas été modifié. Aucun secret dans GitHub.
+
+## Vérifications
+
+Syntaxe JavaScript de `site/client.js`, `site/photos.js`, du Worker (après adaptation de syntaxe module) et du test Playwright : vérifiée par analyse syntaxique. Le workflow GitHub Actions a été enrichi pour contrôler la syntaxe et vérifier le formulaire/la galerie; son résultat final reste à contrôler. Tests réels Android et publication effective des règles Firestore restent en attente.
+
+---
 
 
 ## Cloudflare Workers Builds — préparation GitHub terminée, connexion à faire
