@@ -224,3 +224,8 @@ La page `site/horaires.html` est désormais noire et dorée de haut en bas, avec
 Présentation Android-first des listes Guides/Annonces/Photos directement sur fond noir avec cartes noir charbon et bordure dorée, titres blancs visibles, descriptions gris clair, badges d'état et boutons larges. Les boutons Actualiser restent présents dans un style sombre doré, alignés à droite. Les aperçus photo sont conservés.
 
 Toutes les confirmations de l'espace client, y compris les publications rapides qui utilisaient aussi confirm(), passent par la fenêtre personnalisée MIMIG. Les suppressions affichent le titre correspondant et le nom réel; clic extérieur et « Non, garder » annulent. Aucun appel natif confirm()/alert() n'est conservé. La logique métier de suppression/publication reste la même après validation.
+
+
+## Décision interface — chargement de connexion version 42
+
+Le chargement de l'authentification doit être un écran fixe plein écran et non un texte sous le bouton. Le logo est entouré d'un cercle doré rotatif, accompagné d'une barre animée; toute interaction est couverte pendant l'attente. En erreur, retour au formulaire avec l'e-mail conservé et message dans une carte sombre rouge discrète. Les champs de connexion doivent neutraliser le fond blanc de l'autoremplissage navigateur. La logique Firebase et la liste des deux administrateurs ne sont pas modifiées.
