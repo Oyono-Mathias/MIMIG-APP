@@ -13,6 +13,13 @@ const hideLoginLoader=()=>{hideActionLoader();if(dash.hidden)panel.hidden=false}
 const showLoginLoader=()=>{actionBusy=true;setLoaderText("Connexion en cours...");if(loginLoader)loginLoader.hidden=false;document.body.classList.add("is-login-loading");panel.hidden=true;if(msg)msg.textContent=""};
 const show=user=>{hideLoginLoader();panel.hidden=true;dash.hidden=false;$("signed-email").textContent=user.email||""};
 const showLogin=()=>{hideLoginLoader();dash.hidden=true;panel.hidden=false};
+let selectedGuideCover=null,guideCoverPreviewUrl=null,guideCoverExisting=null,guideCoverRemoved=false;
+function showGuideCoverPreview(url){const wrap=$("guide-cover-preview-wrap"),img=$("guide-cover-preview");if(guideCoverPreviewUrl){URL.revokeObjectURL(guideCoverPreviewUrl);guideCoverPreviewUrl=null}if(url){img.src=url;wrap.hidden=false}else{img.removeAttribute("src");wrap.hidden=true}}
+function resetGuideCover(){if(guideCoverPreviewUrl){URL.revokeObjectURL(guideCoverPreviewUrl);guideCoverPreviewUrl=null}selectedGuideCover=null;guideCoverExisting=null;guideCoverRemoved=false;$("guide-cover-file").value="";showGuideCoverPreview("")}
+$("guide-cover-choose").addEventListener("click",()=>$("guide-cover-file").click());
+$("guide-cover-change").addEventListener("click",()=>$("guide-cover-file").click());
+$("guide-cover-remove").addEventListener("click",()=>{resetGuideCover();guideCoverRemoved=true;say("guide-message","La couverture sera retirée lorsque vous enregistrerez le guide.")});
+$("guide-cover-file").addEventListener("change",()=>{const file=$("guide-cover-file").files?.[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("guide-message","Choisissez une image JPG, PNG ou WebP de 10 Mo maximum.");$("guide-cover-file").value="";return}selectedGuideCover=file;guideCoverRemoved=false;if(guideCoverPreviewUrl)URL.revokeObjectURL(guideCoverPreviewUrl);guideCoverPreviewUrl=URL.createObjectURL(file);$("guide-cover-preview").src=guideCoverPreviewUrl;$("guide-cover-preview-wrap").hidden=false;say("guide-message","Aperçu de la couverture prêt.")});
 async function loadGuides(){
  const list=$("guide-list");list.textContent="Chargement des guides…";
  try{
@@ -27,6 +34,7 @@ async function loadGuides(){
    const period=document.createElement("small");period.textContent=g.period||"";
    top.append(badge,period);
    const title=document.createElement("h3");title.textContent=g.title||"Sans titre";
+   if(g.coverImageUrl){const cover=document.createElement("img");cover.className="guide-admin-cover";cover.src=g.coverImageUrl;cover.alt="Couverture — "+(g.title||"guide");cover.loading="lazy";cover.decoding="async";article.append(cover)}
    const summary=document.createElement("p");summary.textContent=g.summary||"";
    const actions=document.createElement("div");actions.className="guide-item-actions";
    const edit=document.createElement("button");edit.type="button";edit.textContent="Modifier";edit.addEventListener("click",()=>editGuide(g));
@@ -35,7 +43,7 @@ async function loadGuides(){
   }
  }catch(e){list.textContent="Impossible de charger les guides. Vérifie la connexion et les règles Firestore.";}
 }
-function editGuide(g){$("guide-id").value=g.id;$("guide-title").value=g.title||"";$("guide-period").value=g.period||"";$("guide-summary").value=g.summary||"";$("guide-content").value=g.content||"";$("guide-form-title").textContent="Modifier le guide";$("guide-cancel").hidden=false;$("guide-form").scrollIntoView({behavior:"smooth",block:"start"});}
+function editGuide(g){resetGuideCover();guideCoverExisting=g.coverImageUrl?{imageUrl:g.coverImageUrl,optimizedUrl:g.coverImageUrl,publicId:g.coverPublicId||null}:null;if(guideCoverExisting)showGuideCoverPreview(guideCoverExisting.imageUrl);$("guide-id").value=g.id;$("guide-title").value=g.title||"";$("guide-period").value=g.period||"";$("guide-summary").value=g.summary||"";$("guide-content").value=g.content||"";$("guide-form-title").textContent="Modifier le guide";$("guide-cancel").hidden=false;$("guide-form").scrollIntoView({behavior:"smooth",block:"start"});}
 async function deleteGuide(id,title){
  const ok=await window.mimigConfirm({title:"Supprimer ce guide ?",message:"« "+(title||"sans titre")+" » sera supprimé définitivement. Cette action ne peut pas être annulée."});if(!ok)return;
  if(!showActionLoader("Suppression en cours..."))return;
@@ -43,7 +51,7 @@ async function deleteGuide(id,title){
  catch(e){console.error(e);say("guide-message","Suppression impossible. Vérifiez votre connexion et vos autorisations.")}
  finally{hideActionLoader()}
 }
-function resetGuide(){$("guide-form").reset();$("guide-id").value="";$("guide-form-title").textContent="Ajouter un guide de méditation";$("guide-cancel").hidden=true;}
+function resetGuide(){$("guide-form").reset();resetGuideCover();$("guide-id").value="";$("guide-form-title").textContent="Ajouter un guide de méditation";$("guide-cancel").hidden=true;}
 (async()=>{
  try{
   const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
@@ -71,10 +79,9 @@ $("guide-refresh").addEventListener("click",async()=>{if(!showActionLoader("Char
 $("guide-form").addEventListener("submit",async e=>{
  e.preventDefault();const status=e.submitter?.dataset.status;if(!["draft","published"].includes(status))return;
  const buttons=$("guide-form").querySelectorAll('button[type="submit"]');const id=$("guide-id").value;const loaderText=status==="published"?"Publication en cours...":(id?"Enregistrement en cours...":"Enregistrement du brouillon...");if(!showActionLoader(loaderText))return;buttons.forEach(b=>b.disabled=true);
- const data={title:$("guide-title").value.trim(),period:$("guide-period").value.trim(),summary:$("guide-summary").value.trim(),content:$("guide-content").value.trim(),status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():null};
- try{if(id){await store.updateDoc(store.doc(db,"guides",id),data)}else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"guides"),data)}
- resetGuide();say("guide-message",status==="published"?"Guide publié. Il sera visible sur le site public.":"Brouillon enregistré. Il reste privé.");await loadGuides();
- }catch(e){say("guide-message","Enregistrement impossible. Vérifiez votre connexion et vos autorisations administrateur.");}
+ const oldCover=guideCoverExisting,removeCover=guideCoverRemoved;let uploadedCover=null;
+ try{if(selectedGuideCover)uploadedCover=await uploadPhotoToCloudinary(selectedGuideCover);const coverData=uploadedCover||(removeCover?null:oldCover);const data={title:$("guide-title").value.trim(),period:$("guide-period").value.trim(),summary:$("guide-summary").value.trim(),content:$("guide-content").value.trim(),coverImageUrl:coverData?.optimizedUrl||coverData?.imageUrl||null,coverPublicId:coverData?.publicId||null,status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():null};if(id){await store.updateDoc(store.doc(db,"guides",id),data)}else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"guides"),data)}if((removeCover||uploadedCover)&&oldCover?.publicId){try{await destroyCloudinaryPhoto(oldCover.publicId)}catch(cleanupError){console.error("Ancienne couverture non supprimée de Cloudinary :",cleanupError)}}resetGuide();say("guide-message",status==="published"?"Guide publié. Il sera visible sur le site public.":"Brouillon enregistré. Il reste privé.");await loadGuides();
+ }catch(e){console.error("Enregistrement guide :",e);if(uploadedCover)try{await destroyCloudinaryPhoto(uploadedCover.publicId)}catch(cleanupError){console.error("Nettoyage de la nouvelle couverture :",cleanupError)}say("guide-message","L’enregistrement ou l’envoi de la couverture a échoué. Vérifiez votre connexion, puis réessayez. Vos textes et votre sélection restent dans le formulaire.");}
  finally{buttons.forEach(b=>b.disabled=false);hideActionLoader();}
 });
 
