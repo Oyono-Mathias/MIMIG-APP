@@ -1,3 +1,19 @@
+## ÉTAT TECHNIQUE CONFIRMÉ — 20 décembre 2026 : tests fonctionnels réels
+
+Le propriétaire confirme que les tests réels Android sont terminés et réussis :
+- Guides : brouillon privé, publication publique, suppression.
+- Annonces : brouillon privé, publication sur l'accueil dans la période définie, suppression.
+- Photos : upload depuis le téléphone via Firebase ID token, Worker Cloudflare mimig-photo-signature, signature Cloudinary et envoi direct; brouillon privé; publication dans site/photos.html; suppression du document Firestore et disparition de la galerie.
+- Règles Firestore publiées : lecture visiteur uniquement des contenus publiés dans guides, announcements, photos; création, modification et suppression réservées à oyonomathias@gmail.com.
+
+L'e-mail autorisé est un compte de test et doit être remplacé plus tard par l'adresse confirmée du client final. Ne pas modifier cette autorisation avant confirmation.
+
+**Limite de suppression :** le code retire le document Firestore et la photo n'est plus visible sur le site, mais le fichier image correspondant reste dans Cloudinary. Un nettoyage des fichiers orphelins Cloudinary devra être conçu ultérieurement. La suppression Cloudinary effective n'est donc pas validée.
+
+Les règles Firestore ont été publiées par le propriétaire. La documentation de leur contenu demeure dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Aucun code du site n'a été changé lors de cette mise à jour de mémoire.
+
+---
+
 ## 20 décembre 2026 — Architecture Photos effectivement implémentée
 
 ### Cloudflare Worker
