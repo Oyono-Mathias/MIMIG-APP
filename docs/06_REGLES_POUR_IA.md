@@ -85,3 +85,7 @@ L'interface de `site/espace-client.html` est organisée en écrans contrôlés c
 ## Règle de préservation — retouches visuelles espace client (20 décembre 2026)
 
 Pour les corrections de présentation de `site/espace-client.html`, conserver tous les IDs, formulaires et gestionnaires existants. L'état connecté est déterminé par `#dashboard[hidden]`; ne pas modifier `site/client.js` pour masquer l'introduction. Utiliser des SVG inline simples, sans dépendance ni image externe, pour les icônes. Toute modification limitée demandée par le propriétaire doit laisser Firebase/Firestore/Cloudinary/Cloudflare, Flutter et les autres pages intacts.
+
+## Préservation des aides de l'espace client — 20 décembre 2026
+
+Les trois aides `guide-help`, `announcement-help` et `photo-help` utilisent les classes `.help-accordion`, `.help-toggle` et `.help-content` dans `site/espace-client.html`. Pour une retouche visuelle, ne pas modifier les textes HTML, les attributs `aria-expanded`/`aria-controls`, les IDs ni le gestionnaire de clic qui ouvre/ferme les panneaux. Palette attendue : fond noir pour conteneur et contenu, texte des étapes blanc cassé, titre et chevron dorés, bordure dorée fine.
