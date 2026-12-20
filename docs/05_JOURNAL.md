@@ -320,3 +320,7 @@ Réorganisation de `site/espace-client.html` en Accueil, Guides, Annonces et Pho
 ## 20 décembre 2026 — Retour aux couleurs initiales des aides
 
 Correction ciblée dans `site/espace-client.html` : les trois encadrés d'aide ont maintenant un fond noir dans tous les états; titre et flèche dorés; étapes blanc cassé en caractères plus grands; bordure dorée fine. Aucun texte d'étape ni comportement n'a été modifié. Aucun autre fichier de code ni service externe touché. Commit : `5d521e05f39b19eea2e75ad566851c6f8d9774c9`. Test prévu avec `?v=30`.
+
+## 20 décembre 2026 — Correction renforcée des trois encadrés d'aide
+
+Retour Android : le titre de l'aide Annonces était noir et les étapes restaient sur fond blanc malgré la version précédente. Vérification de `site/espace-client.html` et des feuilles `site/client.css` / `site/styles.css`. Une règle générale de fond blanc existe pour `.guide-admin-panel` et `.guide-list-panel` dans `client.css`, sans cibler directement les aides. Pour rendre le résultat robuste face à la cascade, le CSS local de `espace-client.html` impose désormais fond noir et couleurs sur tous les éléments internes des trois aides. Les expressions déjà présentes « Enregistrer comme brouillon » et « Publier » sont enveloppées dans strong pour le doré gras; aucun mot n'est changé. Le script intégré reste identique. Commit : `4806125900d5afeff965b39b6605afc7a884189d`. Publication et test Android à confirmer.
