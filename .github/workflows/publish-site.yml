@@ -47,6 +47,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Vérifier la syntaxe des scripts
+        run: |
+          node --check site/client.js
+          node --check site/photos.js
+          node --input-type=module --check < worker/mimig-photo-signature.js
       - name: Installer Playwright
         run: |
           npm install --no-save playwright
