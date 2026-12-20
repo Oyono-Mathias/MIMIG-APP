@@ -97,3 +97,8 @@ Pour toute correction visuelle des trois aides Guides/Annonces/Photos, le fichie
 ## Préserver les fonctions lors des changements visuels de formulaires
 
 Les trois formulaires de `site/espace-client.html` utilisent des IDs reliés à `site/client.js`. Toute refonte doit conserver exactement ces IDs, `data-status="draft"` / `data-status="published"`, le champ `#photo-file`, l'aperçu `#photo-preview-wrap` / `#photo-preview`, et les contrôles d'annulation/modification. Ne pas changer les gestionnaires ni les services Firebase/Cloudinary pour une demande purement visuelle. Quand un input file est masqué visuellement, garder l'élément original et un label associé par `for` afin que le sélecteur Android reste accessible. Vérifier l'ordre et le statut de chaque bouton ainsi que la navigation en mode formulaire.
+
+
+## Page Facebook officielle — lien confirmé (20 décembre 2026)
+
+URL officielle fournie par le client : https://www.facebook.com/profile.php?id=61596511640736. Le lien est présent dans les pieds de page publics (Accueil, Présentation, Activités, Guides, Photos, Horaires, Contacts, Dons) et dans le panneau Facebook de la page Contacts. Tous les liens ouvrent un nouvel onglet avec `target="_blank"` et `rel="noopener noreferrer"`. Le script public ne bloque plus les clics Facebook avec l'ancien gestionnaire provisoire. L'espace client `site/espace-client.html` n'est pas concerné. Aucune fonction métier ni service externe n'a été modifié.
