@@ -2,3 +2,8 @@ name = "mimig-photo-signature"
 main = "worker/mimig-photo-signature.js"
 compatibility_date = "2026-12-19"
 workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "studio-7350049333-61c31"
+CLOUDINARY_CLOUD_NAME = "dk3gqt62e"
+CLOUDINARY_API_KEY = "727155444248525"
