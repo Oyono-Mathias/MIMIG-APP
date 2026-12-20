@@ -169,3 +169,7 @@ Décision appliquée : transformer `site/espace-client.html` en écrans séparé
 ## 20 décembre 2026 — Trois retouches visuelles espace client
 
 Décision appliquée dans `site/espace-client.html` seulement : masquer le bloc d'introduction après authentification; séparer visuellement le lien Retour Accueil du petit titre de section; remplacer les caractères/icônes approximatifs par des SVG inline dorés pour Accueil, Guides, Annonces et Photos. Aucun changement de fonction, service externe, logique métier ou autre page. Contrôle réel sur Android après publication requis.
+
+## 20 décembre 2026 — Harmonisation des couleurs des aides
+
+Décision appliquée : conserver les trois encadrés d'aide entièrement noirs, titre et chevron dorés, étapes blanc cassé et lisibles en grands caractères, bordure dorée fine. Seul le CSS de `site/espace-client.html` est retouché; textes, interactions, fonctions métier et services externes restent inchangés.
