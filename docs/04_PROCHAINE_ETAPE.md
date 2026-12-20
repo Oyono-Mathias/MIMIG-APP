@@ -95,3 +95,9 @@ Après succès de GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMIG-
 ## Test Android — espace client version 43
 
 Après publication GitHub Pages, ouvrir https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=43. Tester les formulaires Guides, Annonces et Photos : cartes et champs noirs/dorés, dates sombres, bouton Publier doré, brouillon sombre bordé d'or, Annuler gris. Tester les actions longues : publication, brouillon, modification, suppression après confirmation, envoi photo, déconnexion et Actualiser. Le loader doit couvrir l'écran, empêcher un second toucher, afficher le libellé approprié, puis disparaître. Vérifier les messages succès/erreur et que les valeurs sont conservées après un échec. Ne pas toucher aux services Firebase/Cloudinary/Cloudflare pendant ces essais.
+
+
+
+## Test Android — couvertures des guides version 44
+
+Après réussite du workflow GitHub Pages, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=44`. Dans Mes guides, vérifier que « Vaincre la distraction » est toujours présent et ouvrir Modifier : les textes doivent être conservés et la zone de couverture vide. Choisir une affiche : aperçu entier, sans découpe; tester Changer puis Enlever. Enregistrer d'abord comme brouillon et vérifier que le guide reste privé; modifier ensuite et publier pour vérifier la couverture sur la page publique Guides, au-dessus du titre puis en haut du texte ouvert. Vérifier également un ancien guide sans couverture. Tester un échec réseau éventuel : les textes saisis doivent rester dans le formulaire. Ne pas modifier Firebase, les règles Firestore, Cloudinary, Cloudflare, annonces, photos, menu, footer ou Flutter.
