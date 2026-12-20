@@ -170,3 +170,38 @@ body{overflow-x:hidden;background:#fbfaf7}.site-header{background:#080808;positi
  .site-header .menu-toggle{min-width:82px;padding:8px}
  .mimig-footer-links a{font-size:.96rem}
 }
+
+/* Version 37 — menu public unifié, compact et tactile, priorité Android */
+.site-header{position:relative;z-index:80}
+.site-header .header-inner{position:relative}
+.site-header .menu-toggle{min-width:104px;min-height:44px;transition:background .15s ease,border-color .15s ease}
+.site-header .menu-toggle[aria-expanded="true"]{background:#241b0b;border-color:#d5b35a;color:#f4d98a}
+.site-header .main-nav,
+.site-header .main-nav.open{display:none;flex-basis:100%;width:100%;max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;gap:0;padding:7px 10px 9px;margin:0 0 7px;background:#090909;border:1px solid rgba(213,179,90,.38);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.site-header .main-nav.open{display:flex}
+.site-header .main-nav .menu-link{display:grid;grid-template-columns:22px minmax(0,1fr) 16px;align-items:center;column-gap:11px;width:100%;min-width:0;min-height:39px;padding:6px 10px;margin:0;border:0;border-radius:9px;background:transparent;color:#f5f2e9!important;text-decoration:none;font-size:.94rem;font-weight:650;line-height:1.2;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+.site-header .main-nav .menu-link+ .menu-link{border-top:1px solid rgba(213,179,90,.19);border-top-left-radius:0;border-top-right-radius:0}
+.site-header .main-nav .menu-link svg{display:block;width:19px;height:19px;fill:none;stroke:#d5b35a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-header .main-nav .menu-link .menu-facebook-icon{fill:#4385ef;stroke:none}
+.site-header .main-nav .menu-link b{justify-self:end;color:#d5b35a;font-size:1.3rem;font-weight:500;line-height:1}
+.site-header .main-nav .menu-link.is-current{background:#3a2c12;color:#f4d98a!important;border-radius:9px;font-weight:800}
+.site-header .main-nav .menu-link.is-current+ .menu-link{border-top-color:transparent}
+.site-header .main-nav .menu-extra-links{margin-top:5px;padding-top:5px;border-top:1px solid rgba(213,179,90,.55)}
+.site-header .main-nav .menu-extra-links .menu-link{min-height:34px;color:#b9aa84!important;font-size:.84rem;font-weight:550}
+.site-header .main-nav .menu-extra-links .menu-link+ .menu-link{border-top:1px solid rgba(213,179,90,.12)}
+.site-header .main-nav .menu-extra-links .menu-link svg{width:17px;height:17px}
+.site-header .main-nav .menu-link:focus-visible{outline:2px solid #d5b35a;outline-offset:-2px}
+@media(min-width:760px){
+ .site-header .header-inner{flex-wrap:wrap}
+ .site-header .menu-toggle{display:block;margin-left:auto}
+ .site-header .main-nav,
+ .site-header .main-nav.open{display:none;flex:0 0 100%;width:100%;max-width:620px;margin:8px 0 10px auto}
+ .site-header .main-nav.open{display:grid;grid-template-columns:1fr 1fr;column-gap:5px}
+ .site-header .main-nav .menu-extra-links{grid-column:1/-1}
+}
+@media(max-width:380px){
+ .site-header .main-nav,
+ .site-header .main-nav.open{padding:5px 7px}
+ .site-header .main-nav .menu-link{min-height:36px;padding:5px 8px;font-size:.9rem}
+ .site-header .main-nav .menu-extra-links .menu-link{min-height:32px;font-size:.81rem}
+}
