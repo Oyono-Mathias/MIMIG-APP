@@ -154,3 +154,8 @@ Le propriétaire confirme sur Android : brouillon privé; annonce publiée visib
 ## 19 décembre 2026 — Conditions du troisième formulaire Photos
 
 Le chantier Photos utilisera Cloudinary (`dk3gqt62e`) pour les fichiers et Firestore pour les métadonnées/statuts. Seul `oyonomathias@gmail.com` peut obtenir une signature d'upload. Un Cloudflare Worker gratuit est la piste serveur à vérifier; il doit valider le jeton Firebase Auth côté serveur et l'e-mail autorisé avant de signer. La clé secrète Cloudinary sera saisie directement comme Secret dans Cloudflare Dashboard > Worker > Settings > Variables and Secrets; elle ne transitera ni par GitHub ni par la conversation. Aucun upload non signé ou preset public ne sera utilisé. Aucun développement photo avant que le propriétaire ait créé le compte Cloudflare et confirmé l'accès au plan Free sans saisie de carte.
+
+
+## Aide à la publication dans l'espace client — 20 décembre 2026
+
+Décision appliquée : intégrer les consignes d'utilisation directement au-dessus des formulaires Guides, Annonces et Photos dans `site/espace-client.html`, afin que l'administrateur puisse publier sans assistance. Les encadrés rappellent que les brouillons sont privés, que publier rend le contenu visible, les dates de diffusion des annonces et l'attente nécessaire pendant l'envoi des photos. Aucun changement de logique métier ou de service externe.
