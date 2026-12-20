@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
       if (url.includes("espace-client")) {
         if (!(await page.locator("#login-form").isVisible())) throw new Error("Le formulaire de connexion n'est pas visible.");
         if (!(await page.locator("#email").isVisible()) || !(await page.locator("#password").isVisible())) throw new Error("Les champs de connexion sont absents.");
-        for (const selector of ["#guide-form", "#announcement-form", "#announcement-list", "#announcement-list-message", ".admin-shortcuts a[href='#announcement-list-panel']", ".form-back[href='#dashboard-top']"]) {
+        for (const selector of ["#guide-form", "#announcement-form", "#announcement-list", "#announcement-list-message", "#photo-form", "#photo-file", "#photo-preview", "#photo-title", "#photo-description", "#photo-category", "#photo-list", "#photo-list-message", ".admin-shortcuts a[href='#photo-list-panel']", ".form-back[href='#dashboard-top']"]) {
           if (!(await page.locator(selector).count())) throw new Error("Élément de gestion absent : " + selector);
         }
       } else {
@@ -80,6 +80,16 @@ fs.mkdirSync(out, { recursive: true });
   await announcementPage.waitForFunction(()=>!document.querySelector("#home-announcements").hidden);
   if (!(await announcementPage.getByRole("heading",{name:"Annonce test automatique"}).isVisible())) throw new Error("Une annonce publiée active ne s'affiche pas dans le test simulé.");
   await announcementPage.close();
+
+  const photosPage=await browser.newPage();
+  await photosPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",route=>route.fulfill({contentType:"text/javascript",body:"export function initializeApp(config,name){return {config,name};}"}));
+  await photosPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",route=>route.fulfill({contentType:"text/javascript",body:"export const getFirestore=app=>({app}); export const collection=(db,name)=>name; export const where=(field,op,value)=>({field,op,value}); export const query=(collection,condition)=>({collection,condition}); export const getDocs=async q=>{if(q.condition.field!==\\"status\\"||q.condition.value!==\\"published\\")throw Error(\\"La galerie doit filtrer les photos publiées.\\");return {docs:[{data:()=>({status:\\"published\\",title:\\"Photo publique de test\\",category:\\"Communion\\",optimizedUrl:\\"https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_1000,c_limit/mimig/photos/test.webp\\",publishedAt:{toMillis:()=>Date.now()}})}]};};"}));
+  await photosPage.setContent('<section class="public-photo-section"><p id="public-photos-message"></p><div id="public-photos-list"></div></section>');
+  await photosPage.addScriptTag({path:"site/photos.js",type:"module"}).catch(async()=>{await photosPage.goto("file://" + path.join(process.cwd(),"site/photos.html"));});
+  await photosPage.waitForFunction(()=>document.querySelector("#public-photos-message")?.textContent.includes("photo publiée"));
+  if (!(await photosPage.getByRole("heading",{name:"Photo publique de test"}).isVisible())) throw new Error("La photo publiée simulée n'apparaît pas dans la galerie.");
+  if ((await photosPage.locator(".public-photo-image").getAttribute("loading"))!=="lazy") throw new Error("Le chargement paresseux des photos est absent.");
+  await photosPage.close();
 
   await browser.close();
   if (failures.length) process.exit(1);
