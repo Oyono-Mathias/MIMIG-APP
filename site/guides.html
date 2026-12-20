@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#080808">
 <title>Guides de méditation | MIMIG</title>
 <meta name="description" content="Lisez les guides de méditation de démonstration MIMIG. Les textes sont clairement marqués EXEMPLE en attendant les textes officiels.">
 <link rel="canonical" href="https://oyono-mathias.github.io/MIMIG-APP/guides.html">
@@ -17,15 +17,38 @@
 <meta property="og:image" content="https://oyono-mathias.github.io/MIMIG-APP/assets/logo-mimig-officiel.webp">
 <meta property="og:image:alt" content="MIMIG — Mission Internationale des Modèles d'Impact des Générations">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css?v=44">
+<link rel="stylesheet" href="styles.css?v=45">
 <script src="script.js?v=37" defer></script>
-<script type="module" src="guides.js?v=44-1"></script>
+<script type="module" src="guides.js?v=45"></script>
 <style>
-.guide-cover-image{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;object-position:center;background:#111;border:1px solid #b99645;border-radius:14px}
-.guide-card-cover{margin:14px 0 16px}.guide-reader-cover{margin:0 0 20px;max-height:720px}
-@media(max-width:480px){.guide-cover-image{max-height:none;border-radius:12px}.guide-card-cover{margin:12px 0}}
+body.guides-page{min-height:100vh;background:#080808!important;color:#fff}
+.guides-page #contenu{min-height:60vh;background:#080808}
+.guides-page .page-hero{padding:44px 16px 25px;background:#080808!important;color:#fff;text-align:center}
+.guides-page .page-hero .eyebrow{color:#e4c66f;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:850}
+.guides-page .page-hero h1{margin:10px 0;color:#fff;font-size:clamp(2rem,8vw,3rem);line-height:1.12}
+.guides-page .page-hero p{max-width:620px;margin:0 auto;color:#c8c3b8;font-size:1rem;line-height:1.55}
+.guides-content{width:100%;max-width:850px!important;padding:18px 14px 120px!important;background:#080808}
+.guides-content>#public-guides-message{margin:0 auto 18px;padding:12px 14px;text-align:center;color:#c9c2b2;font-size:.92rem}
+.public-guides-list{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;min-width:0}
+.guide-card{min-width:0;padding:16px;background:#121212;border:1px solid rgba(213,179,90,.48);border-radius:18px;box-shadow:0 12px 30px #0007;color:#fff;overflow:hidden}
+.guide-cover-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#090909;border:1px solid rgba(213,179,90,.45);border-radius:13px}
+.guide-card-cover{margin:0 0 17px}.guide-reader-cover{margin:0 0 20px}
+.guide-period{display:block;margin:0 0 8px;color:#e4c66f;font-size:.76rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;overflow-wrap:anywhere}
+.guide-card h2{margin:0 0 10px;color:#fff;font-size:1.42rem;line-height:1.25;overflow-wrap:anywhere}
+.guide-summary{margin:0;color:#c9c7c1;font-size:.98rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.guide-price{margin:15px 0 13px;color:#eee9dd;font-size:1rem;font-weight:650}
+.guide-price strong{color:#f0cf72;font-size:1.28rem;font-weight:900}
+.guide-order{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;margin:16px 0 12px;padding:13px 15px;border:1px solid #f0d78d;border-radius:13px;background:#d5b35a;color:#17130a;text-align:center;text-decoration:none;font-size:1rem;font-weight:900;line-height:1.3;overflow-wrap:anywhere;box-shadow:0 5px 16px #0005}
+.guide-order svg{width:23px;height:23px;flex:0 0 23px;fill:currentColor}
+.guide-order:focus-visible,.guide-presentation-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.guide-presentation{margin-top:8px;text-align:center}
+.guide-presentation>summary{display:inline-block;padding:9px 12px;color:#e4c66f;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;font-weight:750;cursor:pointer}
+.guide-text{padding:8px 2px 0;color:#d5d2ca;font-size:1rem;line-height:1.75;overflow-wrap:anywhere}
+.guide-text p{margin:0 0 16px;white-space:pre-wrap}
+.guide-text .guide-order{margin-top:22px}
+@media(min-width:650px){.guides-content{padding:24px 20px 140px!important}.guide-card{padding:22px}.guide-card h2{font-size:1.65rem}}
 </style></head>
-<body>
+<body class="guides-page">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
  <div class="header-inner">
@@ -45,7 +68,7 @@
 </header>
 <main id="contenu">
 <section class="page-hero"><span class="eyebrow">Temps de méditation</span><h1>Guides de méditation</h1><p>Prenons un moment pour lire, méditer et mettre la Parole en pratique.</p></section>
-<section class="section reading-width"><p id="public-guides-message" role="status" aria-live="polite">Chargement des guides publiés…</p><div id="public-guides-list" class="public-guides-list"></div></section>
+<section class="section reading-width guides-content"><p id="public-guides-message" role="status" aria-live="polite">Chargement des guides publiés…</p><div id="public-guides-list" class="public-guides-list"></div></section>
 </main>
 <footer class="site-footer mimig-unified-footer">
  <div class="footer-inner mimig-footer-inner">
