@@ -159,3 +159,8 @@ Le chantier Photos utilisera Cloudinary (`dk3gqt62e`) pour les fichiers et Fires
 ## Aide à la publication dans l'espace client — 20 décembre 2026
 
 Décision appliquée : intégrer les consignes d'utilisation directement au-dessus des formulaires Guides, Annonces et Photos dans `site/espace-client.html`, afin que l'administrateur puisse publier sans assistance. Les encadrés rappellent que les brouillons sont privés, que publier rend le contenu visible, les dates de diffusion des annonces et l'attente nécessaire pendant l'envoi des photos. Aucun changement de logique métier ou de service externe.
+
+
+## Navigation de l'espace client — 20 décembre 2026
+
+Décision appliquée : transformer `site/espace-client.html` en écrans séparés sans rechargement de page. Navigation inférieure fixe à quatre destinations, affichée uniquement dans le tableau de bord connecté; formulaires dédiés avec retour à la liste; cartes d'accueil avec nombres de contenus calculés à partir des listes chargées. Les trois aides existantes sont repliables par défaut. Le JavaScript métier `site/client.js` est volontairement inchangé afin de préserver les opérations déjà validées.
