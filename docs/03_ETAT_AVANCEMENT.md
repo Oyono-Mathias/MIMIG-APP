@@ -18,7 +18,7 @@ Les fichiers Guides et Annonces n'ont pas été modifiés. Le Flutter n'a pas é
 
 ## Vérifications
 
-Syntaxe JavaScript de `site/client.js`, `site/photos.js`, du Worker (après adaptation de syntaxe module) et du test Playwright : vérifiée par analyse syntaxique. Le workflow GitHub Actions a été enrichi pour contrôler la syntaxe et vérifier le formulaire/la galerie; son résultat final reste à contrôler. Tests réels Android et publication effective des règles Firestore restent en attente.
+Syntaxe JavaScript de `site/client.js`, `site/photos.js`, du Worker (après adaptation de syntaxe module) et du test Playwright : vérifiée par analyse syntaxique. Le workflow GitHub Actions a été exécuté le 20 décembre 2026 : run 50607584294 (#80), statut `completed / success`. Les jobs `deploy` et `test-publication` sont tous deux verts; syntaxe, publication Pages et contrôle Playwright mobile/ordinateur réussis. Le test photos utilise des données Firebase simulées : il ne valide pas encore un upload Cloudinary réel, les règles Firebase installées ni un téléphone Android physique. Tests réels Android et publication effective des règles Firestore restent en attente.
 
 ---
 
