@@ -217,3 +217,10 @@ La page `site/espace-client.html` adopte une présentation noir et doré, Androi
 ## 20 décembre 2026 — Version 40 : page Horaires et connexion
 
 La page `site/horaires.html` est désormais noire et dorée de haut en bas, avec cartes compactes et responsives Android-first. Les horaires et descriptions restent inchangés : Jeudi, « Rencontre du jeudi », 16h00–18h00; Vendredi, « Rencontre du vendredi », 12h00–13h00. La carte « Notre lieu de rencontre » affiche une seule fois : « 200 m derrière la Maison des Jeunes de Boy-Rabe, Bangui, République Centrafricaine. » L'icône de position reprend le pictogramme SVG du pied de page. Le bouton WhatsApp garde son lien `https://wa.me/23675866706`. Le pied de page normal reste inchangé. Sur la page de connexion, le message technique initial « Page prête. Connexion sécurisée disponible. » est supprimé; aucun texte n'apparaît à vide. La logique de connexion, les administrateurs, les fonctions, le menu, les autres pages, Firebase, Firestore, Cloudinary, Cloudflare et Flutter ne sont pas modifiés.
+
+
+## Décision version 41 — listes et confirmations de l'espace client
+
+Présentation Android-first des listes Guides/Annonces/Photos directement sur fond noir avec cartes noir charbon et bordure dorée, titres blancs visibles, descriptions gris clair, badges d'état et boutons larges. Les boutons Actualiser restent présents dans un style sombre doré, alignés à droite. Les aperçus photo sont conservés.
+
+Toutes les confirmations de l'espace client, y compris les publications rapides qui utilisaient aussi confirm(), passent par la fenêtre personnalisée MIMIG. Les suppressions affichent le titre correspondant et le nom réel; clic extérieur et « Non, garder » annulent. Aucun appel natif confirm()/alert() n'est conservé. La logique métier de suppression/publication reste la même après validation.
