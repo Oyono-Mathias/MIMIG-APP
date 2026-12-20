@@ -450,3 +450,8 @@ Le fichier `site/espace-client.html` contient désormais les styles inline `.for
 ## CSS public version 33 — pied de page et guides
 
 Le fichier partagé `site/styles.css` contient les règles `.footer-brand` (pied de page classique) et `.home-footer` (accueil et galerie) pour placer logo et MIMIG sur une même ligne, alignés verticalement. Le paragraphe institutionnel, les liens et les mentions restent sur les lignes suivantes. Le paragraphe `#public-guides-message` dans `.reading-width` reçoit un style d'état propre. Les pages publiques utilisent `styles.css?v=33`. Le script `site/guides.js` continue de fournir le compteur et le message d'absence; aucune logique JavaScript n'a été changée.
+
+
+## Page Facebook officielle — lien confirmé (20 décembre 2026)
+
+URL officielle fournie par le client : https://www.facebook.com/profile.php?id=61596511640736. Le lien est présent dans les pieds de page publics (Accueil, Présentation, Activités, Guides, Photos, Horaires, Contacts, Dons) et dans le panneau Facebook de la page Contacts. Tous les liens ouvrent un nouvel onglet avec `target="_blank"` et `rel="noopener noreferrer"`. Le script public ne bloque plus les clics Facebook avec l'ancien gestionnaire provisoire. L'espace client `site/espace-client.html` n'est pas concerné. Aucune fonction métier ni service externe n'a été modifié.
