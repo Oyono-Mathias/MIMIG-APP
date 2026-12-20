@@ -306,3 +306,8 @@ Aucune règle Firestore, aucun fichier du module Guides et aucun fichier Flutter
 ### 20 décembre 2026 — Aides de publication dans l'espace client
 
 Ajout dans `site/espace-client.html` de trois encadrés d'aide, au-dessus des formulaires Guides, Annonces et Photos. Ils expliquent en langage simple comment remplir, enregistrer en brouillon ou publier, les dates de diffusion des annonces et l'attente pendant l'envoi des photos. Styles intégrés à la page, adaptés au mobile et aux couleurs noir, blanc et doré. Aucun autre code applicatif ni service externe touché.
+
+
+### 20 décembre 2026 — Restructuration de l'espace client
+
+Réorganisation de `site/espace-client.html` en Accueil, Guides, Annonces et Photos, avec barre de navigation fixe en bas après connexion. Les cartes d'accueil présentent les compteurs des listes de contenus, l'adresse connectée et la déconnexion. Les listes ont un bouton d'ajout, une aide repliable par défaut et les contenus existants. Les formulaires sont séparés dans des écrans dédiés avec retour. Les identifiants et champs des formulaires ont été conservés. `site/client.js`, Firebase, règles Firestore, Cloudinary, Worker Cloudflare, Flutter et les autres pages n'ont pas été modifiés.
