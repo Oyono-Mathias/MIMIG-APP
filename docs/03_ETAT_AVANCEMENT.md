@@ -271,3 +271,10 @@ La page `site/espace-client.html` adopte une présentation noir et doré, Androi
 ## 20 décembre 2026 — Version 40 : page Horaires et connexion
 
 La page `site/horaires.html` est désormais noire et dorée de haut en bas, avec cartes compactes et responsives Android-first. Les horaires et descriptions restent inchangés : Jeudi, « Rencontre du jeudi », 16h00–18h00; Vendredi, « Rencontre du vendredi », 12h00–13h00. La carte « Notre lieu de rencontre » affiche une seule fois : « 200 m derrière la Maison des Jeunes de Boy-Rabe, Bangui, République Centrafricaine. » L'icône de position reprend le pictogramme SVG du pied de page. Le bouton WhatsApp garde son lien `https://wa.me/23675866706`. Le pied de page normal reste inchangé. Sur la page de connexion, le message technique initial « Page prête. Connexion sécurisée disponible. » est supprimé; aucun texte n'apparaît à vide. La logique de connexion, les administrateurs, les fonctions, le menu, les autres pages, Firebase, Firestore, Cloudinary, Cloudflare et Flutter ne sont pas modifiés.
+
+
+## Version 41 — état du correctif listes et suppression
+
+Modifications enregistrées dans site/espace-client.html et site/client.js. Le style des trois listes est noir et doré, titres blancs corrigés, résumés gris clair, dates en haut à droite, statuts en haut à gauche, actions tactiles côte à côte et aperçus photo conservés. Actualiser est gardé sous forme de petit bouton sombre doré à droite.
+
+La fenêtre de suppression est personnalisée et affiche le bon type (guide/annonce/photo) et le titre réel. Annulation par bouton ou clic extérieur; validation exécute la suppression et recharge la liste. Les confirmations de publication ont aussi été converties pour éliminer les boîtes natives partout. Vérification du code : zéro appel confirm() ou alert() dans site/client.js. Test réel Android après publication encore requis.
