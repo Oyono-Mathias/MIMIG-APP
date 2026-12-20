@@ -433,3 +433,7 @@ Implémentation HTML/CSS/JavaScript de présentation dans `site/espace-client.ht
 ## Espace client — ajustements visuels 20 décembre 2026
 
 `site/espace-client.html` : `#client-intro` reste visible sur la connexion; la classe `is-authenticated` sur `body` est synchronisée par MutationObserver avec l'attribut `hidden` de `#dashboard`, et masque l'introduction lorsque l'admin est connecté. `.screen-back` est un élément block et `.screen-heading .client-eyebrow` s'affiche en block pour séparer le retour du titre. Les cartes et la barre basse contiennent des SVG inline utilisant `currentColor`, avec couleur dorée héritée du style des icônes. Aucun nouveau fichier ni dépendance.
+
+## CSS des trois aides — 20 décembre 2026
+
+Dans `site/espace-client.html`, `.help-accordion` porte la bordure dorée et le fond noir; `.help-toggle` utilise un fond noir, texte doré et chevron doré; `.help-content` garde le fond noir et le texte blanc cassé; `.help-content li` utilise une taille de 1.05rem et interligne 1.6 pour l'écran mobile. Les panneaux sont masqués par l'attribut `hidden`; le gestionnaire existant bascule `hidden` et `aria-expanded`. Aucun texte ou script n'a été modifié pour ce correctif.
