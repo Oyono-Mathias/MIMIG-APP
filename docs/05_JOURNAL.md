@@ -1,3 +1,17 @@
+## 20 décembre 2026 — Création du troisième formulaire Photos
+
+- Vérification Cloudflare : quatre bindings Production présents; secret confirmé uniquement par présence et type.
+- Worker étendu pour signer les uploads et les suppressions Cloudinary sous `mimig/photos`, toujours après validation du Firebase ID token et du compte admin exact.
+- Ajout du formulaire Photos dans l'espace client, aperçu image, titre, description facultative, catégorie, brouillon et publication.
+- Ajout de Mes photos avec aperçu, statut, Modifier, Publier pour brouillons et Supprimer.
+- Upload direct navigateur vers Cloudinary; Firestore conserve les métadonnées; aucun secret côté navigateur/GitHub.
+- Ajout de la galerie publique `photos.html` avec filtre Firestore publié uniquement, transformations Cloudinary et lazy loading.
+- Ajout des règles Firestore combinées Guides/Annonces/Photos.
+- Ajout des tests Playwright et contrôles syntaxiques dans GitHub Actions.
+- Guides et annonces laissés intacts; aucun code Flutter modifié.
+- Déploiement et test navigateur Actions à confirmer; règles Firestore à publier par le propriétaire; tests réels Android à effectuer.
+
+---
 # 19 décembre 2026 — Préparation du déploiement automatique Cloudflare Workers Builds
 
 - Le propriétaire confirme que le Worker Cloudflare `mimig-photo-signature` est créé et communique son URL : `https://mimig-photo-signature.oyonomathias.workers.dev`.
