@@ -173,3 +173,7 @@ Décision appliquée dans `site/espace-client.html` seulement : masquer le bloc 
 ## 20 décembre 2026 — Harmonisation des couleurs des aides
 
 Décision appliquée : conserver les trois encadrés d'aide entièrement noirs, titre et chevron dorés, étapes blanc cassé et lisibles en grands caractères, bordure dorée fine. Seul le CSS de `site/espace-client.html` est retouché; textes, interactions, fonctions métier et services externes restent inchangés.
+
+## 20 décembre 2026 — Renforcement des couleurs des aides après retour Android
+
+Le propriétaire a signalé que la précédente retouche ne supprimait pas visuellement le fond blanc du contenu ouvert et que le titre apparaissait noir. Le choix est de verrouiller les couleurs sur tous les éléments internes de chaque aide dans `site/espace-client.html` (conteneur, bouton, panneau, liste et éléments d'étape), avec `!important` afin de résister aux styles généraux. Les mots existants « Enregistrer comme brouillon » et « Publier » sont mis en gras doré sans modifier les textes. La règle générale `.guide-admin-panel,.guide-list-panel{background:#fff}` existe dans `site/client.css`, mais elle ne cible pas directement les aides; le nouveau CSS local applique explicitement le fond noir à tous leurs éléments internes. Aucun changement de logique, service externe, autre page ou Flutter.
