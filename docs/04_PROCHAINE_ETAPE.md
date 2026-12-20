@@ -91,3 +91,7 @@ Tester sur Android https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?
 ## Test Android — espace client version 42
 
 Après succès de GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=42`. Tester un compte valide : écran noir/doré visible pendant la connexion puis arrivée sur Accueil. Tester un mot de passe erroné : loader masqué, formulaire réaffiché, e-mail conservé et erreur lisible dans la carte rouge discrète. Vérifier aussi le remplissage automatique des champs : fond sombre et texte blanc. Enfin parcourir Accueil, Guides, Annonces, Photos et les formulaires. Ne pas modifier Firebase, Firestore, Cloudinary, Cloudflare ou Flutter pour ces tests.
+
+## Test Android — espace client version 43
+
+Après publication GitHub Pages, ouvrir https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=43. Tester les formulaires Guides, Annonces et Photos : cartes et champs noirs/dorés, dates sombres, bouton Publier doré, brouillon sombre bordé d'or, Annuler gris. Tester les actions longues : publication, brouillon, modification, suppression après confirmation, envoi photo, déconnexion et Actualiser. Le loader doit couvrir l'écran, empêcher un second toucher, afficher le libellé approprié, puis disparaître. Vérifier les messages succès/erreur et que les valeurs sont conservées après un échec. Ne pas toucher aux services Firebase/Cloudinary/Cloudflare pendant ces essais.
