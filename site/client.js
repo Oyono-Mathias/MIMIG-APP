@@ -1,4 +1,5 @@
-const ADMIN_EMAIL="oyonomathias@gmail.com";
+const ADMIN_EMAILS=["oyonomathias@gmail.com","mimigmission@gmail.com"];
+const isAdminEmail=value=>ADMIN_EMAILS.includes((value||"").trim().toLowerCase());
 const firebaseConfig={apiKey:"AIzaSyAYN8fUCcSHlr30KPWhSygg4k8qGHulk18",authDomain:"studio-7350049333-61c31.firebaseapp.com",projectId:"studio-7350049333-61c31",storageBucket:"studio-7350049333-61c31.firebasestorage.app",messagingSenderId:"401053589774",appId:"1:401053589774:web:72c079db32e61f2f76f75f"};
 const $=id=>document.getElementById(id);
 const form=$("login-form"),panel=$("login-panel"),dash=$("dashboard"),msg=$("login-message"),loginBtn=$("login-button"),email=$("email"),password=$("password");
@@ -39,7 +40,7 @@ function resetGuide(){$("guide-form").reset();$("guide-id").value="";$("guide-fo
   const app=appSdk.initializeApp(firebaseConfig);auth=authSdk.getAuth(app);db=store.getFirestore(app);
   authSdk.onAuthStateChanged(auth,async user=>{
    if(!user){showLogin();return}
-   if((user.email||"").trim().toLowerCase()!==ADMIN_EMAIL){await authSdk.signOut(auth);showLogin();say("login-message","Accès refusé : cette adresse e-mail n'est pas autorisée.");return}
+   if(!isAdminEmail(user.email)){await authSdk.signOut(auth);showLogin();say("login-message","Accès refusé : cette adresse e-mail n'est pas autorisée.");return}
    show(user);await loadGuides();await loadAnnouncements();await loadPhotos();
   });
   say("login-message","Page prête. Connexion sécurisée disponible.");
@@ -48,7 +49,7 @@ function resetGuide(){$("guide-form").reset();$("guide-id").value="";$("guide-fo
 form.addEventListener("submit",async e=>{
  e.preventDefault();if(!auth){say("login-message","Firebase est indisponible. Réessaie lorsque la connexion fonctionne.");return}
  loginBtn.disabled=true;say("login-message","Connexion en cours…");
- try{const c=await authSdk.signInWithEmailAndPassword(auth,email.value.trim(),password.value);if((c.user.email||"").trim().toLowerCase()!==ADMIN_EMAIL){await authSdk.signOut(auth);say("login-message","Accès refusé : cette adresse e-mail n'est pas autorisée.");}else{password.value="";show(c.user);await loadGuides();}}
+ try{const c=await authSdk.signInWithEmailAndPassword(auth,email.value.trim(),password.value);if(!isAdminEmail(c.user.email)){await authSdk.signOut(auth);say("login-message","Accès refusé : cette adresse e-mail n'est pas autorisée.");}else{password.value="";show(c.user);await loadGuides();}}
  catch(e){const m={"auth/invalid-credential":"E-mail ou mot de passe incorrect.","auth/too-many-requests":"Trop de tentatives. Réessaie plus tard.","auth/network-request-failed":"Internet est indisponible.","auth/unauthorized-domain":"Ce domaine doit être autorisé dans Firebase Authentication."};say("login-message",m[e.code]||"Connexion impossible. Vérifie Internet et la configuration Firebase.");}
  finally{loginBtn.disabled=false;}
 });
@@ -178,7 +179,7 @@ async function preparePhotoBlob(file){
 }
 async function requestPhotoSignature(action,publicId){
  const user=auth?.currentUser;
- if(!user||(user.email||"").trim().toLowerCase()!==ADMIN_EMAIL)throw new Error("Connecte-toi avec le compte administrateur autorisé.");
+ if(!user||!isAdminEmail(user.email))throw new Error("Connecte-toi avec le compte administrateur autorisé.");
  const idToken=await user.getIdToken();
  const response=await fetch(PHOTO_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken,...(action==="destroy"?{action:"destroy",publicId}:{})})});
  const data=await response.json().catch(()=>({}));
