@@ -33,3 +33,7 @@ Après publication GitHub Actions, ouvrir `https://oyono-mathias.github.io/MIMIG
 ## Test après correctifs espace client — 20 décembre 2026
 
 Ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=29` après réussite du workflow Pages. Vérifier sur Android : (1) le bloc « ESPACE PRIVÉ » est visible avant connexion et disparaît après connexion; (2) « ← Accueil » est seul sur sa ligne et le titre doré est dessous dans Guides, Annonces et Photos; (3) icônes maison, livre ouvert, haut-parleur et paysage sont claires et dorées sur cartes/navigation; (4) connexion, déconnexion, formulaires, création, modification, publication, suppression, compteurs et aides repliables fonctionnent toujours.
+
+## Vérifier les couleurs des aides — 20 décembre 2026
+
+Après réussite du workflow GitHub Pages, ouvrir `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=30`. Sur Android, contrôler les trois aides Guides, Annonces et Photos : encadré noir fermé et ouvert, titre et flèche dorés, étapes blanc cassé et faciles à lire, bordure dorée fine. Vérifier également que chaque aide s'ouvre et se ferme normalement.
