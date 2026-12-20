@@ -239,3 +239,8 @@ Un composant de chargement plein écran unique est réutilisé pour les actions 
 ## 21 décembre 2026 — Couverture facultative pour les guides
 
 Décision appliquée : ajouter une image facultative à chaque guide, stockée sur Cloudinary et référencée dans Firestore par `coverImageUrl` et `coverPublicId`. Le flux d'upload est identique à Photos (signature Worker, aucun secret dans le navigateur ou GitHub). Les guides existants sans image restent valides. Les images publiques sont rendues en entier avec `object-fit: contain` pour préserver prix, textes et numéros imprimés sur les affiches. La logique de statut, brouillon, publication, modification et suppression est conservée; aucune règle Firestore, Worker Cloudflare, annonce, photo, authentification, menu, footer ou code Flutter n'est modifié.
+
+
+## 21 décembre 2026 — Version 45 : guides présentés comme livres à commander
+
+Décision appliquée : la page publique Guides est noir et doré de haut en bas, avec cartes sombres à bordure dorée, couvertures entières, période, titre, résumé, prix facultatif et bouton de commande WhatsApp. Le lien secondaire est « Voir la présentation »; la présentation développée conserve couverture et bouton de commande après le texte. Le prix `price` est facultatif et enregistré comme nombre FCFA ou `null`; il est formaté en français avec séparateur des milliers dans la page publique et Mes guides. La commande utilise le numéro officiel +236 75 86 67 06 et un message dynamique contenant le titre du guide. Le guide existant « Vaincre la distraction » n'est pas modifié; son prix sera saisi par le client. Les autres pages, menu, footer, annonces, photos, règles Firestore, Cloudinary, Cloudflare, secrets et Flutter restent hors périmètre.
