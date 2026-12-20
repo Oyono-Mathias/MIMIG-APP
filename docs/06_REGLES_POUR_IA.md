@@ -129,3 +129,10 @@ Attention : le Worker Cloudflare `worker/mimig-photo-signature.js` est toujours 
 
 
 55. Version 40 : pour Horaires, conserver le fond noir intégral, les cartes compactes noir/doré, les deux rendez-vous exacts, l'adresse en une seule occurrence et le lien WhatsApp déjà présent. Ne jamais modifier le pied de page partagé. Pour la connexion, retirer seulement le message technique initial demandé, sans toucher à la logique d'authentification, aux deux administrateurs ou aux messages d'erreur.
+
+
+## Règle interface version 41 — listes et boîtes de dialogue
+
+Pour les listes admin Guides, Annonces et Photos, utiliser le thème noir/doré : aucun grand panneau blanc autour de la liste, cartes charbon, bordure dorée discrète, badge état en haut à gauche, date/période en haut à droite, titre blanc gras, description gris clair et boutons Modifier/Supprimer tactiles. Conserver les images des photos et le bouton Actualiser sombre doré aligné à droite.
+
+Ne jamais utiliser confirm() ni alert() dans l'espace client. Toute confirmation utilisateur doit utiliser la fenêtre MIMIG accessible via window.mimigConfirm, présente dans site/espace-client.html. Pour suppression, fournir le titre exact selon le type et le vrai nom de l'élément. Le refus ou clic extérieur annule sans action; l'acceptation déclenche ensuite la fonction métier existante. Les confirmations de publication doivent également rester personnalisées.
