@@ -395,3 +395,9 @@ Ajout d'un véritable loader plein écran noir et doré sur la connexion admin :
 ## 20 décembre 2026 — Version 43 : loader pour les actions et formulaires noir/doré
 
 Réutilisation du loader plein écran de connexion pour les actions longues Guides, Annonces, Photos, déconnexion et actualisation. Libellés contextuels : Publication en cours..., Enregistrement du brouillon..., Enregistrement en cours..., Suppression en cours..., Envoi de la photo en cours..., Déconnexion en cours... et Chargement en cours... pour Actualiser. Verrou global anti-double déclenchement. Messages de résultat dans des cartes de statut sombres; erreurs françaises avec vous et valeurs de formulaires conservées. Refonte CSS des trois formulaires en noir/doré, champs/date/textarea/select/photo preview sombres et boutons conformes à la demande. Fichiers modifiés : site/espace-client.html et site/client.js. CSS/JS v43. Les deux emails admin et les appels métier Firebase restent inchangés.
+
+
+
+## 21 décembre 2026 — Version 44 : couvertures facultatives des guides
+
+Ajout dans l'espace client d'une section « Image de couverture du guide » avec bouton sombre bordure dorée, sélection JPG/PNG/WebP (10 Mo maximum), aperçu local immédiat, boutons Changer et Enlever. L'upload réutilise `uploadPhotoToCloudinary`, le Worker existant et le dossier autorisé des photos; les métadonnées sont enregistrées dans le document guide (`coverImageUrl`, `coverPublicId`). La liste admin affiche une vignette si elle existe. La page publique Guides montre l'affiche entière avant le titre et dans le lecteur avant le texte, avec `object-fit: contain`. Les couvertures restent facultatives. Aucun changement des règles Firestore, du Worker, des autres modules, du menu ou du footer. L'accueil ne présente actuellement aucune carte de guide, donc aucun changement nécessaire. Nouveau lien de test : `espace-client.html?v=44`. Tests réels Android à effectuer.
