@@ -30,7 +30,7 @@ Les pages publiques ne chargent que `status == 'published'`. `site/photos.html` 
 
 ### Tests et déploiement
 
-Le workflow `.github/workflows/publish-site.yml` vérifie la syntaxe de client.js, photos.js et Worker, puis publie le dossier site/ et lance Playwright sur l'accueil et l'espace client; un test simulé vérifie la galerie filtrée et le lazy loading. Le résultat du dernier run doit être consulté avant livraison.
+Le workflow `.github/workflows/publish-site.yml` vérifie la syntaxe de client.js, photos.js et Worker, puis publie le dossier site/ et lance Playwright sur l'accueil et l'espace client; un test simulé vérifie la galerie filtrée et le lazy loading. Dernier run contrôlé le 20 décembre 2026 : `Publish MIMIG website` #80, run 50607584294, `completed / success`; les deux jobs `deploy` et `test-publication` sont verts. Le contrôle Photos simule Firestore et la galerie dans Playwright; il ne remplace pas le test réel sur Android et ne prouve pas que les règles ont été publiées dans Firebase.
 
 
 ## Cloudflare Workers Builds — configuration Wrangler du Worker MIMIG
