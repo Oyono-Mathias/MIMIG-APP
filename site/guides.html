@@ -17,9 +17,9 @@
 <meta property="og:image" content="https://oyono-mathias.github.io/MIMIG-APP/assets/logo-mimig-officiel.webp">
 <meta property="og:image:alt" content="MIMIG — Mission Internationale des Modèles d'Impact des Générations">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css?v=45">
+<link rel="stylesheet" href="styles.css?v=48">
 <script src="script.js?v=37" defer></script>
-<script type="module" src="guides.js?v=45"></script>
+<script type="module" src="guides.js?v=48"></script>
 <style>
 body.guides-page{min-height:100vh;background:#080808!important;color:#fff}
 .guides-page #contenu{min-height:60vh;background:#080808}
@@ -29,6 +29,12 @@ body.guides-page{min-height:100vh;background:#080808!important;color:#fff}
 .guides-page .page-hero p{max-width:620px;margin:0 auto;color:#c8c3b8;font-size:1rem;line-height:1.55}
 .guides-content{width:100%;max-width:850px!important;padding:18px 14px 120px!important;background:#080808}
 .guides-content>#public-guides-message{margin:0 auto 18px;padding:12px 14px;text-align:center;color:#c9c2b2;font-size:.92rem}
+/* v48 : neutralise l’ancienne carte blanche du message/compteur Guides */
+.guides-page .reading-width>#public-guides-message{max-width:none;margin:0 0 18px;padding:0;background:transparent;border:0;border-radius:0;color:#c9c2b2;box-shadow:none;font-weight:400}
+.guide-text{text-align:left!important;color:#d5d2ca!important}
+.guide-text p{margin:0 0 20px;text-align:left!important;color:#d5d2ca!important;line-height:1.8}
+.guide-presentation>summary{list-style:none}
+.guide-presentation>summary::-webkit-details-marker{display:none}
 .public-guides-list{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;min-width:0}
 .guide-card{min-width:0;padding:16px;background:#121212;border:1px solid rgba(213,179,90,.48);border-radius:18px;box-shadow:0 12px 30px #0007;color:#fff;overflow:hidden}
 .guide-cover-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#090909;border:1px solid rgba(213,179,90,.45);border-radius:13px}
