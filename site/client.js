@@ -40,7 +40,7 @@ function resetGuide(){$("guide-form").reset();$("guide-id").value="";$("guide-fo
   authSdk.onAuthStateChanged(auth,async user=>{
    if(!user){showLogin();return}
    if((user.email||"").trim().toLowerCase()!==ADMIN_EMAIL){await authSdk.signOut(auth);showLogin();say("login-message","Accès refusé : cette adresse e-mail n'est pas autorisée.");return}
-   show(user);await loadGuides();await loadAnnouncements();
+   show(user);await loadGuides();await loadAnnouncements();await loadPhotos();
   });
   say("login-message","Page prête. Connexion sécurisée disponible.");
  }catch(e){say("login-message","Firebase ne répond pas. Vérifie Internet puis réessaie.");}
@@ -140,3 +140,137 @@ if(af){
  });
 }
 $("announcement-cancel").addEventListener("click",resetAnnouncement);$("announcement-refresh").addEventListener("click",loadAnnouncements);
+
+
+/* Gestion des photos MIMIG : Cloudinary signé par le Worker, métadonnées dans Firestore. */
+const PHOTO_WORKER_URL="https://mimig-photo-signature.oyonomathias.workers.dev";
+const PHOTO_CLOUDINARY_FOLDER="mimig/photos";
+let selectedPhotoFile=null,photoPreviewUrl=null,photoExisting=null;
+const photoForm=$("photo-form");
+function showPhotoPreview(url){
+ const wrap=$("photo-preview-wrap"),img=$("photo-preview");
+ if(photoPreviewUrl){URL.revokeObjectURL(photoPreviewUrl);photoPreviewUrl=null}
+ if(url){img.src=url;wrap.hidden=false}else{img.removeAttribute("src");wrap.hidden=true}
+}
+function resetPhoto(){
+ if(photoPreviewUrl){URL.revokeObjectURL(photoPreviewUrl);photoPreviewUrl=null}
+ photoForm.reset();$("photo-id").value="";$("photo-file").required=true;
+ selectedPhotoFile=null;photoExisting=null;showPhotoPreview("");
+ $("photo-form-title").textContent="Ajouter une photo";$("photo-cancel").hidden=true;
+}
+$("photo-file").addEventListener("change",()=>{
+ const file=$("photo-file").files?.[0];selectedPhotoFile=file||null;
+ if(!file){if(photoExisting)showPhotoPreview(photoExisting.optimizedUrl||photoExisting.imageUrl);else showPhotoPreview("");return}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){
+  say("photo-message","Choisis une image JPG, PNG ou WebP de 10 Mo maximum.");$("photo-file").value="";selectedPhotoFile=null;return;
+ }
+ if(photoPreviewUrl)URL.revokeObjectURL(photoPreviewUrl);
+ photoPreviewUrl=URL.createObjectURL(file);$("photo-preview").src=photoPreviewUrl;$("photo-preview-wrap").hidden=false;
+});
+async function preparePhotoBlob(file){
+ try{
+  const bitmap=await createImageBitmap(file),max=1600,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext("2d",{alpha:false});ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.82));
+  return blob||file;
+ }catch(error){return file}
+}
+async function requestPhotoSignature(action,publicId){
+ const user=auth?.currentUser;
+ if(!user||(user.email||"").trim().toLowerCase()!==ADMIN_EMAIL)throw new Error("Connecte-toi avec le compte administrateur autorisé.");
+ const idToken=await user.getIdToken();
+ const response=await fetch(PHOTO_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken,...(action==="destroy"?{action:"destroy",publicId}:{})})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"Le serveur de signature a refusé la demande.");
+ return data;
+}
+function optimizedCloudinaryUrl(secureUrl){
+ return secureUrl.replace("/image/upload/","/image/upload/f_auto,q_auto,w_1000,c_limit/");
+}
+async function uploadPhotoToCloudinary(file){
+ const blob=await preparePhotoBlob(file),signature=await requestPhotoSignature("upload");
+ const formData=new FormData();formData.append("file",blob,"mimig-photo.webp");
+ formData.append("api_key",signature.apiKey);formData.append("timestamp",String(signature.timestamp));
+ formData.append("folder",signature.folder);formData.append("signature",signature.signature);
+ const response=await fetch("https://api.cloudinary.com/v1_1/"+encodeURIComponent(signature.cloudName)+"/image/upload",{method:"POST",body:formData});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!result.secure_url||!result.public_id)throw new Error(result.error?.message||"Cloudinary n'a pas accepté la photo.");
+ return {imageUrl:result.secure_url,optimizedUrl:optimizedCloudinaryUrl(result.secure_url),publicId:result.public_id,bytes:result.bytes||blob.size,width:result.width||null,height:result.height||null,format:result.format||"webp"};
+}
+async function destroyCloudinaryPhoto(publicId){
+ if(!publicId)return;
+ const signature=await requestPhotoSignature("destroy",publicId);
+ const formData=new FormData();formData.append("public_id",signature.publicId);
+ formData.append("api_key",signature.apiKey);formData.append("timestamp",String(signature.timestamp));formData.append("signature",signature.signature);
+ const response=await fetch("https://api.cloudinary.com/v1_1/"+encodeURIComponent(signature.cloudName)+"/image/destroy",{method:"POST",body:formData});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!["ok","not found"].includes(result.result))throw new Error(result.error?.message||"La suppression du fichier Cloudinary a échoué.");
+}
+async function loadPhotos(){
+ const list=$("photo-list");if(!list||!store||!db)return;list.textContent="Chargement des photos…";
+ try{
+  const snap=await store.getDocs(store.collection(db,"photos"));
+  const docs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
+  list.replaceChildren();if(!docs.length){list.textContent="Aucune photo pour le moment.";return}
+  for(const photo of docs){
+   const item=document.createElement("article");item.className="guide-admin-item photo-admin-item";
+   const img=document.createElement("img");img.className="photo-admin-thumb";img.src=photo.optimizedUrl||photo.imageUrl||"";img.alt=photo.title||"Photo MIMIG";img.loading="lazy";img.decoding="async";
+   const details=document.createElement("div");details.className="photo-admin-details";
+   const badge=document.createElement("span");badge.className="guide-status "+(photo.status==="published"?"is-published":"is-draft");badge.textContent=photo.status==="published"?"Publié":"Brouillon";
+   const title=document.createElement("h3");title.textContent=photo.title||"Sans titre";
+   const category=document.createElement("small");category.textContent=photo.category||"Sans catégorie";
+   const actions=document.createElement("div");actions.className="guide-item-actions";
+   const edit=document.createElement("button");edit.type="button";edit.textContent="Modifier";edit.onclick=()=>editPhoto(photo);
+   actions.append(edit);
+   if(photo.status!=="published"){const publish=document.createElement("button");publish.type="button";publish.className="publish-inline";publish.textContent="Publier";publish.onclick=()=>publishPhoto(photo.id,publish);actions.append(publish)}
+   const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Supprimer";del.onclick=()=>deletePhoto(photo.id,photo.title,photo.publicId);actions.append(del);
+   details.append(badge,title,category,actions);item.append(img,details);list.append(item);
+  }
+ }catch(error){console.error("Mes photos :",error);list.textContent="Impossible de charger les photos. Vérifie les règles Firestore et Internet."}
+}
+function editPhoto(photo){
+ $("photo-id").value=photo.id;$("photo-title").value=photo.title||"";$("photo-description").value=photo.description||"";$("photo-category").value=photo.category||"";
+ $("photo-form-title").textContent="Modifier la photo";$("photo-cancel").hidden=false;$("photo-file").required=false;
+ selectedPhotoFile=null;photoExisting=photo;showPhotoPreview(photo.optimizedUrl||photo.imageUrl);
+ say("photo-message","Tu peux modifier les informations ou choisir une nouvelle photo.");$("photo-form").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function publishPhoto(id,button){
+ if(button?.disabled)return;if(!confirm("Publier cette photo ? Elle apparaîtra dans la galerie publique MIMIG."))return;
+ button.disabled=true;say("photo-list-message","Publication en cours…");
+ try{await store.updateDoc(store.doc(db,"photos",id),{status:"published",publishedAt:store.serverTimestamp(),updatedAt:store.serverTimestamp()});say("photo-list-message","Photo publiée. Elle est maintenant visible dans la galerie publique.");await loadPhotos();$("photo-list").scrollIntoView({behavior:"smooth",block:"start"})}
+ catch(error){console.error(error);say("photo-list-message","Publication impossible. Vérifie les règles Firestore et Internet.");button.disabled=false}
+}
+async function deletePhoto(id,title,publicId){
+ if(!confirm("Supprimer définitivement la photo « "+(title||"sans titre")+" » ?"))return;
+ try{
+  await store.deleteDoc(store.doc(db,"photos",id));
+  let cleanup="";try{await destroyCloudinaryPhoto(publicId)}catch(error){console.error("Nettoyage Cloudinary :",error);cleanup=" Le fichier image reste à nettoyer dans Cloudinary."}
+  say("photo-list-message","Photo supprimée de la galerie et de Mes photos."+cleanup);await loadPhotos();
+ }catch(error){console.error(error);say("photo-list-message","Suppression impossible dans Firestore. Vérifie les règles et Internet.")}
+}
+if(photoForm){
+ photoForm.querySelectorAll('button[type="submit"]').forEach(button=>button.addEventListener("click",()=>{photoForm.dataset.requestedStatus=button.dataset.status}));
+ photoForm.addEventListener("submit",async event=>{
+  event.preventDefault();const status=event.submitter?.dataset.status||photoForm.dataset.requestedStatus;photoForm.dataset.requestedStatus="";
+  if(!["draft","published"].includes(status))return;
+  const title=$("photo-title").value.trim(),description=$("photo-description").value.trim(),category=$("photo-category").value,id=$("photo-id").value;
+  if(!title||!category){say("photo-message","Renseigne le titre et choisis une catégorie.");return}
+  if(!selectedPhotoFile&&!photoExisting){say("photo-message","Choisis d'abord une photo dans ton téléphone.");return}
+  const buttons=photoForm.querySelectorAll('button[type="submit"]');buttons.forEach(button=>button.disabled=true);say("photo-message","Préparation et envoi sécurisé de la photo…");
+  let uploaded=null;
+  try{
+   if(selectedPhotoFile)uploaded=await uploadPhotoToCloudinary(selectedPhotoFile);
+   const imageData=uploaded||photoExisting;
+   const data={title,description:description||"",category,imageUrl:imageData.imageUrl,optimizedUrl:imageData.optimizedUrl||optimizedCloudinaryUrl(imageData.imageUrl),publicId:imageData.publicId,bytes:imageData.bytes||null,width:imageData.width||null,height:imageData.height||null,format:imageData.format||null,status,updatedAt:store.serverTimestamp(),publishedAt:status==="published"?store.serverTimestamp():(photoExisting?.publishedAt||null)};
+   if(id)await store.updateDoc(store.doc(db,"photos",id),data);else{data.createdAt=store.serverTimestamp();await store.addDoc(store.collection(db,"photos"),data)}
+   if(uploaded&&photoExisting?.publicId&&photoExisting.publicId!==uploaded.publicId){try{await destroyCloudinaryPhoto(photoExisting.publicId)}catch(error){console.error("Ancienne image non supprimée :",error)}}
+   resetPhoto();say("photo-list-message",status==="published"?"Photo publiée. Elle est visible dans la galerie publique.":"Brouillon enregistré. Il reste privé.");await loadPhotos();$("photo-list").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+   console.error("Enregistrement photo :",error);
+   if(uploaded)try{await destroyCloudinaryPhoto(uploaded.publicId)}catch(cleanupError){console.error("Nettoyage du nouvel upload :",cleanupError)}
+   say("photo-message",error.message||"Enregistrement impossible. Vérifie Internet et les autorisations.");
+  }finally{buttons.forEach(button=>button.disabled=false)}
+ });
+}
+$("photo-cancel").addEventListener("click",resetPhoto);$("photo-refresh").addEventListener("click",loadPhotos);
