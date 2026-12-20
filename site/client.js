@@ -67,7 +67,7 @@ form.addEventListener("submit",async e=>{
 $("forgot-button").addEventListener("click",async()=>{if(!auth){say("login-message","Firebase est indisponible.");return}if(!email.value.trim()){say("login-message","Saisis d'abord ton adresse e-mail.");return}try{await authSdk.sendPasswordResetEmail(auth,email.value.trim());say("login-message","Si ce compte existe, un e-mail de réinitialisation a été envoyé.");}catch(e){say("login-message","Impossible d'envoyer l'e-mail. Vérifie Internet et réessaie.");}});
 $("logout-button").addEventListener("click",async()=>{if(!auth||!showActionLoader("Déconnexion en cours..."))return;try{await authSdk.signOut(auth);say("login-message","")}catch(e){hideActionLoader();say("login-message","Déconnexion impossible. Vérifiez votre connexion puis réessayez.")}});
 $("guide-cancel").addEventListener("click",resetGuide);
-$("guide-refresh").addEventListener("click",loadGuides);
+$("guide-refresh").addEventListener("click",async()=>{if(!showActionLoader("Chargement en cours..."))return;try{await loadGuides()}finally{hideActionLoader()}});
 $("guide-form").addEventListener("submit",async e=>{
  e.preventDefault();const status=e.submitter?.dataset.status;if(!["draft","published"].includes(status))return;
  const buttons=$("guide-form").querySelectorAll('button[type="submit"]');const id=$("guide-id").value;const loaderText=status==="published"?"Publication en cours...":(id?"Enregistrement en cours...":"Enregistrement du brouillon...");if(!showActionLoader(loaderText))return;buttons.forEach(b=>b.disabled=true);
@@ -151,7 +151,7 @@ if(af){
   finally{buttons.forEach(b=>b.disabled=false);hideActionLoader()}
  });
 }
-$("announcement-cancel").addEventListener("click",resetAnnouncement);$("announcement-refresh").addEventListener("click",loadAnnouncements);
+$("announcement-cancel").addEventListener("click",resetAnnouncement);$("announcement-refresh").addEventListener("click",async()=>{if(!showActionLoader("Chargement en cours..."))return;try{await loadAnnouncements()}finally{hideActionLoader()}});
 
 
 /* Gestion des photos MIMIG : Cloudinary signé par le Worker, métadonnées dans Firestore. */
@@ -288,4 +288,4 @@ if(photoForm){
   }finally{buttons.forEach(button=>button.disabled=false);hideActionLoader()}
  });
 }
-$("photo-cancel").addEventListener("click",resetPhoto);$("photo-refresh").addEventListener("click",loadPhotos);
+$("photo-cancel").addEventListener("click",resetPhoto);$("photo-refresh").addEventListener("click",async()=>{if(!showActionLoader("Chargement en cours..."))return;try{await loadPhotos()}finally{hideActionLoader()}});
