@@ -1,3 +1,11 @@
+## 20 décembre 2026 — Validation réelle des trois modules et des règles Firestore
+
+Le propriétaire confirme que Guides, Annonces et Photos ont tous été testés avec succès sur Android : brouillons privés, publications publiques (avec dates pour les annonces), suppressions testées. Pour Photos, l'envoi téléphone → Worker Cloudflare `mimig-photo-signature` → Cloudinary, puis publication dans `photos.html`, est validé. Les règles Firestore sont publiées : lecture publique des seuls documents publiés; création, modification et suppression réservées à `oyonomathias@gmail.com`.
+
+L'adresse est explicitement un compte administrateur de test; elle devra être remplacée par l'adresse confirmée du client final. Limite acceptée temporairement : la suppression d'une photo enlève ses métadonnées Firestore et la rend invisible sur le site, mais ne supprime pas encore le fichier dans Cloudinary. Le nettoyage Cloudinary sera traité ultérieurement. Cette décision ne demande aucune modification du code du site maintenant.
+
+---
+
 ## 20 décembre 2026 — Troisième formulaire Photos
 
 Le propriétaire confirme que les quatre bindings Production du Worker sont présents, y compris le secret Cloudinary saisi directement dans Cloudflare. Décision : utiliser le Worker `mimig-photo-signature` pour vérifier le Firebase ID token et signer côté serveur l'upload et la suppression des fichiers; le navigateur envoie les octets directement à Cloudinary dans `mimig/photos`. Le secret ne doit jamais être lu, copié ou ajouté à GitHub.
