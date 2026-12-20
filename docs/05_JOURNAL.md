@@ -386,3 +386,8 @@ La page `site/horaires.html` est désormais noire et dorée de haut en bas, avec
 Correction demandée par le propriétaire : cartes de listes noir et or dans Guides/Annonces/Photos, titres blancs visibles, descriptions gris clair, statut et date en ligne supérieure, actions tactiles et aperçu photo. Le bouton Actualiser est conservé en haut à droite, petit et sombre bordure dorée.
 
 Fenêtre de confirmation MIMIG ajoutée dans site/espace-client.html; le comportement de confirmation dans site/client.js est relié à cette fenêtre pour les suppressions et les publications rapides. Aucun appel natif confirm() ou alert() ne reste dans ce fichier. Le code de suppression Firestore, le nettoyage Cloudinary existant, le rechargement des listes et les autres opérations métier sont préservés. Cache de l'espace client : client.css?v=41, client.js?v=41; lien de test espace-client.html?v=41. Test Android à effectuer après déploiement.
+
+
+## 20 décembre 2026 — Version 42, écran de connexion plein écran
+
+Ajout d'un véritable loader plein écran noir et doré sur la connexion admin : logo rond, anneau doré tournant en continu, titre MIMIG, textes d'attente et barre horizontale animée. Pendant la connexion, le formulaire est masqué et le bouton ne peut pas être sollicité à nouveau. La réussite ouvre le tableau de bord; l'échec ferme le loader et restaure le formulaire sans effacer l'e-mail. Les erreurs sont affichées en français dans une carte sombre à bordure rouge discrète. Le texte rose de chargement n'est plus envoyé par le JavaScript. CSS anti-autofill pour garder les champs e-mail/mot de passe sombres et le texte blanc. Fichiers : site/espace-client.html et site/client.js; références CSS/JS v42. Firebase Auth et autorisations des deux administrateurs conservées.
