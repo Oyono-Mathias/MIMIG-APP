@@ -183,3 +183,8 @@ Après le retour Android signalant un intérieur blanc et un titre noir, le fich
 ## Refonte visuelle des trois formulaires — 20 décembre 2026
 
 Le commit `ca19d57c66e3d44d36f6cb3dc171295b4c0f6bff` modifie uniquement la présentation dans `site/espace-client.html` : bandeau noir avec icône SVG dorée et bouton Retour pour Guide/Annonce/Photo; champs crème à bordure dorée et focus renforcé; zones de texte moins hautes; zone de sélection photo personnalisée avec aperçu conservé; Options supplémentaires repliables pour les deux champs facultatifs de l'annonce; dates en colonnes adaptatives; Publier placé avant Brouillon avec styles distincts; navigation basse conservée visible et onglet associé actif pendant chaque formulaire. Les IDs des champs, attributs `data-status`, gestionnaires Firebase/Cloudinary et `site/client.js` ne sont pas modifiés. Publication à vérifier via Actions avant de donner le lien de test.
+
+
+## Présentation publique — correction version 33 (20 décembre 2026)
+
+Le site public masque désormais le texte technique d'introduction de la page Guides. L'état vide affiche uniquement le message destiné aux visiteurs; lorsqu'il existe des guides publiés, le compteur et les cartes continuent d'être affichés. Les messages publics des annonces et de la galerie photos restent formulés pour les visiteurs. Les pieds de page des pages publiques alignent horizontalement le logo rond et le mot MIMIG, centrés verticalement avec un espacement régulier. Aucun code métier ni service distant n'a été modifié.
