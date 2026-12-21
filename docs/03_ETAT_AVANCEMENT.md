@@ -327,3 +327,8 @@ Seuls site/styles.css, le rendu DOM des boutons dans site/engagement.js, les ré
 Les boutons affichent désormais les trois éléments selon la maquette : icône SVG 26 px et compteur groupés sur une ligne, libellé centré directement dessous. Le SVG de commentaire reçoit explicitement fill=none et les attributs de trait; seul le cœur actif est rempli en doré. Les trois zones restent au minimum 68 px de haut. Le CSS mobile ancien qui écrasait l'espacement est retiré.
 
 Changements limités à site/engagement.js, site/styles.css, aux références CSS de Guides/Photos/Accueil-Annonces et aux documents mémoire. Les handlers Firestore, localStorage, WhatsApp et partage ne changent pas. Aucun compteur Firestore n'a été lu, réinitialisé ou modifié. Test Android réel encore requis.
+
+
+## Version 54 — galerie Photos (21 décembre 2026)
+
+Le style des cartes de la galerie Photos a été ajusté pour reprendre la présentation de la maquette Facebook fournie : carte noire bordée d'or, coins arrondis, image entière, catégorie et titre centrés, puis barre d'interactions intégrée sous une ligne dorée. Les boutons J'aime, Commenter et Partager sont plus grands et gardent leurs compteurs. Le JavaScript d'interaction n'a pas été modifié. Modification limitée à `site/photos.html`; caches `styles.css?v=54` et `photos.js?v=54`. Publication GitHub Pages et test réel Android restent à vérifier après le commit.
