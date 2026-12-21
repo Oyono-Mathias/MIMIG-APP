@@ -2,6 +2,11 @@
   const isAdmin = /\/espace-client\.html$/.test(location.pathname);
   if (isAdmin || !("serviceWorker" in navigator)) return;
 
+  const hadController = !!navigator.serviceWorker.controller;
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !refreshing) { refreshing = true; location.reload(); }
+  });
   const base = new URL("./", location.href);
   navigator.serviceWorker.register(new URL("sw.js", base), {scope: base.pathname})
     .then(registration => {
