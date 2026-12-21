@@ -169,3 +169,9 @@ Dans `site/guides.js`, après chargement réussi d'au moins un guide, retirer du
 - Les règles dans `docs/REGLES_FIRESTORE_ACTUELLES.txt` sont proposées pour publication manuelle; ne jamais dire qu'elles sont actives sans preuve dans Firebase Console.
 - `localStorage` est une limitation pratique des likes répétés sur le même navigateur, pas une identité vérifiée ni une protection anti-fraude inviolable.
 - Préserver `site/espace-client.html`, ses formulaires et le menu/pied de page existants lors de toute amélioration de la navigation publique.
+
+## Règle version 55 — présentation compacte des interactions
+
+Pour les boutons Like, Commenter et Partager sur Guides, Photos et Annonces, conserver une seule rangée de trois zones tactiles réparties sur la carte. Chaque zone affiche uniquement SVG + compteur côte à côte; ne pas afficher de libellé en dessous. Like actif : cœur plein doré et compteur doré. État normal : icône et compteur blanc cassé. Commenter : bulle en trait fin. Partager : flèche courbée vers la droite, sans carré ni flèche diagonale externe. Garder la fine séparation dorée au-dessus et des zones tactiles confortables Android.
+
+Ne jamais modifier la logique des compteurs ou données pour une demande purement visuelle : préserver Firestore publicEngagement, onSnapshot, transactions, les compteurs existants, la clé localStorage du Like, WhatsApp +23675866706 et le partage natif/copie. Ne pas toucher au header fixe, à la navigation basse, à l'espace client, aux formulaires ou aux autres pages sans demande explicite.
