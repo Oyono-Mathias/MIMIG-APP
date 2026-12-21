@@ -315,3 +315,8 @@ IMPORTANT : les règles Firestore complètes v56 sont dans docs/REGLES_FIRESTORE
 Test Android réel, installation PWA, navigation hors ligne, cache Cloudinary, synchronisation après reconnexion et publication GitHub Pages restent à confirmer par les contrôles Actions et le propriétaire.
 
 Complément icônes Android v56 : les fichiers PNG 192×192, 512×512 et 512×512 maskable sont générés automatiquement depuis le logo officiel pendant le workflow GitHub Pages, puis inclus dans l'artefact publié. Ils ne sont pas des fichiers sources séparés dans le dépôt.
+
+
+## 21 décembre 2026 — Diagnostic de connexion administrateur version 57
+
+Le code de `site/client.js` contient exactement les deux administrateurs autorisés : `oyonomathias@gmail.com` et `mimigmission@gmail.com`. L'e-mail saisi est maintenant nettoyé des espaces extérieurs et converti en minuscules avant l'appel Firebase Auth; le mot de passe est transmis sans modification. Le contrôle d'autorisation reste après l'authentification. Les erreurs Firebase explicites sont traduites séparément; `auth/invalid-credential` reste volontairement un message combiné, car Firebase peut l'utiliser pour un mot de passe incorrect ou un compte introuvable. Le code de connexion n'appelle pas signInAnonymously et le module d'engagement utilise une autre application Firebase sans Auth. Le Worker source et le Worker déployé ont tous deux été lus : les deux e-mails sont présents exactement. Les règles Firestore version 56 contiennent aussi les deux adresses. Aucun mot de passe, secret, contenu publié, compteur ou règle n'a été modifié.
