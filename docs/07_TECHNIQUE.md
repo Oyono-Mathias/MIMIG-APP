@@ -589,3 +589,18 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - site/photos.html : les anciennes règles locales de hauteur/colonne et libellé sont adaptées pour ne pas écraser le nouveau rendu.
 - site/guides.html, site/index.html, site/photos.html chargent styles.css?v=55; les modules guides.js, photos.js, announcements.js importent engagement.js?v=55.
 - Les fonctions changeCount, runTransaction, onSnapshot, champs likes/comments/shares, identifiants de documents, localStorage, WhatsApp et navigator.share/copie sont inchangés. Aucun compteur Firestore n'a été lu ou modifié.
+
+## Version 56 — PWA, cache et synchronisation hors ligne
+
+### Fichiers PWA
+- site/manifest.webmanifest : nom/nom court MIMIG, thème et fond #090909, démarrage index.html, mode standalone, icônes basées sur assets/logo-mimig-officiel.webp.
+- site/sw.js : précache pages publiques, styles.css, script.js, pwa.js, manifest et logo; navigations réseau-prioritaire avec cache fallback normalisé sans query string; ressources statiques cache-first avec rafraîchissement réseau; SDK Firebase gstatic mis en cache; images (Cloudinary et autres images consultées) mises en cache avec revalidation en arrière-plan. L'espace client est exclu; les API Firestore/Auth sont exclues du cache.
+- site/pwa.js : enregistrement sous le chemin du site GitHub Pages, mise à jour SW automatique, prompt d'installation natif, fermeture mémorisée 7 jours, badge hors ligne/retour en ligne.
+- site/styles.css : bandeau d'installation noir/doré, badge hors ligne et spinner de chargement.
+
+### Firestore public et file d'événements
+- site/guides.js, site/photos.js, site/announcements.js initialisent chacun leur application Firebase nommée avec initializeFirestore(...persistentLocalCache({tabManager:persistentMultipleTabManager()})). Ils affichent getDocsFromCache d'abord, puis remplacent par getDocs réseau lorsqu'il arrive.
+- site/engagement.js initialise aussi le cache Firestore persistant pour les compteurs. Les clics sont enregistrés individuellement sous des clés mimig-pending-engagement-event-{id} dans localStorage. readQueue() lit toutes les entrées; la synchronisation se lance à l'initialisation, au retour réseau, au focus et à la visibilité. Chaque transaction lit publicEngagementEvents/{id}; si le reçu existe, elle ne recompte pas. Sinon elle modifie un seul compteur publicEngagement/{type}_{documentId} et crée le reçu dans la même transaction. L'entrée locale n'est retirée qu'après succès. Le Like met à jour immédiatement son état local mimig-liked-{type}-{id}.
+- docs/REGLES_FIRESTORE_ACTUELLES.txt : règles complètes version 56, deux admins inchangés, lecture publique des compteurs, mise à jour +1/-1 d'un seul champ, création des reçus d'événements sans modification/suppression par visiteurs. Publication manuelle requise dans Firebase Console.
+- .github/workflows/publish-site.yml : vérification syntaxique des modules guides/photos/annonces/engagement/PWA/service worker et validation JSON du manifest, en plus des contrôles existants.
+- Les pages publiques chargent styles.css?v=56, script.js?v=56, pwa.js?v=56; pages dynamiques utilisent leurs modules versionnés v56. site/espace-client.html et ses styles/scripts ne sont pas modifiés.
