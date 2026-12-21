@@ -50,7 +50,13 @@ jobs:
       - name: Vérifier la syntaxe des scripts
         run: |
           node --check site/client.js
-          node --check site/photos.js
+          node --input-type=module --check < site/guides.js
+          node --input-type=module --check < site/photos.js
+          node --input-type=module --check < site/announcements.js
+          node --input-type=module --check < site/engagement.js
+          node --input-type=module --check < site/pwa.js
+          node --input-type=module --check < site/sw.js
+          node -e "JSON.parse(require('fs').readFileSync('site/manifest.webmanifest','utf8'))"
           node --input-type=module --check < worker/mimig-photo-signature.js
       - name: Installer Playwright
         run: |
