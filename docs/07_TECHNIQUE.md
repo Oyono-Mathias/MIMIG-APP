@@ -538,3 +538,9 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - `site/guides.html` : cache-busters `styles.css?v=48` et `guides.js?v=48`; styles locaux `.guides-page .reading-width>#public-guides-message` annulent fond blanc, bordure, ombre et padding du style historique partagé; `.guide-text` et ses paragraphes imposent alignement gauche, gris clair et interligne 1.8.
 - `site/guides.js` : après récupération réussie de guides publiés, `message.remove()` retire entièrement le conteneur d'état/ancien compteur. Le message reste affiché s'il n'y a aucun guide ou si le chargement échoue. Le bloc ouvert contient uniquement le texte puis le bouton de commande; aucun second élément `img` de couverture. L'événement `toggle` met à jour le summary selon `details.open`.
 - La carte principale (couverture, période, titre, résumé, prix, commande) et les données Firestore restent inchangées. Aucun changement de schéma, de règles ou de données.
+
+## Galerie Photos publique — version 50
+
+- `site/photos.html` : classe de page `photo-gallery-page`; CSS strictement local pour le fond, le hero, la grille, les cartes, les images et la boîte de dialogue. Références versionnées `styles.css?v=50`, `photos.js?v=50`, `script.js?v=50`.
+- `site/photos.js` : chaque carte reçoit un rôle bouton, un libellé accessible et une activation clic/Entrée/Espace. `#photo-lightbox` affiche `optimizedUrl || imageUrl` avec `object-fit: contain`, le titre et le bouton de fermeture. Le compteur continue de compter les images publiées valides après filtrage.
+- Les images de carte utilisent `width:100%` et `height:auto`; aucun ratio forcé ni `object-fit: cover`. Le CSS est préfixé `.photo-gallery-page` pour ne pas affecter les autres pages.
