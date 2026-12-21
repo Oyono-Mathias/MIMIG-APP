@@ -544,3 +544,13 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - `site/photos.html` : classe de page `photo-gallery-page`; CSS strictement local pour le fond, le hero, la grille, les cartes, les images et la boîte de dialogue. Références versionnées `styles.css?v=50`, `photos.js?v=50`, `script.js?v=50`.
 - `site/photos.js` : chaque carte reçoit un rôle bouton, un libellé accessible et une activation clic/Entrée/Espace. `#photo-lightbox` affiche `optimizedUrl || imageUrl` avec `object-fit: contain`, le titre et le bouton de fermeture. Le compteur continue de compter les images publiées valides après filtrage.
 - Les images de carte utilisent `width:100%` et `height:auto`; aucun ratio forcé ni `object-fit: cover`. Le CSS est préfixé `.photo-gallery-page` pour ne pas affecter les autres pages.
+
+## Version 51 — navigation et engagement public
+
+- `site/engagement.js` : module ES partagé, initialise Firebase avec le nom d'app `mimig-public-engagement`; collection `publicEngagement`, ID de document `${type}_${firestoreDocumentId}`; champs numériques `likes`, `comments`, `shares`. `runTransaction` modifie un compteur d'une unité; `onSnapshot` actualise les nombres en direct.
+- Clé locale Like : `mimig-liked-${type}-${id}`. Valeur `1` quand l'appareil a liké. Le bouton est réversible; la règle Firestore autorise un delta +1 ou -1 pour likes. Commenter et Partager sont incrémentés à chaque toucher.
+- URLs : Guides `guides.html?id=ID`, Photos `photos.html?id=ID`, Annonces `index.html?announcement=ID#home-announcements`. Les pages récupèrent `doc.id`, placent `id="content-ID"` sur les cartes et défilent vers la cible.
+- `site/guides.js`, `site/photos.js`, `site/announcements.js` importent `addEngagementBar`, `directUrl` et/ou `focusDirectItem` depuis `engagement.js`.
+- Les pages publiques ajoutent `.mimig-bottom-nav`; styles dans `site/styles.css`. `.site-header` est sticky avec `top:0`; la barre basse est fixed avec prise en compte de `safe-area-inset-bottom`; le bouton WhatsApp est remonté. Les règles d'espacement sont conditionnées à `body:has(.mimig-bottom-nav)` pour ne pas impacter `espace-client.html`.
+- Règles Firestore complètes dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Collection de compteurs accessible en lecture publique; création avec un seul compteur initial à 1; mises à jour limitées à un seul champ et un delta valide. Les deux administrateurs gardent leurs permissions existantes dans les trois collections de contenu et la collection compteurs.
+- Déploiement des règles manuel requis; aucun changement de Firebase Console n'est exécuté depuis GitHub.
