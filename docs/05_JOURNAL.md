@@ -1,3 +1,14 @@
+## 21 décembre 2026 — Publication hors ligne de l'espace client, version 59
+
+- Ajout d'une base IndexedDB mimig-admin-publications-v1 / store publications, avec UUID, données de formulaire, Blob d'image, état et message d'erreur.
+- Les créations Guides, Annonces et Photos sont d'abord mises en file locale; les éditions existantes conservent le flux Firebase en ligne.
+- Synchronisation automatique au retour réseau, au focus et au retour dans l'onglet. État sending réinitialisé en attente après redémarrage.
+- Les images en attente utilisent le Worker de signature Cloudinary avec uploadPublicId stable, public_id signé et overwrite; le résultat est persisté localement avant l'écriture Firestore.
+- Firestore reçoit setDoc(collection, uuid, data); une reprise réécrit le même document au lieu d'en créer un deuxième. La file locale n'est supprimée qu'après succès.
+- L'espace client, son CSS et son JS sont ajoutés au shell du service worker; la navigation admin utilise un cache de secours hors ligne. La logique de cache des visiteurs reste inchangée.
+- Badges dorés, messages d'échec, conservation des données et annulation des éléments qui ne sont pas en cours d'envoi.
+- Règles Firestore et comptes admin inchangés. Tests GitHub Actions, déploiement Worker Cloudflare et tests Android en mode avion à confirmer.
+
 ## 21 décembre 2026 — Version 48 : correction des défauts de la page Guides
 
 Suppression du paragraphe `#public-guides-message` du DOM après chargement réussi des guides, et neutralisation de son ancien style de carte blanche dans la seule page Guides. La présentation ouverte n'ajoute plus une seconde image de couverture; le texte est aligné à gauche, gris clair, interligne 1.8 et espacement entre paragraphes; bouton Commander conservé en bas. Le résumé interactif bascule entre « Voir la présentation » et « Fermer la présentation » suivant l'état `details.open`. Cache-busters `styles.css?v=48` et `guides.js?v=48` dans `site/guides.html`. Fichiers modifiés : `site/guides.html`, `site/guides.js`, puis documentation. Aucun autre fichier de page, espace client, menu, footer, contenu de guide, règle Firestore ou service Cloudinary/Cloudflare modifié. Publication et test réel Android à confirmer.
