@@ -88,7 +88,7 @@ async function flushQueue(){
   if(navigator.onLine&&readQueue().length)setTimeout(flushQueue,8000);
  }
 }
-window.addEventListener("online",flushQueue);
+window.addEventListener("online",flushQueue);\nwindow.addEventListener("focus",flushQueue);\ndocument.addEventListener("visibilitychange",()=>{if(!document.hidden)flushQueue()});
 window.addEventListener("mimig-engagement-queue",()=>{});
 window.addEventListener("storage",event=>{if(event.key?.startsWith(QUEUE_PREFIX))window.dispatchEvent(new CustomEvent("mimig-engagement-queue"))});
 setTimeout(flushQueue,1200);
