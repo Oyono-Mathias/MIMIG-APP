@@ -554,3 +554,12 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - Les pages publiques ajoutent `.mimig-bottom-nav`; styles dans `site/styles.css`. `.site-header` est sticky avec `top:0`; la barre basse est fixed avec prise en compte de `safe-area-inset-bottom`; le bouton WhatsApp est remonté. Les règles d'espacement sont conditionnées à `body:has(.mimig-bottom-nav)` pour ne pas impacter `espace-client.html`.
 - Règles Firestore complètes dans `docs/REGLES_FIRESTORE_ACTUELLES.txt`. Collection de compteurs accessible en lecture publique; création avec un seul compteur initial à 1; mises à jour limitées à un seul champ et un delta valide. Les deux administrateurs gardent leurs permissions existantes dans les trois collections de contenu et la collection compteurs.
 - Déploiement des règles manuel requis; aucun changement de Firebase Console n'est exécuté depuis GitHub.
+
+
+## Version 52 — détails techniques des boutons sociaux
+
+- site/engagement.js : seule la construction visuelle de chaque bouton change. Le pictogramme emoji/texte est remplacé par un SVG inline avec viewBox 0 0 24 24; cœur, bulle de discussion et flèche sont tracés avec fill=none, stroke=currentColor, épaisseur 1.7. Le libellé contient le compteur puis le texte (J'aime, Commenter, Partager). L'état like actif applique fill=currentColor au chemin du cœur et la classe .is-liked.
+- Les écouteurs click, changeCount, runTransaction, onSnapshot, les noms de champs, l'identifiant de document, la clé mimig-liked-${type}-${id}, l'URL WhatsApp et le mécanisme navigator.share/copie sont inchangés.
+- site/styles.css : .mimig-engagement n'a qu'une bordure supérieure dorée; boutons sans bordure ni fond, trois flex-items égaux, icône au-dessus du compteur et du libellé; hauteur tactile minimale 64 px et focus visible. Règles limitées aux classes d'engagement.
+- site/guides.html, site/photos.html, site/index.html chargent styles.css?v=52. Aucun changement du header sticky, de la barre basse, de espace-client.html, ni des autres pages.
+- Aucun accès aux données Firestore n'a été utilisé pour cette modification; aucun compteur existant n'a été touché. Tests statiques à compléter et test Android réel à faire par le propriétaire.
