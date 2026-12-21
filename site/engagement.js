@@ -7,16 +7,31 @@ let db;
 try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
 catch(error){console.warn("Cache Firestore persistant indisponible, mode standard utilisé.",error);db=getFirestore(app)}
 
-const QUEUE_KEY="mimig-pending-engagement-v1";
-const zero=()=>({likes:0,comments:0,shares:0});
+const QUEUE_PREFIX="mimig-pending-engagement-event-";
 let memoryQueue=[];
 function readQueue(){
- try{const value=JSON.parse(localStorage.getItem(QUEUE_KEY)||"[]");return Array.isArray(value)?value:[]}
- catch{return memoryQueue}
+ const found=[];
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(key&&key.startsWith(QUEUE_PREFIX)){
+    try{const item=JSON.parse(localStorage.getItem(key)||"null");if(item&&item.id)found.push(item)}catch{}
+   }
+  }
+ }catch{}
+ for(const item of memoryQueue)if(!found.some(entry=>entry.id===item.id))found.push(item);
+ return found;
 }
-function writeQueue(queue){
- memoryQueue=queue;
- try{localStorage.setItem(QUEUE_KEY,JSON.stringify(queue))}catch(error){console.error("File locale MIMIG indisponible",error)}
+function enqueue(counterId,kind,delta){
+ const item={id:eventId(),counterId,kind,delta};
+ try{localStorage.setItem(QUEUE_PREFIX+item.id,JSON.stringify(item))}
+ catch(error){memoryQueue.push(item);console.error("File locale MIMIG indisponible",error)}
+ window.dispatchEvent(new CustomEvent("mimig-engagement-queue"));
+ flushQueue();
+}
+function removeQueuedEvent(id){
+ try{localStorage.removeItem(QUEUE_PREFIX+id)}catch{}
+ memoryQueue=memoryQueue.filter(item=>item.id!==id);
 }
 function notify(message){
  const toast=document.getElementById("toast");
@@ -65,7 +80,7 @@ async function flushQueue(){
    const item=queue[0];
    try{await commitEvent(item)}
    catch(error){console.warn("Action MIMIG conservée en attente de connexion ou de règles Firestore.",error);break}
-   writeQueue(readQueue().filter(entry=>entry.id!==item.id));
+   removeQueuedEvent(item.id);
    window.dispatchEvent(new CustomEvent("mimig-engagement-queue"));
   }
  }finally{
@@ -75,7 +90,7 @@ async function flushQueue(){
 }
 window.addEventListener("online",flushQueue);
 window.addEventListener("mimig-engagement-queue",()=>{});
-window.addEventListener("storage",event=>{if(event.key===QUEUE_KEY)window.dispatchEvent(new CustomEvent("mimig-engagement-queue"))});
+window.addEventListener("storage",event=>{if(event.key?.startsWith(QUEUE_PREFIX))window.dispatchEvent(new CustomEvent("mimig-engagement-queue"))});
 setTimeout(flushQueue,1200);
 
 export function addEngagementBar({type,id,title,url}){
