@@ -339,3 +339,18 @@ Le code de `site/client.js` contient exactement les deux administrateurs autoris
 - Les images sont redimensionnées en conservant leurs proportions, puis centrées sur un carré noir (#090909). Les icônes standard gardent une marge de 8 % autour du dessin; l'icône maskable limite le dessin aux 80 % centraux afin de respecter la zone de sécurité Android. Aucun recadrage ni étirement n'est appliqué.
 - `site/manifest.webmanifest` pointe vers les trois PNG versionnés avec `?v=58`. Les huit pages publiques utilisent désormais `icons/icon-192.png?v=58` comme favicon. L'espace client est volontairement exclu.
 - Aucun changement aux pages, aux contenus, aux compteurs, aux règles Firestore, au logo du header ou au code de fonctionnement hors ligne. Les PNG sont produits dans l'artefact Pages par GitHub Actions; ils ne sont pas ajoutés comme binaires au dépôt source.
+
+
+## Version 61 — correction du blocage d’envoi des photos dans l’espace client (21 décembre 2026)
+
+Le parcours de création d'une nouvelle photo enregistre d'abord le formulaire et le fichier dans IndexedDB, puis lançait une synchronisation en arrière-plan. Il attendait ensuite loadPhotos() (lecture réseau Firestore) avant de fermer l'écran plein écran. Cette attente pouvait rester suspendue si Firestore ne répondait pas. Les appels Worker de signature et Cloudinary n'avaient également aucun délai maximal.
+
+Corrections dans site/client.js :
+- Après l'enregistrement local d'une nouvelle photo, le formulaire se ferme et le loader se termine sans attendre le rechargement Firestore. L'envoi continue en arrière-plan; la carte locale porte le statut « En attente de connexion » ou « Publication en cours… ».
+- Délais limités : préparation image 25 s, jeton Firebase 20 s, Worker 20 s, Cloudinary 90 s, écriture Firestore 30 s.
+- Les erreurs conservent la publication locale (Blob + champs) et exposent un bouton « Réessayer » dans la liste des publications en attente.
+- Pour la modification d'une photo existante, l'ID de document est utilisé comme identifiant stable de média lors d'un nouvel upload. Le formulaire et le fichier sélectionné restent disponibles après échec.
+- Un upload potentiellement réussi n'est plus supprimé automatiquement si l'écriture Firestore renvoie un délai dépassé, afin d'éviter de casser un document qui aurait été enregistré tardivement.
+- Le rechargement de la liste après une sauvegarde réussie est lancé sans bloquer le loader.
+
+Fichiers modifiés : site/client.js, site/client.css, site/espace-client.html (cache-busters client.css/client.js v61). Aucune modification des pages publiques, contenus publiés, compteurs, règles Firestore, Worker Cloudflare, secrets, ni du code PWA/service worker. Le diagnostic est basé sur le chemin de code; un test réel Android et la vérification de GitHub Actions restent nécessaires.
