@@ -496,3 +496,12 @@ Diagnostic du parcours admin : une nouvelle photo était d'abord stockée dans l
 Correction de site/client.js : le stockage local clôt maintenant le loader sans attendre la liste Firestore; l'envoi continue en arrière-plan. Ajout de délais pour préparation image, jeton, Worker, Cloudinary et Firestore; réessai manuel dans les cartes en attente; conservation du formulaire/fichier lors d'échec de modification; suppression différée et non bloquante de l'ancien média après succès. Les uploads dont le résultat Firestore est incertain ne sont plus supprimés par nettoyage automatique.
 
 site/client.css reçoit le style du bouton Réessayer; site/espace-client.html utilise les cache-busters v61. Aucune donnée publiée, compteur, règle Firestore, Worker, secret, page publique ou ressource PWA n'a été modifié. Déploiement et test réel Android à confirmer.
+
+
+## 21 décembre 2026 — Version 62 : cache local des listes privées
+
+- Diagnostic : les fonctions `loadGuides`, `loadAnnouncements` et `loadPhotos` lisaient seulement Firestore en réseau; chaque erreur effaçait la liste avec `replaceChildren()`. Le rendu de la file locale ne montrait que les nouvelles publications en attente, pas les contenus déjà en ligne.
+- `site/client.js` : IndexedDB version 2 avec magasin `snapshots`; sauvegarde des trois listes après lecture réussie; sérialisation/restauration des Timestamp Firestore; fallback sur la copie locale; fusion avec la file pending; suppression des cartes pending précédentes pour éviter les doublons; rafraîchissement des trois listes au retour réseau et au focus.
+- Si aucune copie n'existe, l'interface indique qu'une première connexion Internet est nécessaire pour la créer; elle ne montre pas le faux message « Aucune publication ».
+- `site/espace-client.html` : client.css et client.js v62. `site/client.css` : message hors ligne. `site/sw.js` : cache shell v62 et ressources client v62.
+- Aucun changement aux collections/données Firestore, compteurs, règles, Worker, secrets, pages publiques ou PWA visiteurs. Tests réels Android requis.
