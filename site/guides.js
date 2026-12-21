@@ -33,4 +33,5 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
   details.addEventListener("toggle",()=>{toggle.textContent=details.open?"Fermer la présentation":"Voir la présentation"});
   article.append(details);article.append(addEngagementBar({type:"guide",id:g.id,title:g.title||"Guide de méditation",url:directUrl("guide",g.id)}));list.append(article);
  }
+ focusDirectItem(new URLSearchParams(location.search).get("id"));
  }catch(e){console.error("Guides publics :",e);message.textContent="Les guides ne peuvent pas être chargés pour le moment. Vérifiez votre connexion Internet et revenez plus tard."}})();
