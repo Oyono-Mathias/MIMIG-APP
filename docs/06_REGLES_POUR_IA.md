@@ -1,4 +1,4 @@
-## Publication hors ligne espace client — règles complémentaires (version 59)
+## Publication hors ligne espace client — règles complémentaires (version 60)
 
 - Les créations hors ligne doivent rester dans IndexedDB avec les blobs d'images; ne jamais utiliser localStorage pour stocker les fichiers.
 - Un UUID local doit servir d'ID Firestore; toujours employer setDoc sur ce même ID pour les tentatives, jamais addDoc lors d'une reprise.
