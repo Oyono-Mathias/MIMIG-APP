@@ -180,8 +180,13 @@ export default {
         });
       }
 
+      const uploadPublicId = typeof body.uploadPublicId === "string" ? body.uploadPublicId : "";
+      if (uploadPublicId && !/^[a-zA-Z0-9_-]{16,80}$/.test(uploadPublicId)) {
+        return json({ error: "Identifiant de photo invalide." }, 400);
+      }
       const signedParams = {
         folder: CLOUDINARY_FOLDER,
+        ...(uploadPublicId ? { public_id: uploadPublicId, overwrite: "true" } : {}),
         timestamp: String(timestamp)
       };
       const signature = await makeCloudinarySignature(signedParams, env.CLOUDINARY_API_SECRET);
@@ -192,6 +197,7 @@ export default {
         apiKey: env.CLOUDINARY_API_KEY,
         timestamp,
         folder: CLOUDINARY_FOLDER,
+        ...(uploadPublicId ? { publicId: uploadPublicId } : {}),
         signature
       });
     } catch (error) {
