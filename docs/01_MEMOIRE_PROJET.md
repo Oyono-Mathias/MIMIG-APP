@@ -290,3 +290,8 @@ Cette version est strictement visuelle : les compteurs Firestore (likes, comment
 Correction de présentation des actions J'aime, Commenter et Partager sur les cartes publiques Guides, Photos et Annonces. Chaque bouton présente maintenant une ligne compacte icône + nombre, puis le libellé juste en dessous. Les SVG sont explicitement tracés sans remplissage (sauf le cœur lorsqu'un like est actif), avec une taille de 26 px. La bulle de commentaire est une vraie icône SVG en trait, sans emoji ni remplissage. La séparation dorée et les grandes zones tactiles Android sont conservées.
 
 Aucune logique de comptage ou d'action n'est changée : compteurs Firestore existants, écoute temps réel, like réversible/localStorage, WhatsApp +23675866706 et partage natif/copie sont conservés. Aucun document ou nombre Firestore n'a été modifié. Header, navigation basse, espace client et autres pages préservés.
+
+
+## Version 54 — galerie Photos, présentation des interactions façon Facebook (21 décembre 2026)
+
+La galerie publique `site/photos.html` présente chaque photo dans une carte noire à bordure dorée arrondie. Le titre et la catégorie sont centrés sous l'image; la barre J'aime / Commenter / Partager est intégrée dans la même carte, sous une ligne dorée, avec icônes agrandies, compteurs et libellés. Le rendu reprend la maquette fournie par le propriétaire. Les images restent affichées sans recadrage et ouvrent la visionneuse au toucher. Les fonctions d'interaction et compteurs existants ne changent pas. Version de cache portée à 54. Aucun changement à Firestore, aux données, aux règles, aux annonces, aux guides, à l'espace client ou à Flutter.
