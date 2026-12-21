@@ -1,3 +1,9 @@
+## 21 décembre 2026 — Code de publication hors ligne version 59
+
+Code ajouté dans l'espace client : cache local de espace-client.html, client.css et client.js via site/sw.js; file IndexedDB persistante pour nouvelles créations Guides, Annonces et Photos, incluant les blobs des images/couvertures; synchronisation automatique au retour réseau, à la reprise de visibilité et au focus; upload Cloudinary via Worker signé; identifiant Cloudinary stable et overwrite pour les reprises; écriture Firestore par setDoc avec UUID comme ID de document, puis suppression locale seulement après succès; badges d'attente/envoi, message d'erreur conservé et bouton d'annulation avant le début de l'envoi. Les modifications et suppressions de documents déjà publiés restent en ligne uniquement.
+
+Les deux adresses administrateur restent présentes. Aucune règle Firestore ni collection publique n'a été modifiée. Le code doit encore passer les contrôles GitHub Actions; le déploiement Worker Cloudflare et le test réel en mode avion sur Android doivent être confirmés séparément. Aucun test sur téléphone n'est encore revendiqué.
+
 # ÉTAT CONFIRMÉ — 20 décembre 2026 : TESTS RÉELS RÉUSSIS
 
 Le propriétaire confirme que les trois modules sont maintenant testés sur son téléphone Android :
