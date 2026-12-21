@@ -175,3 +175,14 @@ Dans `site/guides.js`, après chargement réussi d'au moins un guide, retirer du
 Pour les boutons Like, Commenter et Partager sur Guides, Photos et Annonces, conserver une seule rangée de trois zones tactiles réparties sur la carte. Chaque zone affiche uniquement SVG + compteur côte à côte; ne pas afficher de libellé en dessous. Like actif : cœur plein doré et compteur doré. État normal : icône et compteur blanc cassé. Commenter : bulle en trait fin. Partager : flèche courbée vers la droite, sans carré ni flèche diagonale externe. Garder la fine séparation dorée au-dessus et des zones tactiles confortables Android.
 
 Ne jamais modifier la logique des compteurs ou données pour une demande purement visuelle : préserver Firestore publicEngagement, onSnapshot, transactions, les compteurs existants, la clé localStorage du Like, WhatsApp +23675866706 et le partage natif/copie. Ne pas toucher au header fixe, à la navigation basse, à l'espace client, aux formulaires ou aux autres pages sans demande explicite.
+
+## Règles PWA et hors ligne — version 56
+
+- Ne pas appliquer le service worker à espace-client.html; ne pas mettre en cache les réponses Firebase Auth/Firestore. Les opérations administrateur doivent continuer à nécessiter Internet.
+- Toute page publique doit référencer manifest.webmanifest et pwa.js; conserver la portée sous /MIMIG-APP/. Lors d'une nouvelle release, augmenter la constante de version dans sw.js et les cache-busters HTML.
+- Garder le réseau prioritaire pour les navigations et le rafraîchissement des ressources; utiliser le cache comme repli hors ligne. Ne jamais servir volontairement une vieille page quand le réseau répond.
+- Conserver les images externes déjà vues dans le cache service worker, en particulier Cloudinary.
+- Conserver persistentLocalCache Firestore pour Guides, Photos, Annonces et interactions. Préférer l'affichage getDocsFromCache immédiat puis rafraîchir avec getDocs.
+- Ne jamais revenir à runTransaction directement au clic hors ligne. Les clics sont mis dans la file locale mimig-pending-engagement-event-*; chaque événement possède un ID stable, puis une transaction vérifie le reçu publicEngagementEvents/{id} avant de changer le compteur. Ne supprimer un événement local qu'après transaction réussie.
+- Like reste optimiste et conserve la clé localStorage mimig-liked-{type}-{id}. Commenter/Partager sont aussi mis en file.
+- Les règles de la collection publicEngagementEvents sont dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Toute modification de ces règles doit conserver les deux administrateurs et les restrictions des collections Guides, Annonces, Photos. Les règles ne sont pas déployées par GitHub; le propriétaire doit les publier dans Firebase Console.
