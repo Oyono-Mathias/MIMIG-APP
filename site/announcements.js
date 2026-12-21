@@ -12,7 +12,7 @@ const isAnnouncementActive=(a,now)=>{const start=a.startAt?.toDate?.(),end=a.end
   const active=snap.docs.filter(doc=>isAnnouncementActive(doc.data(),now)||doc.id===targetId);list.replaceChildren();
   if(!active.length){section.hidden=true;return}
   for(const doc of active){const a=doc.data(),card=node("article","announcement-card");card.id="content-"+doc.id;card.append(node("h3","",a.title||"Annonce MIMIG"),node("p","announcement-text",a.text||""),node("small","announcement-dates","Du "+a.startAt.toDate().toLocaleDateString("fr-FR")+" au "+a.endAt.toDate().toLocaleDateString("fr-FR")));if(a.buttonLabel&&a.buttonUrl){const link=node("a","button button-gold",a.buttonLabel);link.href=a.buttonUrl;link.target="_blank";link.rel="noopener noreferrer";card.append(link)}card.append(addEngagementBar({type:"announcement",id:doc.id,title:a.title||"Annonce MIMIG",url:directUrl("announcement",doc.id)}));list.append(card)}
-  section.hidden=false;msg.textContent=active.length+" annonce"+(active.length>1?"s":"")+" en cours.";
+  section.hidden=false;if(location.hash==="#home-announcements"){section.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".mimig-bottom-nav a").forEach(link=>{if(link.textContent.trim()==="Annonces")link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")})}msg.textContent=active.length+" annonce"+(active.length>1?"s":"")+" en cours.";
   if(targetId){const target=document.getElementById("content-"+targetId);if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("mimig-direct-highlight")}}
  }catch(error){console.error("Chargement des annonces publiques impossible :",error);section.hidden=true}
 })();
