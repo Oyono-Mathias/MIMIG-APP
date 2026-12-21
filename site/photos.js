@@ -19,8 +19,8 @@ const node=(tag,className,text)=>{const el=document.createElement(tag);if(classN
   if(!photos.length){message.textContent="Aucune photo publiée pour le moment.";return}
   photos.sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
   for(const photo of photos){
-   const card=node("article","public-photo-card");card.id="content-"+photo.id;card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Ouvrir la photo : "+(photo.title||"Photo MIMIG"));card.addEventListener("click",()=>openPhoto(photo));card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openPhoto(photo)}});
-   const img=node("img","public-photo-image");img.src=photo.optimizedUrl||photo.imageUrl;img.alt=photo.title||"Photo MIMIG";img.loading="lazy";img.decoding="async";
+   const card=node("article","public-photo-card");card.id="content-"+photo.id;card.addEventListener("click",event=>{if(!event.target.closest(".mimig-engagement"))openPhoto(photo)});
+   const img=node("img","public-photo-image");img.src=photo.optimizedUrl||photo.imageUrl;img.alt=photo.title||"Photo MIMIG";img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Ouvrir la photo en grand : "+(photo.title||"Photo MIMIG"));img.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openPhoto(photo)}});img.loading="lazy";img.decoding="async";
    const body=node("div","public-photo-body");
    body.append(node("span","public-photo-category",photo.category||"MIMIG"),node("h3","",photo.title||"Photo MIMIG"));
    if(photo.description)body.append(node("p","",photo.description));
