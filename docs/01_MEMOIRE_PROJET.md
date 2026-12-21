@@ -313,3 +313,5 @@ Les compteurs d'engagement utilisent une file locale par événement dans localS
 IMPORTANT : les règles Firestore complètes v56 sont dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Elles conservent les deux administrateurs et les règles existantes, et ajoutent la collection publicEngagementEvents. Elles doivent être collées et publiées manuellement par le propriétaire dans Firebase Console avant que les actions en attente puissent se synchroniser. Tant que ces règles ne sont pas publiées, les actions restent dans le téléphone et ne seront pas confirmées par Firebase.
 
 Test Android réel, installation PWA, navigation hors ligne, cache Cloudinary, synchronisation après reconnexion et publication GitHub Pages restent à confirmer par les contrôles Actions et le propriétaire.
+
+Complément icônes Android v56 : les fichiers PNG 192×192, 512×512 et 512×512 maskable sont générés automatiquement depuis le logo officiel pendant le workflow GitHub Pages, puis inclus dans l'artefact publié. Ils ne sont pas des fichiers sources séparés dans le dépôt.
