@@ -251,7 +251,7 @@ if(photoForm){
   }catch(error){
    console.error("Enregistrement photo :",error);
    /* Ne pas supprimer le média ici : si Firestore a répondu tardivement, la sauvegarde peut avoir réussi. Garder le formulaire et le fichier pour une reprise sûre. */
-   say("photo-message","Envoi impossible. Vérifiez votre connexion et les informations du formulaire, puis réessayez.");
+   say("photo-message","Envoi impossible : "+pendingErrorMessage(error)+" Votre photo et les informations du formulaire sont conservées. Corrigez le problème puis touchez Publier à nouveau.");
   }finally{buttons.forEach(button=>button.disabled=false);hideActionLoader()}
  });
 }
