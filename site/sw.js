@@ -13,7 +13,10 @@ const SHELL = [
   "./script.js?v=56",
   "./pwa.js?v=56",
   "./manifest.webmanifest",
-  "./assets/logo-mimig-officiel.webp"
+  "./assets/logo-mimig-officiel.webp",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-512-maskable.png"
 ];
 const STATIC_CACHE = VERSION + "-static";
 const IMAGE_CACHE = VERSION + "-images";
