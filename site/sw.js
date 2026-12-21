@@ -1,4 +1,4 @@
-const VERSION = "mimig-pwa-v59";
+const VERSION = "mimig-pwa-v60";
 const SHELL = [
   "./",
   "./index.html",
@@ -18,8 +18,8 @@ const SHELL = [
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
   "./espace-client.html",
-  "./client.css?v=59",
-  "./client.js?v=59",
+  "./client.css?v=60",
+  "./client.js?v=60",
   "./styles.css?v=40"
 ];
 const STATIC_CACHE = VERSION + "-static";
