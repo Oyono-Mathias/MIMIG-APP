@@ -1,4 +1,4 @@
-## 21 décembre 2026 — Publication hors ligne de l'espace client, version 59
+## 21 décembre 2026 — Publication hors ligne de l'espace client, version 60
 
 - Ajout d'une base IndexedDB mimig-admin-publications-v1 / store publications, avec UUID, données de formulaire, Blob d'image, état et message d'erreur.
 - Les créations Guides, Annonces et Photos sont d'abord mises en file locale; les éditions existantes conservent le flux Firebase en ligne.
