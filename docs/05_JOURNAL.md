@@ -439,3 +439,8 @@ Le code de comptage et les actions n'ont pas changé : Firestore conserve les co
 Correction après retour Android sur la version 52 : les libellés avaient été placés dans le même groupe que les compteurs et les règles CSS mobile pouvaient écraser les espacements. Chaque bouton possède maintenant un groupe supérieur compact contenant l'icône en trait fin (26 px) et le nombre côte à côte, puis le mot « J'aime », « Commenter » ou « Partager » sur la ligne inférieure. Le chemin SVG de commentaire est explicitement non rempli, et le cœur n'est rempli qu'en état aimé. Ligne de séparation dorée et zones tactiles de 68 px minimum conservées.
 
 Modification uniquement de l'affichage DOM des boutons et de leurs règles CSS; aucune action, transaction Firestore, compteur existant, clé localStorage, URL WhatsApp ou partage n'est changé. Pages ciblées : Guides, Photos, Accueil/Annonces. Header, navigation basse, espace client et autres pages inchangés. Cache CSS v53. Aucun secret ajouté.
+
+
+## 21 décembre 2026 — version 54, cartes Photos façon Facebook
+
+À la demande du propriétaire, la galerie Photos reprend le style de la maquette envoyée : fond noir, bordure dorée épaisse et arrondie, image entière, catégorie/titre centrés et trois boutons sociaux sous une ligne dorée, à l'intérieur de la carte. Icônes et compteurs sont agrandis pour le téléphone. Fichier modifié : `site/photos.html`; caches CSS/JS en version 54. Les boutons réutilisent `addEngagementBar` et la collection `publicEngagement` existants; aucune transaction, donnée ni règle Firestore n'a été changée. Le toucher de l'image continue d'ouvrir la photo en grand. À tester sur Android après publication Pages.
