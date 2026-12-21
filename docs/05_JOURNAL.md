@@ -425,3 +425,10 @@ Ajout de `site/engagement.js` pour centraliser les compteurs Firestore et les ac
 Ajout de la barre de navigation basse sur les huit pages publiques; l'espace client n'est pas modifié. Header rendu persistant par CSS sticky; WhatsApp flottant remonté et marge réservée pour le footer. Cache-busters publics mis à `v=51`.
 
 Les règles complètes de Firestore sont enregistrées dans `docs/REGLES_FIRESTORE_ACTUELLES.txt` : les deux administrateurs restent autorisés et la collection séparée `publicEngagement` permet uniquement les incréments/décréments contrôlés. Le propriétaire doit publier ces règles manuellement dans Firebase Console. Aucun contenu existant de guide, photo ou annonce n'a été modifié; aucun secret ajouté.
+
+
+## 21 décembre 2026 — Version 52 : boutons d'interaction allégés
+
+Refonte visuelle uniquement des actions J'aime, Commenter et Partager dans les cartes publiques Guides, Photos et Annonces. Les boutons n'ont plus de cadre ni de fond; une ligne dorée unique sépare la carte des actions. Les trois colonnes sont de largeur égale, les icônes sont des SVG cohérents en trait fin, avec le nombre et le libellé en petit sous chaque icône. Le like actif colore le cœur, le nombre et « J'aime » en doré et remplit le cœur. Les zones de toucher gardent au moins 64 px de hauteur.
+
+Le code de comptage et les actions n'ont pas changé : Firestore conserve les compteurs existants et leur écoute temps réel; le like reste réversible et mémorisé dans localStorage; Commenter ouvre WhatsApp +23675866706 avec le texte préparé; Partager utilise le partage natif ou la copie en secours. Aucun contenu, nombre, règle Firestore ou document n'a été modifié. Header, barre basse, espace client et autres pages préservés. Cache CSS v52 sur Guides, Photos et Accueil/Annonces.
