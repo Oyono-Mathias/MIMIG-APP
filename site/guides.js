@@ -1,4 +1,4 @@
-import {addEngagementBar,directUrl,focusDirectItem} from "./engagement.js?v=55";
+import {addEngagementBar,directUrl,focusDirectItem} from "./engagement.js?v=56";
 const firebaseConfig={apiKey:"AIzaSyAYN8fUCcSHlr30KPWhSygg4k8qGHulk18",authDomain:"studio-7350049333-61c31.firebaseapp.com",projectId:"studio-7350049333-61c31",storageBucket:"studio-7350049333-61c31.firebasestorage.app",messagingSenderId:"401053589774",appId:"1:401053589774:web:72c079db32e61f2f76f75f"};
 const message=document.getElementById("public-guides-message"),list=document.getElementById("public-guides-list");
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
