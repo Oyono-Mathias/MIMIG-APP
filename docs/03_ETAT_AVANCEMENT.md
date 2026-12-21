@@ -350,3 +350,12 @@ IMPORTANT — ACTION PROPRIÉTAIRE REQUISE : le fichier docs/REGLES_FIRESTORE_AC
 Non encore confirmé : réussite du workflow, publication Pages, installation Chrome Android, fonctionnement avion/hors ligne et reprise des compteurs après reconnexion. Ne pas annoncer ces tests comme réussis avant vérification.
 
 Complément icônes : le workflow Pages installe ImageMagick et génère les trois PNG Android (192, 512 et maskable 512) depuis le logo officiel avant de publier le dossier site. Le test navigateur vérifie aussi que les icônes déclarées dans le manifest répondent correctement.
+
+
+## Version 57 — état vérifié de la connexion administrateur
+
+- `site/client.js` : normalisation de l'e-mail (trim + minuscules); mot de passe laissé strictement inchangé; messages distincts pour mot de passe incorrect, compte introuvable lorsque Firebase fournit un code distinct, adresse invalide, compte désactivé, accès admin refusé, réseau et configuration. Le code Firebase `auth/invalid-credential` ne permet pas de distinguer sûrement compte absent et mot de passe faux; le message le précise sans prétendre connaître la cause.
+- `site/espace-client.html` : cache-busters `client.css?v=57` et `client.js?v=57`.
+- Vérifiés : liste ADMIN_EMAILS dans le client; règle isAdmin dans docs/REGLES_FIRESTORE_ACTUELLES.txt; source Worker dans GitHub; source compilée du Worker actuellement déployé sur Cloudflare. Les deux e-mails sont exacts dans les quatre emplacements.
+- Aucun appel à signInAnonymously dans `client.js` ni dans `engagement.js`; les compteurs utilisent une application Firebase nommée séparée, sans module Auth.
+- Aucun changement des règles Firestore, du Worker, des contenus, compteurs, pages publiques, PWA, navigation ou formulaires. Tests de connexion réels avec le compte client encore nécessaires.
