@@ -276,3 +276,10 @@ La page Guides ne conserve plus le conteneur du compteur/état lorsqu'il a charg
 - `site/guides.js`, `site/photos.js`, `site/announcements.js` ajoutent les trois actions aux cartes publiques, sans modifier les documents de contenu. Les liens directs utilisent `?id=` pour les guides/photos et `?announcement=` pour les annonces; l'élément ciblé est mis en évidence et amené à l'écran. Les annonces publiées partagées restent consultables même après la fin de leur période.
 - `docs/REGLES_FIRESTORE_ACTUELLES.txt` contient le jeu complet de règles v51, conservant les deux admins (`oyonomathias@gmail.com`, `mimigmission@gmail.com`) et autorisant uniquement les modifications des compteurs publics.
 - IMPORTANT : les nouvelles règles doivent encore être collées et publiées manuellement dans Firebase Console. Tant que ce n'est pas fait, les lectures/écritures des compteurs peuvent être refusées. L'absence de compte ne permet pas de garantir une protection anti-fraude absolue : localStorage limite les likes répétés sur le même navigateur, mais peut être effacé ou contourné.
+
+
+## 21 décembre 2026 — Version 52 : présentation légère des interactions
+
+Les boutons J'aime, Commenter et Partager des cartes publiques Guides, Photos et Annonces adoptent une présentation sans cadre individuel : une seule séparation dorée, trois colonnes de même largeur, icônes SVG en trait fin et libellés compacts sous les icônes. Le bouton J'aime devient doré et son cœur se remplit lorsque l'appareil a liké. Les zones tactiles restent hautes et larges pour Android.
+
+Cette version est strictement visuelle : les compteurs Firestore (likes, comments, shares), l'écoute en temps réel, le like réversible mémorisé dans localStorage, l'ouverture WhatsApp +23675866706 et le partage natif/copie ne sont pas modifiés. Aucun compteur ni document Firestore n'est réinitialisé ou migré. Header, navigation basse, espace client et autres pages sont conservés.
