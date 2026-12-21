@@ -338,3 +338,13 @@ Le style des cartes de la galerie Photos a été ajusté pour reprendre la prés
 Les trois actions sur Guides, Photos et Annonces tiennent désormais sur une seule ligne : SVG + compteur côte à côte, sans libellé sous l'icône. L'état Like actif est doré et rempli; les icônes Commenter et Partager sont en trait fin. La flèche Partager est courbée vers la droite, sans cadre. La bordure supérieure dorée reste présente et les boutons conservent une hauteur tactile d'environ 58–64 px selon la largeur du téléphone.
 
 Fichiers : site/engagement.js, site/styles.css, site/guides.html, site/index.html, site/photos.html, site/guides.js, site/photos.js, site/announcements.js. Les imports du module sont cache-bustés en v55. Les gestionnaires, compteurs Firestore, transactions, écoute temps réel, localStorage, WhatsApp et partage restent inchangés. Aucun compteur ou document Firestore n'a été modifié. Test Android réel et état final GitHub Actions restent à vérifier.
+
+## Version 56 — PWA et hors ligne (21 décembre 2026)
+
+Code ajouté/modifié : site/manifest.webmanifest, site/sw.js, site/pwa.js, les huit pages publiques, site/styles.css, site/guides.js, site/photos.js, site/announcements.js, site/engagement.js, .github/workflows/publish-site.yml et la documentation.
+
+Fonctions codées : installation autonome Android; bannière d'installation discrète refermable (masquée 7 jours); service worker précache des pages et ressources; réseau prioritaire avec repli hors ligne; cache des images déjà vues dont Cloudinary; cache Firestore persistant et affichage des guides/photos/annonces depuis le cache avant actualisation réseau; file locale idempotente des interactions; message hors ligne; spinner noir/or. Les nouvelles règles ajoutent les reçus d'événements tout en conservant les deux administrateurs.
+
+IMPORTANT — ACTION PROPRIÉTAIRE REQUISE : le fichier docs/REGLES_FIRESTORE_ACTUELLES.txt a été mis à jour avec le jeu complet de règles v56. Il faut le coller intégralement dans Firebase Console > Firestore Database > Règles, puis cliquer Publier. Sans cela, les actions conservées localement ne pourront pas se synchroniser dans la collection publicEngagementEvents. Les anciennes règles actuellement publiées ne sont pas modifiées automatiquement par GitHub.
+
+Non encore confirmé : réussite du workflow, publication Pages, installation Chrome Android, fonctionnement avion/hors ligne et reprise des compteurs après reconnexion. Ne pas annoncer ces tests comme réussis avant vérification.
