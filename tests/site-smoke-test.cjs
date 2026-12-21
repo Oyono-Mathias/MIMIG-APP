@@ -31,7 +31,8 @@ fs.mkdirSync(out, { recursive: true });
         viewportWidth: innerWidth,
         documentWidth: document.documentElement.scrollWidth,
         h1: Array.from(document.querySelectorAll("h1")).map(x => x.innerText.trim()),
-        stylesheets: Array.from(document.styleSheets).map(x => x.href).filter(Boolean)
+        stylesheets: Array.from(document.styleSheets).map(x => x.href).filter(Boolean),
+        manifest: document.querySelector('link[rel="manifest"]')?.getAttribute("href") || null
       }));
 
       if (!result.bodyVisible) throw new Error("Le corps de la page est masqué.");
@@ -39,6 +40,15 @@ fs.mkdirSync(out, { recursive: true });
       if (!result.h1.length || !result.h1.some(x => x.length > 5)) throw new Error("Titre principal H1 absent.");
       if (result.documentWidth > result.viewportWidth + 8) throw new Error("Débordement horizontal sur écran " + result.viewportWidth + "px.");
       if (pageErrors.length) throw new Error("Erreur JavaScript : " + pageErrors.join(" | "));
+      if (!url.includes("espace-client") && !result.manifest) throw new Error("Le manifest PWA est absent de la page publique.");
+      if (!url.includes("espace-client")) {
+        const pwa = await page.evaluate(async () => {
+          const manifestUrl = document.querySelector('link[rel="manifest"]').href;
+          const manifest = await fetch(manifestUrl).then(response => response.json());
+          return {name:manifest.name,shortName:manifest.short_name,display:manifest.display,theme:manifest.theme_color,icons:manifest.icons};
+        });
+        if (pwa.name !== "MIMIG" || pwa.shortName !== "MIMIG" || pwa.display !== "standalone" || pwa.theme !== "#090909" || !pwa.icons?.some(icon => icon.sizes === "192x192") || !pwa.icons?.some(icon => icon.sizes === "512x512")) throw new Error("Le manifest PWA ne contient pas la configuration Android attendue.");
+      }
 
       if (url.includes("espace-client")) {
         if (!(await page.locator("#login-form").isVisible())) throw new Error("Le formulaire de connexion n'est pas visible.");
@@ -83,9 +93,9 @@ fs.mkdirSync(out, { recursive: true });
 
   const announcementPage=await browser.newPage();
   await announcementPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",route=>route.fulfill({contentType:"text/javascript",body:"export function initializeApp(config,name){return {config,name};}"}));
-  await announcementPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",route=>route.fulfill({contentType:"text/javascript",body:"export const getFirestore=app=>({app}); export const collection=(db,name)=>name; export const where=(field,op,value)=>({field,op,value}); export const query=(collection,condition)=>({collection,condition}); export const getDocs=async q=>({docs:[{data:()=>({status:\"published\",title:\"Annonce test automatique\",text:\"Cette annonce est active aujourd’hui.\",startAt:{toDate:()=>new Date(Date.now()-3600000)},endAt:{toDate:()=>new Date(Date.now()+86400000)}})}]});"}));
+  await announcementPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",route=>route.fulfill({contentType:"text/javascript",body:"export const getFirestore=app=>({app}); export const initializeFirestore=(app,opts)=>({app,opts}); export const persistentLocalCache=opts=>({opts}); export const persistentMultipleTabManager=()=>({}); export const getDocsFromCache=async q=>({docs:[]}); export const collection=(db,name)=>name; export const where=(field,op,value)=>({field,op,value}); export const query=(collection,condition)=>({collection,condition}); export const getDocs=async q=>({docs:[{id:'ann-test',data:()=>({status:'published',title:'Annonce test automatique',text:'Cette annonce est active aujourd’hui.',startAt:{toDate:()=>new Date(Date.now()-3600000)},endAt:{toDate:()=>new Date(Date.now()+86400000)}})}]});"}));
   await announcementPage.setContent('<section class="home-hero"></section><section id="home-announcements" hidden><p id="public-announcements-message"></p><div id="public-announcements-list"></div></section><section class="home-activities"></section>');
-  await announcementPage.addScriptTag({path:"site/announcements.js"});
+  await announcementPage.addScriptTag({path:"site/announcements.js",type:"module"});
   await announcementPage.waitForFunction(()=>!document.querySelector("#home-announcements").hidden);
   if (!(await announcementPage.getByRole("heading",{name:"Annonce test automatique"}).isVisible())) throw new Error("Une annonce publiée active ne s'affiche pas dans le test simulé.");
   await announcementPage.close();
@@ -93,8 +103,9 @@ fs.mkdirSync(out, { recursive: true });
   const photosPage=await browser.newPage();
   await photosPage.route("**/photos.html",route=>route.fulfill({contentType:"text/html",body:'<section class="public-photo-section"><p id="public-photos-message"></p><div id="public-photos-list"></div></section><script type="module" src="photos.js"></script>'}));
   await photosPage.route("**/photos.js*",route=>route.fulfill({contentType:"text/javascript",body:fs.readFileSync(path.join(process.cwd(),"site/photos.js"),"utf8")}));
+  await photosPage.route("**/engagement.js*",route=>route.fulfill({contentType:"text/javascript",body:"export const addEngagementBar=()=>document.createElement('div'); export const directUrl=(type,id)=>'https://example.test/'+type+'/'+id; export const focusDirectItem=()=>{};"}));
   await photosPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",route=>route.fulfill({contentType:"text/javascript",headers:{"access-control-allow-origin":"*"},body:"export function initializeApp(config,name){return {config,name};}"}));
-  await photosPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",route=>route.fulfill({contentType:"text/javascript",headers:{"access-control-allow-origin":"*"},body:'export const getFirestore=app=>({app}); export const collection=(db,name)=>name; export const where=(field,op,value)=>({field,op,value}); export const query=(collection,condition)=>({collection,condition}); export const getDocs=async q=>{if(q.condition.field!=="status"||q.condition.value!=="published")throw Error("La galerie doit filtrer les photos publiées.");return {docs:[{data:()=>({status:"published",title:"Photo publique de test",category:"Communion",optimizedUrl:"https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_1000,c_limit/mimig/photos/test.webp",publishedAt:{toMillis:()=>Date.now()}})}]};};'}));
+  await photosPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",route=>route.fulfill({contentType:"text/javascript",headers:{"access-control-allow-origin":"*"},body:'export const getFirestore=app=>({app}); export const initializeFirestore=(app,opts)=>({app,opts}); export const persistentLocalCache=opts=>({opts}); export const persistentMultipleTabManager=()=>({}); export const getDocsFromCache=async q=>({docs:[]}); export const collection=(db,name)=>name; export const where=(field,op,value)=>({field,op,value}); export const query=(collection,condition)=>({collection,condition}); export const getDocs=async q=>{if(q.condition.field!=="status"||q.condition.value!=="published")throw Error("La galerie doit filtrer les photos publiées.");return {docs:[{data:()=>({status:"published",title:"Photo publique de test",category:"Communion",optimizedUrl:"https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_1000,c_limit/mimig/photos/test.webp",publishedAt:{toMillis:()=>Date.now()}})}]};};'}));
   await photosPage.goto(base+"photos.html",{waitUntil:"domcontentloaded"});
   await photosPage.waitForFunction(()=>document.querySelector("#public-photos-message")?.textContent.includes("photo publiée"));
   if (!(await photosPage.getByRole("heading",{name:"Photo publique de test"}).isVisible())) throw new Error("La photo publiée simulée n'apparaît pas dans la galerie.");
