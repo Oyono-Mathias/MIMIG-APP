@@ -444,3 +444,9 @@ Modification uniquement de l'affichage DOM des boutons et de leurs règles CSS; 
 ## 21 décembre 2026 — version 54, cartes Photos façon Facebook
 
 À la demande du propriétaire, la galerie Photos reprend le style de la maquette envoyée : fond noir, bordure dorée épaisse et arrondie, image entière, catégorie/titre centrés et trois boutons sociaux sous une ligne dorée, à l'intérieur de la carte. Icônes et compteurs sont agrandis pour le téléphone. Fichier modifié : `site/photos.html`; caches CSS/JS en version 54. Les boutons réutilisent `addEngagementBar` et la collection `publicEngagement` existants; aucune transaction, donnée ni règle Firestore n'a été changée. Le toucher de l'image continue d'ouvrir la photo en grand. À tester sur Android après publication Pages.
+
+## 21 décembre 2026 — version 55, boutons sociaux sur une ligne
+
+Le propriétaire demande la disposition compacte de Facebook, avec les icônes et couleurs MIMIG. Dans les cartes Guides, Photos et Annonces, les boutons affichent maintenant uniquement icône et compteur sur la même ligne, sans texte dessous. Le cœur est rempli en doré après Like; la bulle et la flèche de partage restent en trait fin. La flèche Partager est une flèche courbée vers la droite sans carré.
+
+Fichiers modifiés : site/engagement.js, site/styles.css, site/guides.html, site/index.html, site/photos.html, site/guides.js, site/photos.js, site/announcements.js. Les CSS et imports sont cache-bustés en v55. Les handlers et schémas Firestore, nombres existants, localStorage, WhatsApp et partage natif/copie ne sont pas modifiés. Aucun compteur n'a été réinitialisé ou changé. Header fixe, barre basse, espace client et autres pages préservés. Publication et test Android restent à confirmer.
