@@ -14,7 +14,7 @@ const node=(tag,className,text)=>{const el=document.createElement(tag);if(classN
   const fs=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
   const app=appSdk.initializeApp(firebaseConfig,"mimig-public-photos");let db;try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch{db=fs.getFirestore(app)}
   const q=fs.query(fs.collection(db,"photos"),fs.where("status","==","published"));
-  let snap;try{snap=await fs.getDocs(q)}catch(networkError){snap=await fs.getDocsFromCache(q);if(!snap.docs.length)throw networkError}list.replaceChildren();
+  let snap;try{snap=await fs.getDocs(q)}catch(networkError){snap=await fs.getDocsFromCache(q);if(!snap.docs.length)throw networkError}message.classList.remove("mimig-loading");list.replaceChildren();
   const photos=snap.docs.map(doc=>({...doc.data(),id:doc.id})).filter(photo=>photo.imageUrl||photo.optimizedUrl);
   if(!photos.length){message.textContent="Aucune photo publiée pour le moment.";return}
   photos.sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
@@ -28,5 +28,5 @@ const node=(tag,className,text)=>{const el=document.createElement(tag);if(classN
   }
   message.textContent=photos.length+" photo"+(photos.length>1?"s":"")+" publiée"+(photos.length>1?"s":"")+".";
   const targetId=new URLSearchParams(location.search).get("id");focusDirectItem(targetId,{open:()=>{const target=document.getElementById("content-"+targetId);if(target){const image=target.querySelector(".public-photo-image");if(image)image.click();else openPhoto(photos.find(item=>item.id===targetId))}}});
- }catch(error){console.error("Galerie photos MIMIG :",error);message.textContent="La galerie est momentanément indisponible. Réessaie plus tard."}
+ }catch(error){message.classList.remove("mimig-loading");console.error("Galerie photos MIMIG :",error);message.textContent="La galerie est momentanément indisponible. Réessaie plus tard."}
 })();
