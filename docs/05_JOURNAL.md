@@ -450,3 +450,13 @@ Modification uniquement de l'affichage DOM des boutons et de leurs règles CSS; 
 Le propriétaire demande la disposition compacte de Facebook, avec les icônes et couleurs MIMIG. Dans les cartes Guides, Photos et Annonces, les boutons affichent maintenant uniquement icône et compteur sur la même ligne, sans texte dessous. Le cœur est rempli en doré après Like; la bulle et la flèche de partage restent en trait fin. La flèche Partager est une flèche courbée vers la droite sans carré.
 
 Fichiers modifiés : site/engagement.js, site/styles.css, site/guides.html, site/index.html, site/photos.html, site/guides.js, site/photos.js, site/announcements.js. Les CSS et imports sont cache-bustés en v55. Les handlers et schémas Firestore, nombres existants, localStorage, WhatsApp et partage natif/copie ne sont pas modifiés. Aucun compteur n'a été réinitialisé ou changé. Header fixe, barre basse, espace client et autres pages préservés. Publication et test Android restent à confirmer.
+
+## 21 décembre 2026 — PWA et mode hors ligne version 56
+
+Ajout du manifest MIMIG et des icônes réutilisant le logo officiel; affichage autonome Android. Ajout de sw.js pour précacher les pages publiques, CSS, scripts, manifest, logo, SDK Firebase et images consultées (dont Cloudinary). Le cache des pages et ressources est actualisé avec Internet; en panne réseau, les dernières copies sont servies. L'espace client est explicitement exclu et continue à nécessiter Internet.
+
+pwa.js enregistre le service worker, affiche le bouton d'installation sur événement navigateur, mémorise la fermeture pendant sept jours et montre un indicateur hors ligne. Les pages publiques Guides, Photos et Annonces lisent d'abord le cache Firestore persistant puis actualisent en réseau.
+
+Les actions Like, Commenter et Partager sont maintenant placées dans une file locale par événement. Une transaction Firestore utilise un reçu immuable par identifiant dans publicEngagementEvents pour garantir l'idempotence après une reprise ou un rechargement. Les compteurs existants ne sont pas modifiés par le déploiement. Le fichier complet de règles Firestore est mis à jour pour autoriser ces reçus sans changer les deux administrateurs; publication manuelle Firebase requise.
+
+Workflow enrichi avec contrôles de syntaxe JS des modules PWA et validation JSON du manifest. Les tests Android hors ligne et le statut final du workflow restent à effectuer.
