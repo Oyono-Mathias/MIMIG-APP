@@ -162,3 +162,17 @@ Pages secondaires : guides.html?v=56, photos.html?v=56.
 ## Après le diagnostic connexion v57
 
 Tester sur Android avec `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=57`. Saisir l'adresse client (les majuscules éventuelles sont normalisées automatiquement) et le mot de passe exact, sans le modifier. Si Firebase affiche encore le message combiné d'identifiants non vérifiés, vérifier directement dans Firebase Authentication que le compte est activé et réinitialiser son mot de passe depuis Firebase Console si nécessaire. Ne jamais transmettre le mot de passe à l'assistant. Vérifier GitHub Actions et Pages avant de conclure que v57 est publiée.
+
+
+## Test Android — correction du blocage Photos version 61
+
+Ouvrir https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=61 après la réussite du déploiement.
+
+1. Se connecter avec l'un des deux comptes administrateurs.
+2. Choisir une photo, remplir le titre, la catégorie et éventuellement la description, puis toucher Publier.
+3. Vérifier que l'écran plein écran se ferme rapidement et que la photo apparaît dans Mes photos avec « Publication en cours… », puis « Publié » si l'envoi réussit.
+4. Refaire un essai hors ligne : la carte doit afficher « En attente de connexion » et garder la photo. Réactiver Internet; l'envoi doit reprendre automatiquement.
+5. Si un envoi échoue, toucher « Réessayer » sur la carte en attente. Vérifier que le formulaire initial n'a pas besoin d'être rempli de nouveau.
+6. Confirmer enfin que la photo publiée apparaît dans la galerie publique.
+
+Si le problème persiste, transmettre une capture de la carte d'attente et le message affiché, sans transmettre de mot de passe ni de secret. Vérifier le statut GitHub Actions avant de considérer v61 disponible.
