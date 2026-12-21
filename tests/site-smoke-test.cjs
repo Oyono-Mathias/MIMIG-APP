@@ -104,7 +104,7 @@ fs.mkdirSync(out, { recursive: true });
   await announcementPage.close();
 
   const photosPage=await browser.newPage();
-  await photosPage.route("**/photos.html",route=>route.fulfill({contentType:"text/html",body:'<section class="public-photo-section"><p id="public-photos-message"></p><div id="public-photos-list"></div></section><script type="module" src="photos.js"></script>'}));
+  await photosPage.route("**/photos.html",route=>route.fulfill({contentType:"text/html",body:'<section class="public-photo-section"><p id="public-photos-message"></p><div id="public-photos-list"></div></section><dialog id="photo-lightbox"><button class="photo-lightbox-close"></button><img class="photo-lightbox-image"><figcaption class="photo-lightbox-title"></figcaption></dialog><script type="module" src="photos.js"></script>'}));
   await photosPage.route("**/photos.js*",route=>route.fulfill({contentType:"text/javascript",body:fs.readFileSync(path.join(process.cwd(),"site/photos.js"),"utf8")}));
   await photosPage.route("**/engagement.js*",route=>route.fulfill({contentType:"text/javascript",body:"export const addEngagementBar=()=>document.createElement('div'); export const directUrl=(type,id)=>'https://example.test/'+type+'/'+id; export const focusDirectItem=()=>{};"}));
   await photosPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",route=>route.fulfill({contentType:"text/javascript",headers:{"access-control-allow-origin":"*"},body:"export function initializeApp(config,name){return {config,name};}"}));
