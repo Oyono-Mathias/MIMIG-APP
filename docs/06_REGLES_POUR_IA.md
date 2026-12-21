@@ -1,3 +1,14 @@
+## Publication hors ligne espace client — règles complémentaires (version 59)
+
+- Les créations hors ligne doivent rester dans IndexedDB avec les blobs d'images; ne jamais utiliser localStorage pour stocker les fichiers.
+- Un UUID local doit servir d'ID Firestore; toujours employer setDoc sur ce même ID pour les tentatives, jamais addDoc lors d'une reprise.
+- Pour les uploads Cloudinary mis en file, conserver un public_id stable signé par le Worker et activer overwrite pour éviter les assets dupliqués après interruption.
+- Ne supprimer une entrée IndexedDB qu'après confirmation de l'écriture Firestore. Si une étape échoue, remettre l'état en attente et conserver les données avec un message compréhensible.
+- N'autoriser l'accès hors ligne que si Firebase Auth restaure une session déjà authentifiée et que l'e-mail appartient toujours à la liste exacte des deux administrateurs. Première connexion toujours en ligne.
+- Les éditions et suppressions existantes restent en ligne. Ne pas élargir les règles Firestore ni modifier les compteurs sociaux pour cette fonctionnalité.
+- Le service worker partagé peut mettre en cache la page et les ressources admin; préserver strictement les stratégies de cache des pages publiques.
+- Distinguer code commité, réussite des workflows, déploiement Cloudflare et test réel Android. Ne pas affirmer le fonctionnement final avant ces contrôles.
+
 ## 20 décembre 2026 — Tests réels validés et limites connues
 
 51. Le propriétaire confirme que Guides (brouillon privé, publication publique, suppression), Annonces (brouillon privé, publication sur l'accueil selon les dates, suppression) et Photos (upload téléphone via Worker Cloudflare + Cloudinary, brouillon privé, publication dans photos.html, suppression Firestore et disparition du site) ont tous été testés avec succès sur Android.
