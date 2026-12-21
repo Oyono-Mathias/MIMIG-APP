@@ -57,6 +57,7 @@ jobs:
           node-version: 20
       - name: Vérifier la syntaxe des scripts
         run: |
+          node --check tests/site-smoke-test.cjs
           node --check site/client.js
           node --input-type=module --check < site/guides.js
           node --input-type=module --check < site/photos.js
