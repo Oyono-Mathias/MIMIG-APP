@@ -1,4 +1,4 @@
-## Publication hors ligne de l'espace client — version 59 (21 décembre 2026)
+## Publication hors ligne de l'espace client — version 60 (21 décembre 2026)
 
 Les créations de nouveaux guides, annonces et photos peuvent être préparées hors connexion après une première connexion admin réussie sur le téléphone. L'authentification Firebase locale existante est conservée; la première connexion exige Internet. La page, le CSS et le JavaScript de l'espace client sont ajoutés au cache du service worker pour réouverture hors ligne.
 
