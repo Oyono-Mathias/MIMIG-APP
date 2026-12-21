@@ -417,3 +417,11 @@ Ajout dans l'espace client d'une section « Image de couverture du guide » avec
 ## 21 décembre 2026 — Galerie Photos publique version 50
 
 Refonte ciblée de `site/photos.html` et `site/photos.js` : thème noir/doré, titre serif, compteur dynamique, cartes sombres à bordure dorée, images en largeur entière sans recadrage, catégorie et titre stylisés, description facultative et visionneuse plein écran avec fermeture. Cache-busters `styles.css?v=50`, `photos.js?v=50` et `script.js?v=50`. Aucun document Firestore ni fichier Cloudinary modifié; espace client, menu, footer et autres pages préservés. Vérifier les workflows GitHub Actions et attendre le test Android du propriétaire.
+
+## 21 décembre 2026 — Version 51 : navigation basse, interactions et liens directs
+
+Ajout de `site/engagement.js` pour centraliser les compteurs Firestore et les actions sociales. Mise à jour des scripts Guides, Photos et Annonces pour associer les cartes à leur identifiant Firestore, afficher Like/Commenter/Partager et gérer les liens directs. Le partage utilise l'API native du téléphone avec copie du lien en secours; Commenter ouvre WhatsApp +23675866706 avec le titre et l'URL. Le like utilise `localStorage` sur l'appareil.
+
+Ajout de la barre de navigation basse sur les huit pages publiques; l'espace client n'est pas modifié. Header rendu persistant par CSS sticky; WhatsApp flottant remonté et marge réservée pour le footer. Cache-busters publics mis à `v=51`.
+
+Les règles complètes de Firestore sont enregistrées dans `docs/REGLES_FIRESTORE_ACTUELLES.txt` : les deux administrateurs restent autorisés et la collection séparée `publicEngagement` permet uniquement les incréments/décréments contrôlés. Le propriétaire doit publier ces règles manuellement dans Firebase Console. Aucun contenu existant de guide, photo ou annonce n'a été modifié; aucun secret ajouté.
