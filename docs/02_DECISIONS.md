@@ -1,3 +1,11 @@
+## 21 décembre 2026 — Publication hors ligne dans l'espace client (version 59)
+
+Décision appliquée : permettre la création hors ligne de nouveaux guides, annonces et photos après une première connexion Firebase réussie sur l'appareil. IndexedDB conserve durablement les champs et les fichiers image. Le service worker met en cache l'espace client et ses ressources afin de rouvrir l'écran après fermeture du navigateur/application. La première connexion sur un appareil reste en ligne.
+
+Chaque élément en attente reçoit un UUID utilisé comme ID du document Firestore. La synchronisation utilise setDoc sur ce document, et les photos/couvertures en attente utilisent un public_id Cloudinary stable avec overwrite signé par le Worker. Les résultats de l'upload sont enregistrés dans IndexedDB avant l'écriture Firestore. Cela rend les reprises après interruption idempotentes et évite la duplication des publications et des médias.
+
+Les règles Firestore ne changent pas : les deux comptes admin restent autorisés. Modifier/supprimer un contenu déjà en ligne reste une opération nécessitant Internet. Les pages publiques, données existantes et compteurs sociaux restent hors périmètre. Le service worker partagé reçoit uniquement le cache de l'espace client; le comportement hors ligne des visiteurs est conservé.
+
 ## 20 décembre 2026 — Validation réelle des trois modules et des règles Firestore
 
 Le propriétaire confirme que Guides, Annonces et Photos ont tous été testés avec succès sur Android : brouillons privés, publications publiques (avec dates pour les annonces), suppressions testées. Pour Photos, l'envoi téléphone → Worker Cloudflare `mimig-photo-signature` → Cloudinary, puis publication dans `photos.html`, est validé. Les règles Firestore sont publiées : lecture publique des seuls documents publiés; création, modification et suppression réservées à `oyonomathias@gmail.com`.
