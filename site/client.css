@@ -74,3 +74,6 @@
 /* Version 61 — actions claires pour reprendre une publication photo en attente */
 .pending-admin-item .guide-item-actions button:not(.danger){min-height:43px;padding:9px 14px;border:1px solid #d5b35a;border-radius:10px;background:#d5b35a;color:#17130a;font-weight:850}
 .pending-admin-item .guide-item-actions button:focus-visible{outline:3px solid #f5df9b;outline-offset:3px}
+
+/* Version 62 — indication de l’origine locale des listes administrateur */
+.offline-list-note{margin:0 0 12px;padding:10px 12px;border:1px solid #9a7933;border-radius:10px;background:#211a0d;color:#f1d98d;font-size:.82rem;line-height:1.4}
