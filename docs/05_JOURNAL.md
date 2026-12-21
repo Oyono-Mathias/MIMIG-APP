@@ -487,3 +487,12 @@ Lecture du code, des règles Firestore, des documents mémoire et du Worker Clou
 - Les images sont redimensionnées en conservant leurs proportions, puis centrées sur un carré noir (#090909). Les icônes standard gardent une marge de 8 % autour du dessin; l'icône maskable limite le dessin aux 80 % centraux afin de respecter la zone de sécurité Android. Aucun recadrage ni étirement n'est appliqué.
 - `site/manifest.webmanifest` pointe vers les trois PNG versionnés avec `?v=58`. Les huit pages publiques utilisent désormais `icons/icon-192.png?v=58` comme favicon. L'espace client est volontairement exclu.
 - Aucun changement aux pages, aux contenus, aux compteurs, aux règles Firestore, au logo du header ou au code de fonctionnement hors ligne. Les PNG sont produits dans l'artefact Pages par GitHub Actions; ils ne sont pas ajoutés comme binaires au dépôt source.
+
+
+## 21 décembre 2026 — version 61, correction du chargement bloqué lors de la publication Photos
+
+Diagnostic du parcours admin : une nouvelle photo était d'abord stockée dans la file IndexedDB, mais le gestionnaire attendait ensuite loadPhotos() (lecture Firestore sans timeout) avant d'exécuter hideActionLoader(). Cette attente réseau pouvait garder l'overlay plein écran ouvert. Les appels Worker/Cloudinary et certaines écritures Firestore n'avaient pas non plus de limite de durée.
+
+Correction de site/client.js : le stockage local clôt maintenant le loader sans attendre la liste Firestore; l'envoi continue en arrière-plan. Ajout de délais pour préparation image, jeton, Worker, Cloudinary et Firestore; réessai manuel dans les cartes en attente; conservation du formulaire/fichier lors d'échec de modification; suppression différée et non bloquante de l'ancien média après succès. Les uploads dont le résultat Firestore est incertain ne sont plus supprimés par nettoyage automatique.
+
+site/client.css reçoit le style du bouton Réessayer; site/espace-client.html utilise les cache-busters v61. Aucune donnée publiée, compteur, règle Firestore, Worker, secret, page publique ou ressource PWA n'a été modifié. Déploiement et test réel Android à confirmer.
