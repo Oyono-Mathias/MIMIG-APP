@@ -130,3 +130,15 @@ Après réussite du workflow de publication, ouvrir :
 - Accueil / Annonces : https://oyono-mathias.github.io/MIMIG-APP/?v=55
 
 Vérifier sur Android que chaque carte affiche une seule ligne avec cœur + nombre, bulle + nombre et flèche courbée vers la droite + nombre, sans mots dessous. Vérifier que le cœur devient doré rempli après Like, que les compteurs continuent de se synchroniser, que Commenter ouvre le WhatsApp du ministère et que Partager ouvre le menu de partage. Confirmer aussi que les grandes zones tactiles restent faciles à toucher. Ne pas modifier les données ni les règles Firestore pour ce contrôle.
+
+## Étape suivante — activer et tester la PWA v56
+
+1. Dans GitHub, attendre que le workflow « Publish MIMIG website » du dernier commit passe au vert et que le déploiement Pages soit terminé.
+2. Dans Firebase Console, ouvrir le projet MIMIG > Firestore Database > Règles. Remplacer le contenu par le fichier complet docs/REGLES_FIRESTORE_ACTUELLES.txt, puis cliquer Publier. Ces règles conservent les deux comptes administrateurs et ajoutent les reçus immuables publicEngagementEvents.
+3. Sur Android, ouvrir le site en Chrome avec Internet, parcourir Accueil, Guides, Photos et Annonces, attendre que les contenus/images se chargent, puis utiliser « Installer l’application » ou le menu Chrome > Installer l’application / Ajouter à l'écran d'accueil.
+4. Ouvrir l'icône MIMIG installée, afficher des guides/photos/annonces déjà visités, couper Internet et vérifier qu'ils restent visibles avec le message hors ligne.
+5. Toujours hors ligne, tester Like, retirer Like, Commenter et Partager. Les compteurs doivent réagir immédiatement. Réactiver Internet, attendre la synchronisation puis vérifier les nombres depuis une nouvelle visite. Ne pas multiplier les tests sur les publications réelles sans nécessité.
+6. Tester la connexion et les opérations des deux administrateurs dans l'espace client avec Internet.
+
+Lien public à tester après publication : https://oyono-mathias.github.io/MIMIG-APP/?v=56
+Pages secondaires : guides.html?v=56, photos.html?v=56.
