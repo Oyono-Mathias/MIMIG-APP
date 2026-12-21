@@ -1,7 +1,7 @@
-## Version 59 — Publication hors ligne de l'espace client (21 décembre 2026)
+## version 60 — Publication hors ligne de l'espace client (21 décembre 2026)
 
 ### Cache et authentification
-- site/client.js enregistre ./sw.js. site/sw.js versionne le cache mimig-pwa-v59 et ajoute espace-client.html, client.css?v=59, client.js?v=59 et styles.css?v=40 au shell. La navigation vers espace-client.html est réseau-prioritaire et met la page en cache; si le réseau échoue, le cache de page est servi. Les stratégies publiques précédentes restent inchangées.
+- site/client.js enregistre ./sw.js. site/sw.js versionne le cache mimig-pwa-v60 et ajoute espace-client.html, client.css?v=59, client.js?v=59 et styles.css?v=40 au shell. La navigation vers espace-client.html est réseau-prioritaire et met la page en cache; si le réseau échoue, le cache de page est servi. Les stratégies publiques précédentes restent inchangées.
 - Firebase Auth continue d'utiliser la persistance locale du SDK. Un compte doit avoir réussi une première connexion en ligne sur l'appareil. Au redémarrage hors ligne, le tableau de bord s'affiche uniquement si Firebase restaure un currentUser dont l'e-mail est l'un des deux administrateurs.
 
 ### IndexedDB
