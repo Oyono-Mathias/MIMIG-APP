@@ -94,8 +94,10 @@ fs.mkdirSync(out, { recursive: true });
   const announcementPage=await browser.newPage();
   await announcementPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",route=>route.fulfill({contentType:"text/javascript",body:"export function initializeApp(config,name){return {config,name};}"}));
   await announcementPage.route("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",route=>route.fulfill({contentType:"text/javascript",body:"export const getFirestore=app=>({app}); export const initializeFirestore=(app,opts)=>({app,opts}); export const persistentLocalCache=opts=>({opts}); export const persistentMultipleTabManager=()=>({}); export const getDocsFromCache=async q=>({docs:[]}); export const collection=(db,name)=>name; export const where=(field,op,value)=>({field,op,value}); export const query=(collection,condition)=>({collection,condition}); export const getDocs=async q=>({docs:[{id:'ann-test',data:()=>({status:'published',title:'Annonce test automatique',text:'Cette annonce est active aujourd’hui.',startAt:{toDate:()=>new Date(Date.now()-3600000)},endAt:{toDate:()=>new Date(Date.now()+86400000)}})}]});"}));
-  await announcementPage.setContent('<section class="home-hero"></section><section id="home-announcements" hidden><p id="public-announcements-message"></p><div id="public-announcements-list"></div></section><section class="home-activities"></section>');
-  await announcementPage.addScriptTag({path:"site/announcements.js",type:"module"});
+  await announcementPage.route("**/announcements.js*",route=>route.fulfill({contentType:"text/javascript",body:fs.readFileSync(path.join(process.cwd(),"site/announcements.js"),"utf8")}));
+  await announcementPage.route("**/engagement.js*",route=>route.fulfill({contentType:"text/javascript",body:"export const addEngagementBar=()=>document.createElement('div'); export const directUrl=(type,id)=>'https://example.test/'+type+'/'+id;"}));
+  await announcementPage.goto(base,{waitUntil:"domcontentloaded"});
+
   await announcementPage.waitForFunction(()=>!document.querySelector("#home-announcements").hidden);
   if (!(await announcementPage.getByRole("heading",{name:"Annonce test automatique"}).isVisible())) throw new Error("Une annonce publiée active ne s'affiche pas dans le test simulé.");
   await announcementPage.close();
