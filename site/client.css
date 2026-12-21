@@ -69,3 +69,8 @@
 .pending-admin-item .guide-item-actions button{background:#211a0d;border-color:#9a7933;color:#f1d98d}
 .pending-admin-item .guide-item-actions .danger{border-color:#a75b52;color:#ffc0b8}
 @media(max-width:360px){.pending-admin-item{gap:9px;padding:11px}.pending-admin-item .photo-admin-thumb{width:76px;height:76px}}
+
+
+/* Version 61 — actions claires pour reprendre une publication photo en attente */
+.pending-admin-item .guide-item-actions button:not(.danger){min-height:43px;padding:9px 14px;border:1px solid #d5b35a;border-radius:10px;background:#d5b35a;color:#17130a;font-weight:850}
+.pending-admin-item .guide-item-actions button:focus-visible{outline:3px solid #f5df9b;outline-offset:3px}
