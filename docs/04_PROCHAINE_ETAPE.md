@@ -121,3 +121,12 @@ Ouvrir `https://oyono-mathias.github.io/MIMIG-APP/guides.html?v=48` après la r�
 5. Tester les liens partagés directs. Le client doit confirmer le rendu réel et les opérations Firebase avant de considérer la version validée.
 
 Ne pas modifier les règles dans le code de l'espace client; ne pas supprimer les autorisations existantes des deux administrateurs.
+
+## Vérification Android — interactions version 55
+
+Après réussite du workflow de publication, ouvrir :
+- Guides : https://oyono-mathias.github.io/MIMIG-APP/guides.html?v=55
+- Photos : https://oyono-mathias.github.io/MIMIG-APP/photos.html?v=55
+- Accueil / Annonces : https://oyono-mathias.github.io/MIMIG-APP/?v=55
+
+Vérifier sur Android que chaque carte affiche une seule ligne avec cœur + nombre, bulle + nombre et flèche courbée vers la droite + nombre, sans mots dessous. Vérifier que le cœur devient doré rempli après Like, que les compteurs continuent de se synchroniser, que Commenter ouvre le WhatsApp du ministère et que Partager ouvre le menu de partage. Confirmer aussi que les grandes zones tactiles restent faciles à toucher. Ne pas modifier les données ni les règles Firestore pour ce contrôle.
