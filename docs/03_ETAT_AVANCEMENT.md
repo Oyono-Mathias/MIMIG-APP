@@ -307,3 +307,9 @@ Deux fichiers du site ont été modifiés : `site/guides.html` et `site/guides.j
 ## Galerie Photos publique — version 50 préparée (21 décembre 2026)
 
 Le code de la refonte noir et or est enregistré dans `site/photos.html` et `site/photos.js`. Le compteur dynamique existant reste calculé après lecture des photos publiées. La visionneuse plein écran utilise l'image existante sans recadrage. Le propriétaire doit encore confirmer le rendu réel sur Android après publication; ne pas confondre commit GitHub et validation visuelle sur téléphone.
+
+## Version 51 — navigation et interactions publiques codées, règles à publier
+
+Travaux enregistrés dans GitHub : header persistant, navigation basse sur huit pages publiques (pas dans l'espace client), position du bouton WhatsApp, compteurs Like/Commenter/Partager sur les guides, photos et annonces, mémorisation locale du like, ouverture WhatsApp, partage natif/copie et liens directs par identifiant. Le module `site/engagement.js` écrit les compteurs dans une collection Firestore séparée `publicEngagement`.
+
+**Action externe encore nécessaire :** le propriétaire doit remplacer les règles Firestore dans Firebase Console par le contenu complet de `docs/REGLES_FIRESTORE_ACTUELLES.txt`, puis cliquer sur Publier. Cette publication n'a pas été faite par GitHub et n'est pas vérifiée. Après cela, tester les trois compteurs sur Android avec deux navigateurs/appareils, les liens directs et les interactions depuis chaque type de carte.
