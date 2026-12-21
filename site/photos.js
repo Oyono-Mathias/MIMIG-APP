@@ -26,6 +26,7 @@ const node=(tag,className,text)=>{const el=document.createElement(tag);if(classN
    if(photo.description)body.append(node("p","",photo.description));
    card.append(img,body);card.append(addEngagementBar({type:"photo",id:photo.id,title:photo.title||"Photo MIMIG",url:directUrl("photo",photo.id)}));list.append(card);
   }
-  message.textContent=photos.length+" photo"+(photos.length>1?"s":"")+" publiée"+(photos.length>1?"s":"")+".";\n  const targetId=new URLSearchParams(location.search).get("id");focusDirectItem(targetId,{open:()=>{const target=document.getElementById("content-"+targetId);if(target){const image=target.querySelector(".public-photo-image");if(image)image.click();else openPhoto(photos.find(item=>item.id===targetId))}}});
+  message.textContent=photos.length+" photo"+(photos.length>1?"s":"")+" publiée"+(photos.length>1?"s":"")+".";
+  const targetId=new URLSearchParams(location.search).get("id");focusDirectItem(targetId,{open:()=>{const target=document.getElementById("content-"+targetId);if(target){const image=target.querySelector(".public-photo-image");if(image)image.click();else openPhoto(photos.find(item=>item.id===targetId))}}});
  }catch(error){console.error("Galerie photos MIMIG :",error);message.textContent="La galerie est momentanément indisponible. Réessaie plus tard."}
 })();
