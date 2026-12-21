@@ -55,11 +55,12 @@ self.addEventListener("fetch", event => {
           const fresh = await fetch(request);
           if (fresh && fresh.ok) {
             const cache = await caches.open(PAGE_CACHE);
-            await cache.put(request, fresh.clone());
+            await cache.put(new Request(url.origin + url.pathname), fresh.clone());
           }
           return fresh;
         } catch {
-          const cached = await caches.match(request) || await caches.match("./index.html");
+          const pageKey = new Request(url.origin + url.pathname);
+          const cached = await caches.match(pageKey) || await caches.match("./index.html");
           return cached || new Response("MIMIG est hors ligne. Ouvrez une page déjà visitée lorsque la connexion revient.", {status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
         }
       })());
