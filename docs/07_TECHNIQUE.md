@@ -615,3 +615,12 @@ Complément icônes : le job deploy du workflow Pages installe ImageMagick, cré
 - `worker/mimig-photo-signature.js` et le Worker déployé `mimig-photo-signature` contiennent tous deux les deux adresses dans ADMIN_EMAILS.
 - `docs/REGLES_FIRESTORE_ACTUELLES.txt` conserve les deux adresses dans isAdmin; aucune règle n'a été modifiée pour v57.
 - `site/espace-client.html` charge client.css et client.js avec cache-buster v57.
+
+
+## 21 décembre 2026 — Icônes PWA et favicon MIMIG, version 58
+
+- Image source identifiée dans le dépôt : `site/assets/logo-mimig-officiel.webp`. C'est le logo officiel complet noir et doré utilisé comme source; le logo affiché dans le header n'a pas été modifié.
+- Le workflow `.github/workflows/publish-site.yml` génère les fichiers PNG dans `site/icons/` au moment de la publication : `icon-192.png` (192×192), `icon-512.png` (512×512) et `icon-512-maskable.png` (512×512).
+- Les images sont redimensionnées en conservant leurs proportions, puis centrées sur un carré noir (#090909). Les icônes standard gardent une marge de 8 % autour du dessin; l'icône maskable limite le dessin aux 80 % centraux afin de respecter la zone de sécurité Android. Aucun recadrage ni étirement n'est appliqué.
+- `site/manifest.webmanifest` pointe vers les trois PNG versionnés avec `?v=58`. Les huit pages publiques utilisent désormais `icons/icon-192.png?v=58` comme favicon. L'espace client est volontairement exclu.
+- Aucun changement aux pages, aux contenus, aux compteurs, aux règles Firestore, au logo du header ou au code de fonctionnement hors ligne. Les PNG sont produits dans l'artefact Pages par GitHub Actions; ils ne sont pas ajoutés comme binaires au dépôt source.
