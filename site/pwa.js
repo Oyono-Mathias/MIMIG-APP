@@ -34,7 +34,7 @@
     banner = document.createElement("aside");
     banner.className = "mimig-pwa-install";
     banner.setAttribute("aria-label", "Installer l'application MIMIG");
-    banner.innerHTML = '<span><strong>Installer l’application MIMIG</strong><small>Accès rapide depuis votre téléphone</small></span><button type="button" class="mimig-pwa-install-action">Installer</button><button type="button" class="mimig-pwa-install-close" aria-label="Fermer">×</button>';
+    banner.innerHTML = '<span><strong>Installer l’application MIMIG</strong><small>Accès rapide depuis votre téléphone</small></span><button type="button" class="mimig-pwa-install-action">Installer l’application</button><button type="button" class="mimig-pwa-install-close" aria-label="Fermer">×</button>';
     document.body.append(banner);
     banner.querySelector(".mimig-pwa-install-close").addEventListener("click", () => {
       try { localStorage.setItem(dismissedKey, String(Date.now() + 7 * 86400000)); } catch {}
