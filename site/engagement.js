@@ -23,7 +23,7 @@ export function addEngagementBar({type,id,title,url}){
  let liked=getLiked();
  const makeButton=(kind,icon,text)=>{const b=document.createElement("button");b.type="button";b.className="mimig-engagement-button mimig-"+kind;b.setAttribute("aria-label",text);const glyph=document.createElement("span");glyph.className="mimig-engagement-icon";glyph.textContent=icon;const count=document.createElement("span");count.className="mimig-engagement-count";count.textContent="0";b.append(glyph,count);return {button:b,count,glyph}};
  const like=makeButton("like","♡","Aimer");const comment=makeButton("comment","☏","Commenter");const share=makeButton("share","↗","Partager");
- row.append(like.button,comment.button,share.button);
+ row.append(like.button,comment.button,share.button);row.addEventListener("click",event=>event.stopPropagation());
  const paint=()=>{like.button.classList.toggle("is-liked",liked);like.glyph.textContent=liked?"♥":"♡";like.button.setAttribute("aria-pressed",String(liked))};
  paint();
  const unsubscribe=onSnapshot(ref,snap=>{const data=snap.exists()?snap.data():zero();like.count.textContent=String(data.likes||0);comment.count.textContent=String(data.comments||0);share.count.textContent=String(data.shares||0)},error=>console.warn("Compteurs MIMIG indisponibles",error));
