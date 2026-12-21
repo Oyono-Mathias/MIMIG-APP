@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "MIMIG",
+  "short_name": "MIMIG",
+  "description": "Mission Internationale des Modèles d'Impact des Générations",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "portrait-primary",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/logo-mimig-officiel.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo-mimig-officiel.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
+    }
+  ]
+}
