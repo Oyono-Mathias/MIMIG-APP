@@ -313,3 +313,10 @@ Le code de la refonte noir et or est enregistré dans `site/photos.html` et `sit
 Travaux enregistrés dans GitHub : header persistant, navigation basse sur huit pages publiques (pas dans l'espace client), position du bouton WhatsApp, compteurs Like/Commenter/Partager sur les guides, photos et annonces, mémorisation locale du like, ouverture WhatsApp, partage natif/copie et liens directs par identifiant. Le module `site/engagement.js` écrit les compteurs dans une collection Firestore séparée `publicEngagement`.
 
 **Action externe encore nécessaire :** le propriétaire doit remplacer les règles Firestore dans Firebase Console par le contenu complet de `docs/REGLES_FIRESTORE_ACTUELLES.txt`, puis cliquer sur Publier. Cette publication n'a pas été faite par GitHub et n'est pas vérifiée. Après cela, tester les trois compteurs sur Android avec deux navigateurs/appareils, les liens directs et les interactions depuis chaque type de carte.
+
+
+## Version 52 — style des interactions publiques
+
+Le style des trois actions sur Guides, Photos et Annonces est allégé : suppression des bordures et fonds individuels, séparation supérieure dorée unique, boutons alignés en trois colonnes égales, pictogrammes SVG homogènes en trait fin, nombre et libellé sous chaque icône. L'état J'aime actif est doré avec cœur rempli. Les boutons conservent une hauteur tactile de 64 px minimum et des styles focus accessibles.
+
+Seuls site/styles.css, le rendu DOM des boutons dans site/engagement.js, les références CSS des trois pages concernées et la documentation sont modifiés. Les opérations Firestore, clés localStorage, compteurs existants et actions WhatsApp/partage restent identiques. Aucun test Android physique n'est encore confirmé.
