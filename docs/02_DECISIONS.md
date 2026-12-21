@@ -1,4 +1,4 @@
-## 21 décembre 2026 — Publication hors ligne dans l'espace client (version 59)
+## 21 décembre 2026 — Publication hors ligne dans l'espace client (version 60)
 
 Décision appliquée : permettre la création hors ligne de nouveaux guides, annonces et photos après une première connexion Firebase réussie sur l'appareil. IndexedDB conserve durablement les champs et les fichiers image. Le service worker met en cache l'espace client et ses ressources afin de rouvrir l'écran après fermeture du navigateur/application. La première connexion sur un appareil reste en ligne.
 
