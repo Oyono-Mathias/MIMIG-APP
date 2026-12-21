@@ -12,9 +12,9 @@ const node=(tag,className,text)=>{const el=document.createElement(tag);if(classN
  try{
   const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
   const fs=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
-  const db=fs.getFirestore(appSdk.initializeApp(firebaseConfig,"mimig-public-photos"));
+  const app=appSdk.initializeApp(firebaseConfig,"mimig-public-photos");let db;try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch{db=fs.getFirestore(app)}
   const q=fs.query(fs.collection(db,"photos"),fs.where("status","==","published"));
-  const snap=await fs.getDocs(q);list.replaceChildren();
+  let snap;try{snap=await fs.getDocs(q)}catch(networkError){snap=await fs.getDocsFromCache(q);if(!snap.docs.length)throw networkError}list.replaceChildren();
   const photos=snap.docs.map(doc=>({...doc.data(),id:doc.id})).filter(photo=>photo.imageUrl||photo.optimizedUrl);
   if(!photos.length){message.textContent="Aucune photo publiée pour le moment.";return}
   photos.sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
