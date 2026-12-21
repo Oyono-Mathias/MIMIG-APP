@@ -1,3 +1,4 @@
+import {addEngagementBar,directUrl,focusDirectItem} from "./engagement.js";
 const firebaseConfig={apiKey:"AIzaSyAYN8fUCcSHlr30KPWhSygg4k8qGHulk18",authDomain:"studio-7350049333-61c31.firebaseapp.com",projectId:"studio-7350049333-61c31",storageBucket:"studio-7350049333-61c31.firebasestorage.app",messagingSenderId:"401053589774",appId:"1:401053589774:web:72c079db32e61f2f76f75f"};
 const message=document.getElementById("public-guides-message"),list=document.getElementById("public-guides-list");
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
@@ -13,12 +14,12 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
  const fs=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
  const app=appSdk.initializeApp(firebaseConfig,"mimig-public-guides");const db=fs.getFirestore(app);
  const q=fs.query(fs.collection(db,"guides"),fs.where("status","==","published"));
- const snap=await fs.getDocs(q);const guides=snap.docs.map(d=>d.data()).sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
+ const snap=await fs.getDocs(q);const guides=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
  list.replaceChildren();
  if(!guides.length){message.textContent="Aucun guide n'est publié pour le moment. Revenez bientôt.";return}
  message.remove();
  for(const g of guides){
-  const article=make("article","guide-card"),cardCover=coverImage(g.coverImageUrl,g.title,"guide-card-cover");
+  const article=make("article","guide-card"),cardCover=coverImage(g.coverImageUrl,g.title,"guide-card-cover");article.id="content-"+g.id;
   if(cardCover)article.append(cardCover);
   article.append(make("span","guide-period",g.period||"Toujours disponible"));
   article.append(make("h2","",g.title||"Guide de méditation"));
@@ -30,6 +31,6 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
   String(g.content||"").split(/\n{2,}/).forEach(p=>body.append(make("p","",p)));
   body.append(orderLink(g.title));details.append(body);
   details.addEventListener("toggle",()=>{toggle.textContent=details.open?"Fermer la présentation":"Voir la présentation"});
-  article.append(details);list.append(article);
+  article.append(details);article.append(addEngagementBar({type:"guide",id:g.id,title:g.title||"Guide de méditation",url:directUrl("guide",g.id)}));list.append(article);
  }
  }catch(e){console.error("Guides publics :",e);message.textContent="Les guides ne peuvent pas être chargés pour le moment. Vérifiez votre connexion Internet et revenez plus tard."}})();
