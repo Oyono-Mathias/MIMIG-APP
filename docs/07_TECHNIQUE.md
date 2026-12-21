@@ -1,3 +1,29 @@
+## Version 59 — Publication hors ligne de l'espace client (21 décembre 2026)
+
+### Cache et authentification
+- site/client.js enregistre ./sw.js. site/sw.js versionne le cache mimig-pwa-v59 et ajoute espace-client.html, client.css?v=59, client.js?v=59 et styles.css?v=40 au shell. La navigation vers espace-client.html est réseau-prioritaire et met la page en cache; si le réseau échoue, le cache de page est servi. Les stratégies publiques précédentes restent inchangées.
+- Firebase Auth continue d'utiliser la persistance locale du SDK. Un compte doit avoir réussi une première connexion en ligne sur l'appareil. Au redémarrage hors ligne, le tableau de bord s'affiche uniquement si Firebase restaure un currentUser dont l'e-mail est l'un des deux administrateurs.
+
+### IndexedDB
+- Base mimig-admin-publications-v1, version 1; store publications, clé primaire id.
+- Enregistrement : {id,type,status,payload,fileBlob,media,state,error,createdLocal,adminEmail}. fileBlob contient l'image/couverture, media contient les métadonnées Cloudinary après upload.
+- Les nouvelles créations (pas les modifications) sont mises en file avant toute tentative réseau. Les types sont guides, announcements, photos. Les formulaires brouillon et publié utilisent le même flux durable.
+- États : pending et sending. Au démarrage d'une synchronisation, un ancien sending est repris. Après erreur, state redevient pending, error conserve le message en français.
+
+### Synchronisation et idempotence
+- Déclencheurs : événement online, focus de fenêtre, retour à visibilité, restauration de session.
+- Les images sont envoyées par uploadPhotoToCloudinary(file, stableId). Le Worker vérifie Firebase ID token et compte admin, valide le format de l'identifiant et signe folder=mimig/photos, public_id=stableId, overwrite=true et timestamp. Le secret Cloudinary demeure exclusivement dans les bindings secrets Cloudflare.
+- Le formulaire Cloudinary reçoit public_id et overwrite signés. Le même identifiant de ressource est réutilisé après interruption; l'asset est remplacé plutôt que dupliqué. L'upload terminé est écrit dans IndexedDB avant Firestore.
+- Firestore reçoit setDoc(doc(db, collection, uuid), data); uuid est le même ID que l'entrée locale. Les dates des annonces sont converties en Timestamp. La file locale n'est supprimée qu'après succès de setDoc.
+- Une reprise après succès Firestore mais avant suppression locale réécrit le même document. Une reprise après upload mais avant écriture du résultat local réutilise le même public_id Cloudinary.
+
+### Interface et limites
+- Les listes Guides, Annonces et Photos fusionnent les documents Firestore chargés avec les éléments locaux en attente. Badge doré « En attente de connexion » ou « Publication en cours… »; erreur lisible conservée; bouton Annuler la publication disponible hors état sending.
+- Les éditions et suppressions de contenus déjà en ligne utilisent toujours les opérations réseau existantes.
+- Comptes admin : oyonomathias@gmail.com et mimigmission@gmail.com. Les règles Firestore ne changent pas; elles restent celles de docs/REGLES_FIRESTORE_ACTUELLES.txt.
+- Fichiers : site/client.js, site/client.css, site/espace-client.html, site/sw.js, worker/mimig-photo-signature.js.
+- Statut : code écrit; tests workflow, déploiement du Worker via Workers Builds et test réel Android en mode avion à confirmer.
+
 ## ÉTAT TECHNIQUE CONFIRMÉ — 20 décembre 2026 : tests fonctionnels réels
 
 Le propriétaire confirme que les tests réels Android sont terminés et réussis :
