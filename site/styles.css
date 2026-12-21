@@ -260,3 +260,18 @@ body:has(.mimig-bottom-nav) .site-footer,body:has(.mimig-bottom-nav) .mimig-unif
 .mimig-engagement-word{display:none!important}
 .mimig-engagement-button.is-liked{color:#e7c56e}
 @media(max-width:360px){.mimig-engagement{gap:2px}.mimig-engagement-button{min-height:58px;gap:5px;padding:9px 2px}.mimig-engagement-icon{width:23px;height:23px;flex-basis:23px}.mimig-engagement-top{gap:5px}.mimig-engagement-count{font-size:.88rem}}
+
+
+/* PWA MIMIG v56 — installation discrète, état réseau et chargement noir/or */
+.mimig-pwa-install{position:fixed;z-index:80;top:calc(78px + env(safe-area-inset-top));left:12px;right:12px;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 11px 10px 14px;background:#15130e;border:1px solid rgba(213,179,90,.72);border-radius:16px;box-shadow:0 12px 32px #0009;color:#f4f0e7}
+.mimig-pwa-install>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.mimig-pwa-install strong{font-size:.83rem;color:#f0d58a;line-height:1.2}
+.mimig-pwa-install small{font-size:.7rem;color:#d0c8b8;line-height:1.25}
+.mimig-pwa-install button{min-height:40px;border-radius:10px;font:inherit;font-size:.8rem;font-weight:800;touch-action:manipulation}
+.mimig-pwa-install-action{padding:8px 12px;border:1px solid #f0d58a;background:#d5b35a;color:#17130a}
+.mimig-pwa-install-close{width:38px;padding:0;border:1px solid #6d5b31;background:#201d16;color:#f4e4b8;font-size:1.35rem!important}
+.mimig-offline-badge{position:fixed;z-index:79;top:calc(76px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px 13px;border:1px solid #9c7a34;border-radius:99px;background:#17140e;color:#f0d58a;font-size:.76rem;text-align:center;box-shadow:0 6px 20px #0008}
+.public-guides-message,.photo-gallery-page #public-photos-message,#public-announcements-message{color:#cfc7b5}
+#public-guides-message:not(:empty),#public-photos-message:not(:empty),#public-announcements-message:not(:empty){min-height:28px}
+#public-guides-message:has(+.public-guides-list:empty)::before,#public-photos-message:has(+#public-photos-list:empty)::before{content:"";display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-3px;border:2px solid rgba(213,179,90,.25);border-top-color:#d5b35a;border-radius:50%;animation:mimig-pwa-spin .8s linear infinite}
+@keyframes mimig-pwa-spin{to{transform:rotate(360deg)}}
