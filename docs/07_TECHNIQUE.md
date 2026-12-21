@@ -581,3 +581,11 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - Le bloc `.public-photo-body` centre la catégorie et le titre. La barre `.mimig-engagement` reste dans la carte, sous une ligne dorée, avec largeur intérieure et boutons/icônes agrandis; ajustements sous 360 px.
 - `site/photos.js`, `site/engagement.js`, `site/styles.css`, les transactions Firestore, `onSnapshot`, localStorage, WhatsApp et le partage natif ne sont pas modifiés.
 - Aucun compteur ni document Firestore n'a été consulté, migré ou modifié par ce changement visuel.
+
+## Version 55 — détails techniques des boutons d'engagement
+
+- site/engagement.js : chaque bouton ne contient plus que le groupe .mimig-engagement-top avec SVG et compteur; l'élément .mimig-engagement-word n'est plus créé. Le chemin SVG share est remplacé par une flèche courbée vers la droite, sans cadre. Le chemin cœur reste rempli uniquement lorsque liked est vrai.
+- site/styles.css : les trois boutons sont répartis sur une rangée; flex-direction row; SVG et compteur alignés au centre; libellés masqués; hauteur tactile 60 px (58 px sous 360 px). La bordure supérieure dorée reste inchangée.
+- site/photos.html : les anciennes règles locales de hauteur/colonne et libellé sont adaptées pour ne pas écraser le nouveau rendu.
+- site/guides.html, site/index.html, site/photos.html chargent styles.css?v=55; les modules guides.js, photos.js, announcements.js importent engagement.js?v=55.
+- Les fonctions changeCount, runTransaction, onSnapshot, champs likes/comments/shares, identifiants de documents, localStorage, WhatsApp et navigator.share/copie sont inchangés. Aucun compteur Firestore n'a été lu ou modifié.
