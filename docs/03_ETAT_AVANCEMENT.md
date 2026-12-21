@@ -320,3 +320,10 @@ Travaux enregistrés dans GitHub : header persistant, navigation basse sur huit 
 Le style des trois actions sur Guides, Photos et Annonces est allégé : suppression des bordures et fonds individuels, séparation supérieure dorée unique, boutons alignés en trois colonnes égales, pictogrammes SVG homogènes en trait fin, nombre et libellé sous chaque icône. L'état J'aime actif est doré avec cœur rempli. Les boutons conservent une hauteur tactile de 64 px minimum et des styles focus accessibles.
 
 Seuls site/styles.css, le rendu DOM des boutons dans site/engagement.js, les références CSS des trois pages concernées et la documentation sont modifiés. Les opérations Firestore, clés localStorage, compteurs existants et actions WhatsApp/partage restent identiques. Aucun test Android physique n'est encore confirmé.
+
+
+## Version 53 — correction de disposition des boutons publics
+
+Les boutons affichent désormais les trois éléments selon la maquette : icône SVG 26 px et compteur groupés sur une ligne, libellé centré directement dessous. Le SVG de commentaire reçoit explicitement fill=none et les attributs de trait; seul le cœur actif est rempli en doré. Les trois zones restent au minimum 68 px de haut. Le CSS mobile ancien qui écrasait l'espacement est retiré.
+
+Changements limités à site/engagement.js, site/styles.css, aux références CSS de Guides/Photos/Accueil-Annonces et aux documents mémoire. Les handlers Firestore, localStorage, WhatsApp et partage ne changent pas. Aucun compteur Firestore n'a été lu, réinitialisé ou modifié. Test Android réel encore requis.
