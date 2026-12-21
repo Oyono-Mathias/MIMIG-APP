@@ -432,3 +432,10 @@ Les règles complètes de Firestore sont enregistrées dans `docs/REGLES_FIRESTO
 Refonte visuelle uniquement des actions J'aime, Commenter et Partager dans les cartes publiques Guides, Photos et Annonces. Les boutons n'ont plus de cadre ni de fond; une ligne dorée unique sépare la carte des actions. Les trois colonnes sont de largeur égale, les icônes sont des SVG cohérents en trait fin, avec le nombre et le libellé en petit sous chaque icône. Le like actif colore le cœur, le nombre et « J'aime » en doré et remplit le cœur. Les zones de toucher gardent au moins 64 px de hauteur.
 
 Le code de comptage et les actions n'ont pas changé : Firestore conserve les compteurs existants et leur écoute temps réel; le like reste réversible et mémorisé dans localStorage; Commenter ouvre WhatsApp +23675866706 avec le texte préparé; Partager utilise le partage natif ou la copie en secours. Aucun contenu, nombre, règle Firestore ou document n'a été modifié. Header, barre basse, espace client et autres pages préservés. Cache CSS v52 sur Guides, Photos et Accueil/Annonces.
+
+
+## 21 décembre 2026 — Version 53 : disposition fidèle à la maquette des interactions
+
+Correction après retour Android sur la version 52 : les libellés avaient été placés dans le même groupe que les compteurs et les règles CSS mobile pouvaient écraser les espacements. Chaque bouton possède maintenant un groupe supérieur compact contenant l'icône en trait fin (26 px) et le nombre côte à côte, puis le mot « J'aime », « Commenter » ou « Partager » sur la ligne inférieure. Le chemin SVG de commentaire est explicitement non rempli, et le cœur n'est rempli qu'en état aimé. Ligne de séparation dorée et zones tactiles de 68 px minimum conservées.
+
+Modification uniquement de l'affichage DOM des boutons et de leurs règles CSS; aucune action, transaction Firestore, compteur existant, clé localStorage, URL WhatsApp ou partage n'est changé. Pages ciblées : Guides, Photos, Accueil/Annonces. Header, navigation basse, espace client et autres pages inchangés. Cache CSS v53. Aucun secret ajouté.
