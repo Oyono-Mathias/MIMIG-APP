@@ -1,4 +1,4 @@
-import {addEngagementBar,directUrl} from "./engagement.js?v=55";
+import {addEngagementBar,directUrl} from "./engagement.js?v=56";
 const config={apiKey:"AIzaSyAYN8fUCcSHlr30KPWhSygg4k8qGHulk18",authDomain:"studio-7350049333-61c31.firebaseapp.com",projectId:"studio-7350049333-61c31",storageBucket:"studio-7350049333-61c31.firebasestorage.app",messagingSenderId:"401053589774",appId:"1:401053589774:web:72c079db32e61f2f76f75f"};
 const section=document.getElementById("home-announcements"),msg=document.getElementById("public-announcements-message"),list=document.getElementById("public-announcements-list");
 const node=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el};
