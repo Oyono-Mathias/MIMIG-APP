@@ -244,3 +244,11 @@ Décision appliquée : ajouter une image facultative à chaque guide, stockée s
 ## 21 décembre 2026 — Version 45 : guides présentés comme livres à commander
 
 Décision appliquée : la page publique Guides est noir et doré de haut en bas, avec cartes sombres à bordure dorée, couvertures entières, période, titre, résumé, prix facultatif et bouton de commande WhatsApp. Le lien secondaire est « Voir la présentation »; la présentation développée conserve couverture et bouton de commande après le texte. Le prix `price` est facultatif et enregistré comme nombre FCFA ou `null`; il est formaté en français avec séparateur des milliers dans la page publique et Mes guides. La commande utilise le numéro officiel +236 75 86 67 06 et un message dynamique contenant le titre du guide. Le guide existant « Vaincre la distraction » n'est pas modifié; son prix sera saisi par le client. Les autres pages, menu, footer, annonces, photos, règles Firestore, Cloudinary, Cloudflare, secrets et Flutter restent hors périmètre.
+
+## Version 51 — navigation basse et compteurs publics
+
+- Navigation mobile persistante partagée sur les huit pages publiques; l'espace client reste exclu. Le header utilise `position: sticky` plutôt que `fixed` pur afin de rester visible sans recouvrir le début du contenu ni casser le menu déroulant.
+- Les compteurs sont isolés dans `publicEngagement`, séparés des documents `guides`, `photos` et `announcements`. Cela évite de permettre aux visiteurs de modifier les titres, textes, catégories, dates, statuts ou médias.
+- Un document de compteur porte `likes`, `comments`, `shares`; une transaction Firestore ajoute ou retire une unité selon l'action. Les règles limitent une écriture publique à un seul compteur et un seul pas par opération.
+- Les liens partagés portent l'identifiant Firestore. Les visiteurs n'ont pas de compte; le contrôle anti-like repose donc sur localStorage et n'est pas inviolable contre un utilisateur qui efface ses données ou automatise des requêtes.
+- Les règles Firestore ne sont jamais publiées par le code GitHub : le propriétaire doit les coller dans Firebase Console et cliquer sur Publier.
