@@ -45,9 +45,10 @@ fs.mkdirSync(out, { recursive: true });
         const pwa = await page.evaluate(async () => {
           const manifestUrl = document.querySelector('link[rel="manifest"]').href;
           const manifest = await fetch(manifestUrl).then(response => response.json());
-          return {name:manifest.name,shortName:manifest.short_name,display:manifest.display,theme:manifest.theme_color,icons:manifest.icons};
+          const icons = await Promise.all(manifest.icons.map(async icon => ({sizes:icon.sizes,ok:(await fetch(new URL(icon.src,manifestUrl))).ok})));
+          return {name:manifest.name,shortName:manifest.short_name,display:manifest.display,theme:manifest.theme_color,icons};
         });
-        if (pwa.name !== "MIMIG" || pwa.shortName !== "MIMIG" || pwa.display !== "standalone" || pwa.theme !== "#090909" || !pwa.icons?.some(icon => icon.sizes === "192x192") || !pwa.icons?.some(icon => icon.sizes === "512x512")) throw new Error("Le manifest PWA ne contient pas la configuration Android attendue.");
+        if (pwa.name !== "MIMIG" || pwa.shortName !== "MIMIG" || pwa.display !== "standalone" || pwa.theme !== "#090909" || !pwa.icons?.some(icon => icon.sizes === "192x192") || !pwa.icons?.some(icon => icon.sizes === "512x512") || pwa.icons.some(icon => !icon.ok)) throw new Error("Le manifest PWA ne contient pas la configuration Android attendue.");
       }
 
       if (url.includes("espace-client")) {
