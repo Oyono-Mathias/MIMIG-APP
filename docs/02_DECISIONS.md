@@ -270,3 +270,8 @@ Décision appliquée : la page publique Guides est noir et doré de haut en bas,
 - Chaque clic possède un identifiant unique et un reçu immuable dans publicEngagementEvents; la transaction vérifie le reçu avant d'incrémenter/décrémenter le compteur. Cette approche protège contre les doublons lors des reprises.
 - Les règles Firestore doivent autoriser la lecture/création des reçus; le fichier complet est fourni dans docs/REGLES_FIRESTORE_ACTUELLES.txt et doit être publié manuellement par le propriétaire.
 - L'espace client et Firebase Auth sont exclus du service worker; les actions admin restent réseau uniquement.
+
+
+## 21 décembre 2026 — Listes administrateur avec copie locale (version 62)
+
+Décision appliquée : conserver dans IndexedDB une photographie locale de chacune des collections privées `guides`, `announcements` et `photos` après une lecture réseau réussie. En cas de perte de réseau, l'espace client affiche cette copie et les publications locales en attente. Les éléments en attente sont remplacés proprement à chaque rendu afin d'éviter les doublons. Au retour d'Internet, recharger automatiquement les trois listes et poursuivre la synchronisation. Les données et règles Firestore restent la source officielle; le cache local sert uniquement à l'affichage et ne déclenche aucune écriture/suppression. La première copie nécessite une ouverture en ligne de chaque liste sous v62.
