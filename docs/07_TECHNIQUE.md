@@ -604,3 +604,5 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - docs/REGLES_FIRESTORE_ACTUELLES.txt : règles complètes version 56, deux admins inchangés, lecture publique des compteurs, mise à jour +1/-1 d'un seul champ, création des reçus d'événements sans modification/suppression par visiteurs. Publication manuelle requise dans Firebase Console.
 - .github/workflows/publish-site.yml : vérification syntaxique des modules guides/photos/annonces/engagement/PWA/service worker et validation JSON du manifest, en plus des contrôles existants.
 - Les pages publiques chargent styles.css?v=56, script.js?v=56, pwa.js?v=56; pages dynamiques utilisent leurs modules versionnés v56. site/espace-client.html et ses styles/scripts ne sont pas modifiés.
+
+Complément icônes : le job deploy du workflow Pages installe ImageMagick, crée site/icons, génère icon-192.png, icon-512.png et icon-512-maskable.png depuis assets/logo-mimig-officiel.webp (zone de sécurité réduite à 80 % pour l'icône maskable), puis publie l'artefact site. Le manifest référence ces PNG et sw.js les précache. Le smoke test vérifie les URLs des icônes déclarées.
