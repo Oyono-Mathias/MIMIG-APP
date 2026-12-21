@@ -176,3 +176,14 @@ Ouvrir https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=61 après 
 6. Confirmer enfin que la photo publiée apparaît dans la galerie publique.
 
 Si le problème persiste, transmettre une capture de la carte d'attente et le message affiché, sans transmettre de mot de passe ni de secret. Vérifier le statut GitHub Actions avant de considérer v61 disponible.
+
+
+## Prochaine vérification — version 62
+
+1. Ouvrir l'espace client avec Internet et laisser charger successivement Guides, Annonces et Photos : cela crée les trois copies locales sur le téléphone.
+2. Couper Internet, fermer puis rouvrir l'espace client depuis le même navigateur/PWA déjà connecté.
+3. Vérifier que les trois listes montrent leurs contenus précédemment chargés et le message hors ligne.
+4. Vérifier qu'une photo, un guide ou une annonce locale en attente apparaît une seule fois avec « En attente de connexion »; si elle porte une erreur, vérifier le bouton « Réessayer ».
+5. Rétablir Internet et vérifier que les listes se mettent à jour sans doublons et que les éléments synchronisés quittent la file.
+
+Ne pas supprimer de données du navigateur ni vider le cache avant ce test. La copie initiale v62 doit avoir été créée une fois en ligne.
