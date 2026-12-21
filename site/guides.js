@@ -14,7 +14,7 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
  const fs=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
  const app=appSdk.initializeApp(firebaseConfig,"mimig-public-guides");let db;try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch{db=fs.getFirestore(app)}
  const q=fs.query(fs.collection(db,"guides"),fs.where("status","==","published"));
- let snap;try{snap=await fs.getDocs(q)}catch(networkError){snap=await fs.getDocsFromCache(q);if(!snap.docs.length)throw networkError}const guides=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
+ let snap;try{snap=await fs.getDocs(q)}catch(networkError){snap=await fs.getDocsFromCache(q);if(!snap.docs.length)throw networkError}message.classList.remove("mimig-loading");const guides=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
  list.replaceChildren();
  if(!guides.length){message.textContent="Aucun guide n'est publié pour le moment. Revenez bientôt.";return}
  message.remove();
@@ -34,4 +34,4 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
   article.append(details);article.append(addEngagementBar({type:"guide",id:g.id,title:g.title||"Guide de méditation",url:directUrl("guide",g.id)}));list.append(article);
  }
  focusDirectItem(new URLSearchParams(location.search).get("id"));
- }catch(e){console.error("Guides publics :",e);message.textContent="Les guides ne peuvent pas être chargés pour le moment. Vérifiez votre connexion Internet et revenez plus tard."}})();
+ }catch(e){message.classList.remove("mimig-loading");console.error("Guides publics :",e);message.textContent="Les guides ne peuvent pas être chargés pour le moment. Vérifiez votre connexion Internet et revenez plus tard."}})();
