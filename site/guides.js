@@ -12,9 +12,9 @@ function orderLink(title){const text="Bonjour, je veux commander le guide "+Stri
 (async()=>{try{
  const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
  const fs=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
- const app=appSdk.initializeApp(firebaseConfig,"mimig-public-guides");const db=fs.getFirestore(app);
+ const app=appSdk.initializeApp(firebaseConfig,"mimig-public-guides");let db;try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch{db=fs.getFirestore(app)}
  const q=fs.query(fs.collection(db,"guides"),fs.where("status","==","published"));
- const snap=await fs.getDocs(q);const guides=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
+ let snap;try{snap=await fs.getDocs(q)}catch(networkError){snap=await fs.getDocsFromCache(q);if(!snap.docs.length)throw networkError}const guides=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
  list.replaceChildren();
  if(!guides.length){message.textContent="Aucun guide n'est publié pour le moment. Revenez bientôt.";return}
  message.remove();
