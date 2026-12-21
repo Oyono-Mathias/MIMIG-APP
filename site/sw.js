@@ -48,6 +48,17 @@ self.addEventListener("fetch", event => {
   if (url.origin === self.location.origin && /\/espace-client\.html$/.test(url.pathname)) return;
   if (/firestore\.googleapis\.com|identitytoolkit\.googleapis\.com|securetoken\.googleapis\.com/.test(url.hostname)) return;
 
+  // Les modules Firebase nécessaires aux pages publiques sont conservés localement.
+  if (url.hostname === "www.gstatic.com" && url.pathname.includes("/firebasejs/")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = await cache.match(request);
+      const refresh = fetch(request).then(response => { if (response && response.ok) cache.put(request,response.clone()); return response; }).catch(() => null);
+      return cached || await refresh || new Response("", {status:504});
+    })());
+    return;
+  }
+
   if (url.origin === self.location.origin) {
     if (request.mode === "navigate") {
       event.respondWith((async () => {
