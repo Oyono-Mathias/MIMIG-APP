@@ -1,6 +1,7 @@
 // RÈGLES COMPLÈTES À PUBLIER MANUELLEMENT PAR LE PROPRIÉTAIRE
-// Version 51 : conserve les deux administrateurs et ajoute les compteurs publics.
-// Ne sont actives qu'après collage et publication dans Firebase Console.
+// Version 56 : conserve les deux administrateurs, les contenus publics et les compteurs.
+// Ajoute des reçus d'événements idempotents pour synchroniser les clics conservés hors ligne.
+// Ces règles ne deviennent actives qu'après collage et publication dans Firebase Console.
 
 rules_version = '2';
 service cloud.firestore {
@@ -62,6 +63,20 @@ service cloud.firestore {
         );
     }
 
+    function validEngagementEvent() {
+      return request.resource.data.keys().hasAll(['counterId', 'kind', 'delta'])
+        && request.resource.data.keys().hasOnly(['counterId', 'kind', 'delta'])
+        && request.resource.data.counterId is string
+        && request.resource.data.kind in ['likes', 'comments', 'shares']
+        && request.resource.data.delta is int
+        && (
+          (request.resource.data.kind == 'likes'
+            && request.resource.data.delta in [-1, 1])
+          || (request.resource.data.kind in ['comments', 'shares']
+            && request.resource.data.delta == 1)
+        );
+    }
+
     match /guides/{guideId} {
       allow get, list: if isAdmin()
         || resource.data.status == 'published';
@@ -80,13 +95,21 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Compteurs publics : lecture pour tous, écritures limitées à un seul clic.
-    // Les visiteurs ne peuvent modifier aucun contenu Guides/Annonces/Photos.
+    // Compteurs publics : lecture pour tous, une seule unité par opération.
     match /publicEngagement/{entryId} {
       allow get, list: if true;
       allow create: if isAdmin() || validPublicEngagementCreate();
       allow update: if isAdmin() || validPublicEngagementUpdate();
       allow delete: if isAdmin();
+    }
+
+    // Reçus immuables : empêchent qu'une action en attente soit comptée deux fois.
+    // Le client écrit le reçu et le compteur dans la même transaction.
+    match /publicEngagementEvents/{eventId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if validEngagementEvent();
+      allow update, delete: if false;
     }
 
     match /{document=**} {
