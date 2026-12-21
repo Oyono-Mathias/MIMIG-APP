@@ -33,9 +33,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
           mkdir -p site/icons
-          convert site/assets/logo-mimig-officiel.webp -resize 192x192 -background "#090909" -gravity center -extent 192x192 site/icons/icon-192.png
-          convert site/assets/logo-mimig-officiel.webp -resize 512x512 -background "#090909" -gravity center -extent 512x512 site/icons/icon-512.png
-          convert site/assets/logo-mimig-officiel.webp -resize 80%x80% -background "#090909" -gravity center -extent 512x512 site/icons/icon-512-maskable.png
+          # Les versions standard gardent une marge noire de 8 % autour du logo.
+          convert site/assets/logo-mimig-officiel.webp -auto-orient -thumbnail 84%x84% -background "#090909" -gravity center -extent 192x192 PNG32:site/icons/icon-192.png
+          convert site/assets/logo-mimig-officiel.webp -auto-orient -thumbnail 84%x84% -background "#090909" -gravity center -extent 512x512 PNG32:site/icons/icon-512.png
+          # Zone de sécurité maskable : le dessin entier reste dans les 80 % centraux.
+          convert site/assets/logo-mimig-officiel.webp -auto-orient -thumbnail 80%x80% -background "#090909" -gravity center -extent 512x512 PNG32:site/icons/icon-512-maskable.png
       - name: Préparer le site
         uses: actions/upload-pages-artifact@v3
         with:
