@@ -303,3 +303,7 @@ Code enregistré sur `main` : `site/guides.html` et `site/guides.js` pour la ref
 ## Version 48 — correctifs ciblés Guides (21 décembre 2026)
 
 Deux fichiers du site ont été modifiés : `site/guides.html` et `site/guides.js`. Le conteneur d'état/compteur vide est supprimé après chargement réussi; le style CSS partagé qui lui donnait un fond blanc est neutralisé uniquement dans `.guides-page`. Dans le panneau de présentation, suppression de la seconde image de couverture; texte gris clair aligné à gauche et mieux espacé; bouton de commande conservé après le texte; le libellé du résumé interactif devient « Fermer la présentation » à l'ouverture et revient à « Voir la présentation » à la fermeture. Les caches de la page Guides sont passés à v48. Les autres pages publiques et l'espace client ne sont pas modifiés. Vérification visuelle Android à effectuer après publication.
+
+## Galerie Photos publique — version 50 préparée (21 décembre 2026)
+
+Le code de la refonte noir et or est enregistré dans `site/photos.html` et `site/photos.js`. Le compteur dynamique existant reste calculé après lecture des photos publiées. La visionneuse plein écran utilise l'image existante sans recadrage. Le propriétaire doit encore confirmer le rendu réel sur Android après publication; ne pas confondre commit GitHub et validation visuelle sur téléphone.
