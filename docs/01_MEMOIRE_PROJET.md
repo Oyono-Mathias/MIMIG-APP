@@ -283,3 +283,10 @@ La page Guides ne conserve plus le conteneur du compteur/état lorsqu'il a charg
 Les boutons J'aime, Commenter et Partager des cartes publiques Guides, Photos et Annonces adoptent une présentation sans cadre individuel : une seule séparation dorée, trois colonnes de même largeur, icônes SVG en trait fin et libellés compacts sous les icônes. Le bouton J'aime devient doré et son cœur se remplit lorsque l'appareil a liké. Les zones tactiles restent hautes et larges pour Android.
 
 Cette version est strictement visuelle : les compteurs Firestore (likes, comments, shares), l'écoute en temps réel, le like réversible mémorisé dans localStorage, l'ouverture WhatsApp +23675866706 et le partage natif/copie ne sont pas modifiés. Aucun compteur ni document Firestore n'est réinitialisé ou migré. Header, navigation basse, espace client et autres pages sont conservés.
+
+
+## 21 décembre 2026 — Version 53 : alignement icône, compteur et libellé
+
+Correction de présentation des actions J'aime, Commenter et Partager sur les cartes publiques Guides, Photos et Annonces. Chaque bouton présente maintenant une ligne compacte icône + nombre, puis le libellé juste en dessous. Les SVG sont explicitement tracés sans remplissage (sauf le cœur lorsqu'un like est actif), avec une taille de 26 px. La bulle de commentaire est une vraie icône SVG en trait, sans emoji ni remplissage. La séparation dorée et les grandes zones tactiles Android sont conservées.
+
+Aucune logique de comptage ou d'action n'est changée : compteurs Firestore existants, écoute temps réel, like réversible/localStorage, WhatsApp +23675866706 et partage natif/copie sont conservés. Aucun document ou nombre Firestore n'a été modifié. Header, navigation basse, espace client et autres pages préservés.
