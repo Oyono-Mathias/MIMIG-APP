@@ -28,6 +28,14 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Générer les icônes PWA Android depuis le logo MIMIG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p site/icons
+          convert site/assets/logo-mimig-officiel.webp -resize 192x192 -background "#090909" -gravity center -extent 192x192 site/icons/icon-192.png
+          convert site/assets/logo-mimig-officiel.webp -resize 512x512 -background "#090909" -gravity center -extent 512x512 site/icons/icon-512.png
+          convert site/assets/logo-mimig-officiel.webp -resize 80%x80% -background "#090909" -gravity center -extent 512x512 site/icons/icon-512-maskable.png
       - name: Préparer le site
         uses: actions/upload-pages-artifact@v3
         with:
