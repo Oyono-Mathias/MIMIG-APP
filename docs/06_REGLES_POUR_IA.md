@@ -161,3 +161,11 @@ La page publique Guides utilise un fond noir intégral et des cartes noir charbo
 ## Règle version 48 — panneau de présentation publique Guides
 
 Dans `site/guides.js`, après chargement réussi d'au moins un guide, retirer du DOM `#public-guides-message` plutôt que de conserver un élément vide. Si aucun guide ou si erreur de chargement, conserver le message utile. Le style local de `site/guides.html` doit empêcher l'ancien style partagé blanc de transformer le message d'état en barre blanche. Dans la présentation développée, ne jamais réafficher la couverture : elle est déjà présente entière dans la carte. Le texte est aligné à gauche, gris clair, avec interligne confortable et espace entre paragraphes. Conserver le bouton Commander en fin de texte. Le libellé du summary est « Voir la présentation » fermé et « Fermer la présentation » ouvert. Toute correction reste limitée à la page Guides et à ses docs sauf demande explicite.
+
+## Précautions version 51 — compteurs publics
+
+- Ne jamais autoriser les visiteurs à écrire directement dans `guides`, `photos` ou `announcements`; leurs contenus restent administrateur uniquement.
+- Les compteurs anonymes résident exclusivement dans `publicEngagement`. Les règles doivent vérifier les champs autorisés et un changement d'une unité; conserver les deux comptes admin.
+- Les règles dans `docs/REGLES_FIRESTORE_ACTUELLES.txt` sont proposées pour publication manuelle; ne jamais dire qu'elles sont actives sans preuve dans Firebase Console.
+- `localStorage` est une limitation pratique des likes répétés sur le même navigateur, pas une identité vérifiée ni une protection anti-fraude inviolable.
+- Préserver `site/espace-client.html`, ses formulaires et le menu/pied de page existants lors de toute amélioration de la navigation publique.
