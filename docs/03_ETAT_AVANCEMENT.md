@@ -348,3 +348,5 @@ Fonctions codées : installation autonome Android; bannière d'installation disc
 IMPORTANT — ACTION PROPRIÉTAIRE REQUISE : le fichier docs/REGLES_FIRESTORE_ACTUELLES.txt a été mis à jour avec le jeu complet de règles v56. Il faut le coller intégralement dans Firebase Console > Firestore Database > Règles, puis cliquer Publier. Sans cela, les actions conservées localement ne pourront pas se synchroniser dans la collection publicEngagementEvents. Les anciennes règles actuellement publiées ne sont pas modifiées automatiquement par GitHub.
 
 Non encore confirmé : réussite du workflow, publication Pages, installation Chrome Android, fonctionnement avion/hors ligne et reprise des compteurs après reconnexion. Ne pas annoncer ces tests comme réussis avant vérification.
+
+Complément icônes : le workflow Pages installe ImageMagick et génère les trois PNG Android (192, 512 et maskable 512) depuis le logo officiel avant de publier le dossier site. Le test navigateur vérifie aussi que les icônes déclarées dans le manifest répondent correctement.
