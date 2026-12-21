@@ -1,3 +1,18 @@
+## 21 décembre 2026 — Test de la publication hors ligne version 59
+
+Après réussite du workflow GitHub Pages et vérification du déploiement du Worker mimig-photo-signature, ouvrir :
+https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=59
+
+Sur le téléphone Android :
+1. Avec Internet, ouvrir l'espace client, se connecter avec l'un des deux comptes autorisés, attendre l'affichage des trois listes, puis fermer complètement le navigateur ou l'application.
+2. Activer le mode avion et rouvrir le même lien. Vérifier que le tableau de bord admin s'ouvre sans redemander le mot de passe.
+3. Créer et publier un guide sans couverture, puis un guide avec couverture; créer une annonce avec ses dates; choisir une photo et publier. Chaque élément doit apparaître avec « En attente de connexion ».
+4. Fermer complètement puis rouvrir l'espace client en mode avion : les textes, images et badges doivent toujours être présents. Vérifier qu'une publication en attente peut être annulée.
+5. Désactiver le mode avion. Vérifier les états « Publication en cours… », puis disparition du badge après succès. Vérifier sur les pages publiques que le guide, l'annonce (dans sa période) et la photo apparaissent une seule fois.
+6. En cas d'échec, lire le message français dans la carte en attente; l'élément doit rester sur le téléphone pour réessai.
+
+La première connexion sur un téléphone neuf doit toujours être effectuée avec Internet. Modifier/supprimer un contenu déjà en ligne reste en ligne uniquement.
+
 # 04 — PROCHAINE ÉTAPE UNIQUE
 
 ## État actuel : les trois modules sont validés
