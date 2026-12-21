@@ -1,4 +1,4 @@
-## 21 décembre 2026 — Test de la publication hors ligne version 59
+## 21 décembre 2026 — Test de la publication hors ligne version 60
 
 Après réussite du workflow GitHub Pages et vérification du déploiement du Worker mimig-photo-signature, ouvrir :
 https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=59
