@@ -186,3 +186,8 @@ Ne jamais modifier la logique des compteurs ou données pour une demande puremen
 - Ne jamais revenir à runTransaction directement au clic hors ligne. Les clics sont mis dans la file locale mimig-pending-engagement-event-*; chaque événement possède un ID stable, puis une transaction vérifie le reçu publicEngagementEvents/{id} avant de changer le compteur. Ne supprimer un événement local qu'après transaction réussie.
 - Like reste optimiste et conserve la clé localStorage mimig-liked-{type}-{id}. Commenter/Partager sont aussi mis en file.
 - Les règles de la collection publicEngagementEvents sont dans docs/REGLES_FIRESTORE_ACTUELLES.txt. Toute modification de ces règles doit conserver les deux administrateurs et les restrictions des collections Guides, Annonces, Photos. Les règles ne sont pas déployées par GitHub; le propriétaire doit les publier dans Firebase Console.
+
+
+## Règle ajoutée — diagnostic Auth v57
+
+Ne pas interpréter `auth/invalid-credential` comme une preuve de mot de passe faux : selon les réglages Firebase, ce code peut masquer un compte introuvable. Conserver le message combiné et vérifier Firebase Authentication côté propriétaire. Ne jamais demander ni afficher le mot de passe. Le parcours admin ne doit pas activer la connexion anonyme; les compteurs publics utilisent leur propre application Firebase séparée.
