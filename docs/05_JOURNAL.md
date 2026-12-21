@@ -460,3 +460,5 @@ pwa.js enregistre le service worker, affiche le bouton d'installation sur évén
 Les actions Like, Commenter et Partager sont maintenant placées dans une file locale par événement. Une transaction Firestore utilise un reçu immuable par identifiant dans publicEngagementEvents pour garantir l'idempotence après une reprise ou un rechargement. Les compteurs existants ne sont pas modifiés par le déploiement. Le fichier complet de règles Firestore est mis à jour pour autoriser ces reçus sans changer les deux administrateurs; publication manuelle Firebase requise.
 
 Workflow enrichi avec contrôles de syntaxe JS des modules PWA et validation JSON du manifest. Les tests Android hors ligne et le statut final du workflow restent à effectuer.
+
+Le workflow Pages génère maintenant les icônes PNG 192×192, 512×512 et maskable 512×512 à partir du logo WebP officiel, avant le déploiement. Le test de publication contrôle la présence du manifest et l'accès aux fichiers icônes.
