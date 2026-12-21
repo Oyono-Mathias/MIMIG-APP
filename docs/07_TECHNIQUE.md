@@ -606,3 +606,12 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - Les pages publiques chargent styles.css?v=56, script.js?v=56, pwa.js?v=56; pages dynamiques utilisent leurs modules versionnés v56. site/espace-client.html et ses styles/scripts ne sont pas modifiés.
 
 Complément icônes : le job deploy du workflow Pages installe ImageMagick, crée site/icons, génère icon-192.png, icon-512.png et icon-512-maskable.png depuis assets/logo-mimig-officiel.webp (zone de sécurité réduite à 80 % pour l'icône maskable), puis publie l'artefact site. Le manifest référence ces PNG et sw.js les précache. Le smoke test vérifie les URLs des icônes déclarées.
+
+
+## Connexion admin — version 57
+
+- `site/client.js` : ADMIN_EMAILS est exactement `["oyonomathias@gmail.com","mimigmission@gmail.com"]`; `isAdminEmail` normalise trim + minuscules. Le formulaire applique maintenant trim + minuscules à l'e-mail avant signInWithEmailAndPassword; il transmet `password.value` inchangé. Le test admin est effectué après la réussite Firebase Auth. Codes Auth traduits : wrong-password, user-not-found, invalid-email, invalid-credential, invalid-login-credentials, user-disabled, too-many-requests, network-request-failed, timeout, unauthorized-domain et operation-not-allowed. Les deux codes invalid-credential restent combinés car ils sont ambigus.
+- `site/engagement.js` initialise une application Firebase nommée `mimig-public-engagement` et importe Firestore seulement; aucun Firebase Auth ni signInAnonymously. Il ne peut donc pas déconnecter la session admin.
+- `worker/mimig-photo-signature.js` et le Worker déployé `mimig-photo-signature` contiennent tous deux les deux adresses dans ADMIN_EMAILS.
+- `docs/REGLES_FIRESTORE_ACTUELLES.txt` conserve les deux adresses dans isAdmin; aucune règle n'a été modifiée pour v57.
+- `site/espace-client.html` charge client.css et client.js avec cache-buster v57.
