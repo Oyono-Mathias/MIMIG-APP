@@ -1,3 +1,13 @@
+## Publication hors ligne de l'espace client — version 59 (21 décembre 2026)
+
+Les créations de nouveaux guides, annonces et photos peuvent être préparées hors connexion après une première connexion admin réussie sur le téléphone. L'authentification Firebase locale existante est conservée; la première connexion exige Internet. La page, le CSS et le JavaScript de l'espace client sont ajoutés au cache du service worker pour réouverture hors ligne.
+
+Les nouvelles créations (brouillon ou publication) sont d'abord enregistrées dans IndexedDB sous une clé UUID, avec les champs et le Blob de l'image. À la reconnexion, la file se synchronise automatiquement : photo/couverture vers Cloudinary par le Worker signé, puis document Firestore avec le même UUID comme ID. L'upload Cloudinary des fichiers en attente utilise un public_id stable et overwrite pour permettre une reprise sans créer plusieurs fichiers; le document Firestore utilise setDoc sur un ID déterministe, ce qui rend la répétition idempotente. L'entrée locale n'est effacée qu'après succès Firestore.
+
+Les listes privées affichent « En attente de connexion », puis « Publication en cours… ». En cas d'échec, un message en français est conservé avec l'entrée locale pour réessai. Une publication qui n'a pas commencé son envoi peut être annulée. Les modifications et suppressions de contenus déjà en ligne restent en ligne uniquement. Les deux administrateurs sont conservés dans client.js, Worker et règles Firestore. Aucun changement des règles Firestore n'est requis.
+
+Fichiers : site/client.js, site/client.css, site/espace-client.html, site/sw.js, worker/mimig-photo-signature.js. Déploiement du Worker à confirmer dans Cloudflare Workers Builds; tests réels Android à effectuer par le propriétaire. Les contenus déjà publiés, pages publiques et compteurs sociaux ne sont pas modifiés.
+
 ## ÉTAT CONFIRMÉ — 20 décembre 2026 : trois modules validés sur Android
 
 Le propriétaire confirme que les tests fonctionnels réels sont terminés et réussis :
