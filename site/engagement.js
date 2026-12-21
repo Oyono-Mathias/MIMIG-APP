@@ -7,6 +7,7 @@ let db;
 try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
 catch(error){console.warn("Cache Firestore persistant indisponible, mode standard utilisé.",error);db=getFirestore(app)}
 
+const zero=()=>({likes:0,comments:0,shares:0});
 const QUEUE_PREFIX="mimig-pending-engagement-event-";
 let memoryQueue=[];
 function readQueue(){
@@ -81,7 +82,8 @@ async function flushQueue(){
   
  }
 }
-window.addEventListener("online",flushQueue);\nwindow.addEventListener("focus",flushQueue);\ndocument.addEventListener("visibilitychange",()=>{if(!document.hidden)flushQueue()});
+window.addEventListener("online",flushQueue);
+window.addEventListener("focus",flushQueue);\ndocument.addEventListener("visibilitychange",()=>{if(!document.hidden)flushQueue()});
 window.addEventListener("mimig-engagement-queue",()=>{});
 window.addEventListener("storage",event=>{if(event.key?.startsWith(QUEUE_PREFIX))window.dispatchEvent(new CustomEvent("mimig-engagement-queue"))});
 setTimeout(flushQueue,1200);
