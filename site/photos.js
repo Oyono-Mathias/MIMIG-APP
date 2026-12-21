@@ -1,4 +1,4 @@
-import {addEngagementBar,directUrl,focusDirectItem} from "./engagement.js";
+import {addEngagementBar,directUrl,focusDirectItem} from "./engagement.js?v=55";
 const firebaseConfig={apiKey:"AIzaSyAYN8fUCcSHlr30KPWhSygg4k8qGHulk18",authDomain:"studio-7350049333-61c31.firebaseapp.com",projectId:"studio-7350049333-61c31",storageBucket:"studio-7350049333-61c31.firebasestorage.app",messagingSenderId:"401053589774",appId:"1:401053589774:web:72c079db32e61f2f76f75f"};
 const list=document.getElementById("public-photos-list"),message=document.getElementById("public-photos-message");
 const lightbox=document.getElementById("photo-lightbox"),lightboxImage=lightbox.querySelector(".photo-lightbox-image"),lightboxTitle=lightbox.querySelector(".photo-lightbox-title"),closeLightbox=lightbox.querySelector(".photo-lightbox-close");
