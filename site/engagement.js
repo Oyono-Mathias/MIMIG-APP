@@ -22,6 +22,13 @@ function readQueue(){
  for(const item of memoryQueue)if(!found.some(entry=>entry.id===item.id))found.push(item);
  return found;
 }
+function notify(message){
+ const toast=document.getElementById("toast");
+ if(toast){toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)}
+}
+function eventId(){
+ return globalThis.crypto?.randomUUID?.()||("mimig-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+}
 function enqueue(counterId,kind,delta){
  const item={id:eventId(),counterId,kind,delta};
  try{localStorage.setItem(QUEUE_PREFIX+item.id,JSON.stringify(item))}
@@ -32,20 +39,6 @@ function enqueue(counterId,kind,delta){
 function removeQueuedEvent(id){
  try{localStorage.removeItem(QUEUE_PREFIX+id)}catch{}
  memoryQueue=memoryQueue.filter(item=>item.id!==id);
-}
-function notify(message){
- const toast=document.getElementById("toast");
- if(toast){toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)}
-}
-function eventId(){
- return globalThis.crypto?.randomUUID?.()||("mimig-"+Date.now()+"-"+Math.random().toString(36).slice(2));
-}
-function enqueue(counterId,kind,delta){
- const queue=readQueue();
- queue.push({id:eventId(),counterId,kind,delta});
- writeQueue(queue);
- window.dispatchEvent(new CustomEvent("mimig-engagement-queue"));
- flushQueue();
 }
 async function commitEvent(item){
  await runTransaction(db,async tx=>{
@@ -85,7 +78,7 @@ async function flushQueue(){
   }
  }finally{
   flushing=false;
-  if(navigator.onLine&&readQueue().length)setTimeout(flushQueue,8000);
+  
  }
 }
 window.addEventListener("online",flushQueue);\nwindow.addEventListener("focus",flushQueue);\ndocument.addEventListener("visibilitychange",()=>{if(!document.hidden)flushQueue()});
