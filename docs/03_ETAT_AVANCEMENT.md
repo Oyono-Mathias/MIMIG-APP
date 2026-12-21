@@ -374,3 +374,13 @@ Complément icônes : le workflow Pages installe ImageMagick et génère les tro
 - Les images sont redimensionnées en conservant leurs proportions, puis centrées sur un carré noir (#090909). Les icônes standard gardent une marge de 8 % autour du dessin; l'icône maskable limite le dessin aux 80 % centraux afin de respecter la zone de sécurité Android. Aucun recadrage ni étirement n'est appliqué.
 - `site/manifest.webmanifest` pointe vers les trois PNG versionnés avec `?v=58`. Les huit pages publiques utilisent désormais `icons/icon-192.png?v=58` comme favicon. L'espace client est volontairement exclu.
 - Aucun changement aux pages, aux contenus, aux compteurs, aux règles Firestore, au logo du header ou au code de fonctionnement hors ligne. Les PNG sont produits dans l'artefact Pages par GitHub Actions; ils ne sont pas ajoutés comme binaires au dépôt source.
+
+
+## Version 61 — diagnostic et correction du blocage Photos admin
+
+- Cause dans le code : le formulaire de nouvelle photo attendait loadPhotos() après avoir déjà placé la photo dans IndexedDB. loadPhotos() attend une lecture Firestore réseau sans délai. Une lecture bloquée pouvait donc laisser l'écran « Envoi de la photo en cours… » affiché, même si le fichier était déjà conservé localement.
+- Autre risque confirmé : les requêtes de signature Worker, upload Cloudinary et écritures Firestore ne disposaient pas de délai maximal.
+- Correction appliquée dans site/client.js : fin immédiate du loader après sauvegarde locale; synchronisation en arrière-plan; délais 25 s (préparation image), 20 s (jeton/Worker), 90 s (Cloudinary), 30 s (Firestore); bouton Réessayer sur les publications en attente; formulaire/fichier préservés en cas d'échec d'une modification existante; pas de suppression d'un upload lorsque le résultat Firestore est incertain.
+- site/client.css ajoute le style tactile du bouton Réessayer. site/espace-client.html charge client.css?v=61 et client.js?v=61.
+- Aucun changement des photos publiées, données, compteurs, règles Firestore, Worker, secrets, pages publiques ou PWA.
+- À vérifier : GitHub Actions/Pages, puis test Android avec réseau stable, test hors ligne (badge d'attente), puis reprise après reconnexion. Le comportement en production n'est pas déclaré validé avant ces tests.
