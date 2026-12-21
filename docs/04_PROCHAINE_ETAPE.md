@@ -111,3 +111,13 @@ Après réussite du workflow GitHub Pages, tester `https://oyono-mathias.github.
 ## Test Android — Guides version 48
 
 Ouvrir `https://oyono-mathias.github.io/MIMIG-APP/guides.html?v=48` après la réussite de GitHub Pages. Vérifier qu'après chargement aucune barre blanche vide n'apparaît au-dessus des cartes; que la carte du guide reste inchangée (couverture entière, période, titre, résumé, prix, bouton Commander); ouvrir « Voir la présentation » et confirmer qu'aucune seconde couverture ne se répète, que le texte est aligné à gauche en gris clair et suffisamment espacé, que le bouton Commander est en bas, et que le libellé devient « Fermer la présentation », puis revient à « Voir la présentation » à la fermeture. Vérifier les autres pages publiques pour confirmer qu'aucune barre blanche vide similaire n'est présente. Aucun changement de données requis.
+
+## Prochaine étape après la version 51
+
+1. Ouvrir Firebase Console > projet `studio-7350049333-61c31` > Firestore Database > onglet **Règles**.
+2. Remplacer tout le contenu par le texte complet de `docs/REGLES_FIRESTORE_ACTUELLES.txt`.
+3. Vérifier que les deux adresses administrateur sont toujours présentes, puis cliquer sur **Publier**.
+4. Tester sur Android les boutons Like, Commenter et Partager pour un guide, une photo et une annonce; confirmer que les nombres se synchronisent sur un autre navigateur/appareil.
+5. Tester les liens partagés directs. Le client doit confirmer le rendu réel et les opérations Firebase avant de considérer la version validée.
+
+Ne pas modifier les règles dans le code de l'espace client; ne pas supprimer les autorisations existantes des deux administrateurs.
