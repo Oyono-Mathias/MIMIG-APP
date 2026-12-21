@@ -6,8 +6,8 @@ const isAnnouncementActive=(a,now)=>{const start=a.startAt?.toDate?.(),end=a.end
 (async()=>{
  try{
   const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),fs=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
-  const db=fs.getFirestore(appSdk.initializeApp(config,"mimig-public-announcements"));
-  const q=fs.query(fs.collection(db,"announcements"),fs.where("status","==","published")),snap=await fs.getDocs(q),now=new Date();
+  const app=appSdk.initializeApp(config,"mimig-public-announcements");let db;try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch{db=fs.getFirestore(app)}
+  const q=fs.query(fs.collection(db,"announcements"),fs.where("status","==","published"));let snap;try{snap=await fs.getDocs(q)}catch(networkError){snap=await fs.getDocsFromCache(q);if(!snap.docs.length)throw networkError}const now=new Date();
   const targetId=new URLSearchParams(location.search).get("announcement");
   const active=snap.docs.filter(doc=>isAnnouncementActive(doc.data(),now)||doc.id===targetId);list.replaceChildren();
   if(!active.length){section.hidden=true;return}
