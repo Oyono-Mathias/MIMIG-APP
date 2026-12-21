@@ -332,3 +332,9 @@ Changements limités à site/engagement.js, site/styles.css, aux références CS
 ## Version 54 — galerie Photos (21 décembre 2026)
 
 Le style des cartes de la galerie Photos a été ajusté pour reprendre la présentation de la maquette Facebook fournie : carte noire bordée d'or, coins arrondis, image entière, catégorie et titre centrés, puis barre d'interactions intégrée sous une ligne dorée. Les boutons J'aime, Commenter et Partager sont plus grands et gardent leurs compteurs. Le JavaScript d'interaction n'a pas été modifié. Modification limitée à `site/photos.html`; caches `styles.css?v=54` et `photos.js?v=54`. Publication GitHub Pages et test réel Android restent à vérifier après le commit.
+
+## Version 55 — boutons sociaux compacts (21 décembre 2026)
+
+Les trois actions sur Guides, Photos et Annonces tiennent désormais sur une seule ligne : SVG + compteur côte à côte, sans libellé sous l'icône. L'état Like actif est doré et rempli; les icônes Commenter et Partager sont en trait fin. La flèche Partager est courbée vers la droite, sans cadre. La bordure supérieure dorée reste présente et les boutons conservent une hauteur tactile d'environ 58–64 px selon la largeur du téléphone.
+
+Fichiers : site/engagement.js, site/styles.css, site/guides.html, site/index.html, site/photos.html, site/guides.js, site/photos.js, site/announcements.js. Les imports du module sont cache-bustés en v55. Les gestionnaires, compteurs Firestore, transactions, écoute temps réel, localStorage, WhatsApp et partage restent inchangés. Aucun compteur ou document Firestore n'a été modifié. Test Android réel et état final GitHub Actions restent à vérifier.
