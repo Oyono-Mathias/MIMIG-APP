@@ -650,3 +650,14 @@ Complément icônes : le job deploy du workflow Pages installe ImageMagick, cré
 - Les images sont redimensionnées en conservant leurs proportions, puis centrées sur un carré noir (#090909). Les icônes standard gardent une marge de 8 % autour du dessin; l'icône maskable limite le dessin aux 80 % centraux afin de respecter la zone de sécurité Android. Aucun recadrage ni étirement n'est appliqué.
 - `site/manifest.webmanifest` pointe vers les trois PNG versionnés avec `?v=58`. Les huit pages publiques utilisent désormais `icons/icon-192.png?v=58` comme favicon. L'espace client est volontairement exclu.
 - Aucun changement aux pages, aux contenus, aux compteurs, aux règles Firestore, au logo du header ou au code de fonctionnement hors ligne. Les PNG sont produits dans l'artefact Pages par GitHub Actions; ils ne sont pas ajoutés comme binaires au dépôt source.
+
+
+## Version 61 — garde-fous d'envoi des photos dans l'espace client
+
+- site/client.js : utilitaires withPhotoTimeout() et photoFetchJson() limitent les opérations asynchrones photo. Préparation image 25 000 ms; récupération du Firebase ID token 20 000 ms; Worker de signature 20 000 ms; upload Cloudinary 90 000 ms; écriture Firestore 30 000 ms.
+- Création photo : queuePublication("photos",...) sauvegarde le Blob et les champs dans IndexedDB. Le formulaire est réinitialisé après cette sauvegarde locale; le loader se ferme sans await loadPhotos(). La synchronisation continue en tâche de fond.
+- File en attente : renderPending() présente un bouton « Réessayer » si error existe; l'action remet l'entrée à l'état pending sans supprimer son Blob ni son payload, puis relance syncPendingPublications() si Internet est disponible.
+- Upload d'une photo existante : uploadPhotoToCloudinary(selectedPhotoFile,id) réutilise l'ID Firestore comme clé stable pour la signature/public_id. Les erreurs gardent le formulaire et le fichier sélectionné.
+- Écriture Firestore incertaine : le nouveau média n'est pas détruit dans le catch, car la requête peut avoir été acceptée malgré un délai dépassé. La suppression de l'ancien Cloudinary public_id après succès est lancée sans bloquer le loader.
+- site/client.css : style tactile doré du bouton Réessayer. site/espace-client.html : client.css?v=61, client.js?v=61.
+- Aucune modification des règles Firestore, du Worker, de l'espace public, des contenus existants, des compteurs, du service worker ou des ressources PWA. Tests Android réels encore requis.
