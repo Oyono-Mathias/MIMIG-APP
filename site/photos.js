@@ -15,10 +15,10 @@ const node=(tag,className,text)=>{const el=document.createElement(tag);if(classN
   const db=fs.getFirestore(appSdk.initializeApp(firebaseConfig,"mimig-public-photos"));
   const q=fs.query(fs.collection(db,"photos"),fs.where("status","==","published"));
   const snap=await fs.getDocs(q);list.replaceChildren();
-  const photos=snap.docs.map(doc=>doc.data()).filter(photo=>photo.imageUrl||photo.optimizedUrl);
+  const photos=snap.docs.map(doc=>({...doc.data(),id:doc.id})).filter(photo=>photo.imageUrl||photo.optimizedUrl);
   if(!photos.length){message.textContent="Aucune photo publiée pour le moment.";return}
   photos.sort((a,b)=>(b.publishedAt?.toMillis?.()||0)-(a.publishedAt?.toMillis?.()||0));
-  for(const photo of photos){photo.id=snap.docs.find(d=>d.data()===photo)?.id||photo.id;
+  for(const photo of photos){
    const card=node("article","public-photo-card");card.id="content-"+photo.id;card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Ouvrir la photo : "+(photo.title||"Photo MIMIG"));card.addEventListener("click",()=>openPhoto(photo));card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openPhoto(photo)}});
    const img=node("img","public-photo-image");img.src=photo.optimizedUrl||photo.imageUrl;img.alt=photo.title||"Photo MIMIG";img.loading="lazy";img.decoding="async";
    const body=node("div","public-photo-body");
