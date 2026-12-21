@@ -4,10 +4,37 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909"><title>Galerie photos | MIMIG</title>
 <meta name="description" content="Galerie des photos publiées par la Mission Internationale des Modèles d'Impact des Générations à Bangui.">
-<link rel="icon" href="assets/logo-mimig-officiel.webp"><link rel="stylesheet" href="styles.css?v=44">
-<script type="module" src="photos.js?v=20261220-1"></script>
+<link rel="icon" href="assets/logo-mimig-officiel.webp"><link rel="stylesheet" href="styles.css?v=50">
+<script type="module" src="photos.js?v=50"></script>
+<style>
+.photo-gallery-page{background:#090909!important;color:#f4f0e7!important}
+.photo-gallery-page #contenu{background:#090909}
+.photo-gallery-page .photo-page-hero{background:radial-gradient(ellipse at 50% 0,rgba(213,179,90,.13),transparent 62%),#090909;color:#f4f0e7;text-align:left;padding:48px 22px 22px;max-width:none}
+.photo-gallery-page .photo-page-hero>*{max-width:1080px;margin-left:auto;margin-right:auto}
+.photo-gallery-page .photo-page-hero .eyebrow{display:block;color:#d5b35a;font-size:.7rem;letter-spacing:.28em;font-weight:750}
+.photo-gallery-page .photo-page-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.15rem,8vw,3.4rem);font-weight:400;line-height:1.12;color:#f4f0e7;margin-top:10px;margin-bottom:8px}
+.photo-gallery-page #public-photos-message{color:#c9c6bf;font-size:.95rem;margin-top:0}
+.photo-gallery-page .public-photo-section{max-width:1120px;margin:0 auto;padding:14px 18px 64px;background:#090909}
+.photo-gallery-page .public-photo-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.photo-gallery-page .public-photo-card{display:block;overflow:hidden;background:#151515;border:1px solid rgba(213,179,90,.58);border-radius:25px;box-shadow:0 12px 32px rgba(0,0,0,.25);cursor:pointer;transition:border-color .18s,transform .18s}
+.photo-gallery-page .public-photo-card:focus-visible{outline:3px solid #f0d98d;outline-offset:4px}
+.photo-gallery-page .public-photo-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#101010;border-radius:22px 22px 0 0}
+.photo-gallery-page .public-photo-body{padding:17px 18px 20px}
+.photo-gallery-page .public-photo-category{display:block;color:#d5b35a;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:7px}
+.photo-gallery-page .public-photo-body h3{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;font-weight:400;line-height:1.25;color:#f4f0e7;margin:0}
+.photo-gallery-page .public-photo-body p{color:#c9c6bf;font-size:.96rem;line-height:1.65;margin:9px 0 0}
+.photo-gallery-page .photo-lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:54px 14px 20px;border:0;background:rgba(0,0,0,.97);color:#f4f0e7;overflow:hidden}
+.photo-gallery-page .photo-lightbox[open]{display:flex;align-items:center;justify-content:center}
+.photo-gallery-page .photo-lightbox::backdrop{background:#000}
+.photo-gallery-page .photo-lightbox-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border:1px solid #d5b35a;border-radius:50%;background:#171717;color:#f0d98d;font-size:2rem;line-height:1;cursor:pointer}
+.photo-gallery-page .photo-lightbox figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;margin:0}
+.photo-gallery-page .photo-lightbox-image{display:block;width:100%;height:auto;max-height:calc(100% - 58px);object-fit:contain}
+.photo-gallery-page .photo-lightbox-title{color:#f4f0e7;font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;text-align:center}
+@media(min-width:700px){.photo-gallery-page .photo-page-hero{padding:64px 32px 26px}.photo-gallery-page .public-photo-section{padding-left:28px;padding-right:28px}.photo-gallery-page .public-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(min-width:1020px){.photo-gallery-page .public-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
-<body>
+<body class="photo-gallery-page">
 <header class="site-header">
  <div class="header-inner">
   <a class="brand" href="index.html" aria-label="MIMIG, accueil">
@@ -25,8 +52,12 @@
  </div>
 </header>
 <main id="contenu">
-<section class="photo-page-hero"><span class="eyebrow">LA VIE DU MINISTÈRE</span><h1>Galerie <em>Photos</em></h1><p>Découvrez les moments de communion, de prière, de louange et de témoignage de la famille MIMIG.</p></section>
-<section class="public-photo-section" aria-labelledby="photo-gallery-title"><div class="home-section-head"><div><span class="eyebrow">NOS SOUVENIRS</span><h2 id="photo-gallery-title">Photos publiées</h2></div></div><p id="public-photos-message" role="status" aria-live="polite">Chargement des photos…</p><div id="public-photos-list" class="public-photo-grid"></div></section>
+<section class="photo-page-hero"><span class="eyebrow">NOS SOUVENIRS</span><h1>Photos publiées</h1><p id="public-photos-message" role="status" aria-live="polite">Chargement des photos…</p></section>
+<section class="public-photo-section" aria-label="Galerie de photos"><div id="public-photos-list" class="public-photo-grid"></div></section>
+<dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photo en grand">
+ <button class="photo-lightbox-close" type="button" aria-label="Fermer la photo">×</button>
+ <figure><img class="photo-lightbox-image" alt=""><figcaption class="photo-lightbox-title"></figcaption></figure>
+</dialog>
 </main>
 <footer class="site-footer mimig-unified-footer">
  <div class="footer-inner mimig-footer-inner">
@@ -46,5 +77,5 @@
  </div>
 </footer>
 <a class="whatsapp-float" href="https://wa.me/23675866706" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-<script src="script.js?v=44" defer></script>
+<script src="script.js?v=50" defer></script>
 </body></html>
