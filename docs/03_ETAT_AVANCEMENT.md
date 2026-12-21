@@ -384,3 +384,12 @@ Complément icônes : le workflow Pages installe ImageMagick et génère les tro
 - site/client.css ajoute le style tactile du bouton Réessayer. site/espace-client.html charge client.css?v=61 et client.js?v=61.
 - Aucun changement des photos publiées, données, compteurs, règles Firestore, Worker, secrets, pages publiques ou PWA.
 - À vérifier : GitHub Actions/Pages, puis test Android avec réseau stable, test hors ligne (badge d'attente), puis reprise après reconnexion. Le comportement en production n'est pas déclaré validé avant ces tests.
+
+
+## Version 62 — correction des listes hors ligne de l'espace client
+
+Diagnostic confirmé dans `site/client.js` : les trois fonctions de chargement faisaient `store.getDocs(...)` sur Firestore sans copie locale dédiée; leurs `catch` exécutaient `list.replaceChildren()`, ce qui effaçait la liste à la moindre erreur réseau. `renderPending()` ajoutait seulement les éléments de la file IndexedDB et ne pouvait pas restaurer les contenus déjà synchronisés. L'instance Firestore admin utilisait `getFirestore(app)` sans cache persistant configuré.
+
+Correction : IndexedDB `mimig-admin-publications-v1` passe en version 2 et reçoit le magasin `snapshots`; les documents et timestamps sont sauvegardés après chaque lecture en ligne réussie. Guides, Annonces et Photos relisent cette copie si le réseau échoue. La file des publications en attente est ensuite fusionnée à la liste, les cartes en attente précédentes sont retirées avant réaffichage, et le message vide n'est montré qu'après fusion. Une indication « Hors ligne : vous voyez les contenus gardés dans ce téléphone » apparaît quand `navigator.onLine` est faux. Si aucune copie n'a encore été créée, un message demande une première ouverture en ligne au lieu d'affirmer à tort que la liste est vide. L'événement `online` et le focus relancent les trois lectures ainsi que la synchronisation.
+
+Ressources privées versionnées v62; service worker mis à jour pour les mettre en cache. Aucun document ni compteur Firestore n'a été modifié par ce correctif. Aucune règle, aucun secret, aucun Worker, aucune page publique ni logique PWA visiteur n'a été touché. La validation finale sur un vrai téléphone reste à effectuer.
