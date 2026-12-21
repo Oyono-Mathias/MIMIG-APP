@@ -230,14 +230,14 @@ body.schedule-page{background:#080808!important;color:#fff;min-height:100vh}
 /* Version 51 — navigation fixe et interactions publiques Android-first */
 .site-header{position:sticky!important;top:0!important;z-index:100!important}
 html{scroll-padding-top:84px}
-body:not(.client-page){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body:has(.mimig-bottom-nav){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .mimig-bottom-nav{position:fixed;z-index:90;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;min-height:66px;padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:#080808;border-top:1px solid rgba(213,179,90,.72);box-shadow:0 -8px 24px rgba(0,0,0,.28)}
 .mimig-bottom-nav a{display:flex;min-width:0;min-height:52px;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#eee9dd;text-decoration:none;font-size:.67rem;font-weight:650;line-height:1.1;text-align:center;-webkit-tap-highlight-color:transparent}
 .mimig-bottom-nav a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mimig-bottom-nav a[aria-current=page]{color:#e7c56e}
 .mimig-bottom-nav a:focus-visible{outline:2px solid #e7c56e;outline-offset:-2px;border-radius:8px}
-.whatsapp-float{bottom:calc(82px + env(safe-area-inset-bottom))!important;z-index:95!important}
-.site-footer,.mimig-unified-footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+body:has(.mimig-bottom-nav) .whatsapp-float{bottom:calc(82px + env(safe-area-inset-bottom))!important;z-index:95!important}
+body:has(.mimig-bottom-nav) .site-footer,body:has(.mimig-bottom-nav) .mimig-unified-footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
 .mimig-engagement{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 2px;padding-top:13px;border-top:1px solid rgba(213,179,90,.25)}
 .mimig-engagement-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0;min-height:43px;padding:8px 6px;border:1px solid rgba(213,179,90,.35);border-radius:12px;background:#0d0d0d;color:#eee9dd;font:700 .88rem/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .mimig-engagement-icon{font-size:1.25rem;line-height:1;color:inherit}
@@ -245,5 +245,5 @@ body:not(.client-page){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .mimig-engagement-button.is-liked{color:#e7c56e;border-color:#d5b35a;background:#2b220e}
 .mimig-engagement-button:focus-visible{outline:2px solid #f0d98d;outline-offset:2px}
 .mimig-direct-highlight{outline:2px solid #d5b35a!important;outline-offset:5px!important;transition:outline-color .25s}
-@media(min-width:760px){.mimig-bottom-nav{left:50%;right:auto;bottom:14px;width:min(560px,calc(100% - 32px));transform:translateX(-50%);border:1px solid rgba(213,179,90,.6);border-radius:18px;padding:7px 10px;min-height:66px}.whatsapp-float{bottom:calc(94px + env(safe-area-inset-bottom))!important}}
+@media(min-width:760px){.mimig-bottom-nav{left:50%;right:auto;bottom:14px;width:min(560px,calc(100% - 32px));transform:translateX(-50%);border:1px solid rgba(213,179,90,.6);border-radius:18px;padding:7px 10px;min-height:66px}body:has(.mimig-bottom-nav) .whatsapp-float{bottom:calc(94px + env(safe-area-inset-bottom))!important}}
 @media(max-width:360px){.mimig-bottom-nav a{font-size:.61rem}.mimig-engagement{gap:5px}.mimig-engagement-button{font-size:.8rem;gap:4px;padding:7px 3px}}
