@@ -661,3 +661,13 @@ Complément icônes : le job deploy du workflow Pages installe ImageMagick, cré
 - Écriture Firestore incertaine : le nouveau média n'est pas détruit dans le catch, car la requête peut avoir été acceptée malgré un délai dépassé. La suppression de l'ancien Cloudinary public_id après succès est lancée sans bloquer le loader.
 - site/client.css : style tactile doré du bouton Réessayer. site/espace-client.html : client.css?v=61, client.js?v=61.
 - Aucune modification des règles Firestore, du Worker, de l'espace public, des contenus existants, des compteurs, du service worker ou des ressources PWA. Tests Android réels encore requis.
+
+
+## Version 62 — persistance des listes de l'espace client
+
+- Base IndexedDB existante `mimig-admin-publications-v1`, version de schéma portée à 2; magasins `publications` (file existante, inchangée) et `snapshots` (clé `type`).
+- `saveAdminSnapshot(type, docs)` enregistre les documents des collections `guides`, `announcements`, `photos` après un `getDocs` réussi. `cacheEncode/cacheDecode` convertissent les objets Timestamp en marqueurs millisecondes et les restaurent via `store.Timestamp.fromMillis`.
+- `readAdminSnapshot(type)` sert de fallback en cas d'échec réseau. Les renderers `renderGuidesList`, `renderAnnouncementsList`, `renderPhotosList` reconstruisent les cartes et gardent leurs actions d'édition/publication/suppression existantes (ces actions nécessitent toujours le réseau).
+- `renderPending(type)` retire les anciennes cartes `.pending-admin-item` et recrée les éléments IndexedDB. Le message vide est déterminé après cette fusion, afin qu'une file non vide ne soit jamais masquée et qu'un contenu en attente ne soit pas dupliqué.
+- `setOfflineListNote` ajoute le message hors ligne. `online` et `focus` relancent les trois chargements et la synchronisation pending.
+- Les copies sont créées progressivement à la première lecture en ligne sous v62. Pas de migration de données Firebase, pas d'écriture Firestore supplémentaire, aucun compteur touché.
