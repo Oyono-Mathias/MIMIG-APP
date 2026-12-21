@@ -354,3 +354,10 @@ Corrections dans site/client.js :
 - Le rechargement de la liste après une sauvegarde réussie est lancé sans bloquer le loader.
 
 Fichiers modifiés : site/client.js, site/client.css, site/espace-client.html (cache-busters client.css/client.js v61). Aucune modification des pages publiques, contenus publiés, compteurs, règles Firestore, Worker Cloudflare, secrets, ni du code PWA/service worker. Le diagnostic est basé sur le chemin de code; un test réel Android et la vérification de GitHub Actions restent nécessaires.
+
+
+## Version 62 — listes privées disponibles hors ligne (21 décembre 2026)
+
+L'espace client conserve désormais dans IndexedDB une copie locale des dernières listes Guides, Annonces et Photos récupérées avec Internet. Les dates Firestore sont sérialisées puis restaurées en Timestamp pour préserver l'édition et l'affichage. En cas d'échec réseau, les listes utilisent cette copie au lieu d'être vidées. Les créations encore en attente dans la file IndexedDB sont fusionnées à l'affichage avec le badge « En attente de connexion » et le bouton « Réessayer » si une erreur existe. Le rendu retire les anciennes cartes en attente avant de les recréer, afin d'éviter les doublons. Au retour du réseau, les trois listes sont rechargées et les publications en attente sont synchronisées.
+
+Important : la première copie locale est créée après une ouverture de chaque liste avec Internet sous la version 62. Une mise à jour ne peut pas reconstituer rétroactivement des documents qui n'ont jamais été copiés sur cet appareil. Si aucune copie n'existe encore, l'écran le dit clairement et ne prétend pas qu'il n'y a aucune publication. Le service worker passe à v62 et met en cache les nouvelles ressources privées. Aucun contenu Firestore, compteur, règle, Worker, page publique ou comportement PWA visiteur n'a été modifié. Test Android réel requis.
