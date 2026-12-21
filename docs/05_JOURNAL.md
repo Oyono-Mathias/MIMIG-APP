@@ -462,3 +462,8 @@ Les actions Like, Commenter et Partager sont maintenant placées dans une file l
 Workflow enrichi avec contrôles de syntaxe JS des modules PWA et validation JSON du manifest. Les tests Android hors ligne et le statut final du workflow restent à effectuer.
 
 Le workflow Pages génère maintenant les icônes PNG 192×192, 512×512 et maskable 512×512 à partir du logo WebP officiel, avant le déploiement. Le test de publication contrôle la présence du manifest et l'accès aux fichiers icônes.
+
+
+## 21 décembre 2026 — version 57, diagnostic connexion espace privé
+
+Lecture du code, des règles Firestore, des documents mémoire et du Worker Cloudflare. Confirmation que les deux adresses administrateur sont correctement orthographiées dans `site/client.js`, `docs/REGLES_FIRESTORE_ACTUELLES.txt`, `worker/mimig-photo-signature.js` et dans le code du Worker déployé. Le contrôle admin intervient après Firebase Auth. Aucun signInAnonymously n'est appelé dans le parcours administrateur ni dans le module d'engagement. Modification limitée à `site/client.js` (normalisation de l'e-mail et messages d'erreur enrichis) et au cache-buster de `site/espace-client.html` (v57). Le mot de passe n'est ni nettoyé ni stocké. Aucune règle, donnée ou autre module n'a été modifié.
