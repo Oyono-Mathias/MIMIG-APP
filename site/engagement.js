@@ -20,18 +20,19 @@ export function addEngagementBar({type,id,title,url}){
  const label=type==="guide"?"guide":type==="photo"?"photo":"annonce";
  const key="mimig-liked-"+type+"-"+id;
  const getLiked=()=>{try{return localStorage.getItem(key)==="1"}catch{return false}};
- let liked=getLiked();
+ let liked=getLiked(),likeBusy=false;
  const makeButton=(kind,icon,text)=>{const b=document.createElement("button");b.type="button";b.className="mimig-engagement-button mimig-"+kind;b.setAttribute("aria-label",text);const glyph=document.createElement("span");glyph.className="mimig-engagement-icon";glyph.textContent=icon;const count=document.createElement("span");count.className="mimig-engagement-count";count.textContent="0";b.append(glyph,count);return {button:b,count,glyph}};
  const like=makeButton("like","♡","Aimer");const comment=makeButton("comment","☏","Commenter");const share=makeButton("share","↗","Partager");
  row.append(like.button,comment.button,share.button);row.addEventListener("click",event=>event.stopPropagation());
  const paint=()=>{like.button.classList.toggle("is-liked",liked);like.glyph.textContent=liked?"♥":"♡";like.button.setAttribute("aria-pressed",String(liked))};
  paint();
  const unsubscribe=onSnapshot(ref,snap=>{const data=snap.exists()?snap.data():zero();like.count.textContent=String(data.likes||0);comment.count.textContent=String(data.comments||0);share.count.textContent=String(data.shares||0)},error=>console.warn("Compteurs MIMIG indisponibles",error));
- row.addEventListener("DOMNodeRemoved",()=>unsubscribe(),{once:true});
+
  like.button.addEventListener("click",async()=>{
+  if(likeBusy)return;likeBusy=true;
   const nextLiked=!liked;
   try{await changeCount(ref,"likes",nextLiked?1:-1);liked=nextLiked;try{if(liked)localStorage.setItem(key,"1");else localStorage.removeItem(key)}catch{}paint()}
-  catch(error){console.error(error);notify("Impossible d'enregistrer ce J'aime. Réessaie.")}
+  catch(error){console.error(error);notify("Impossible d'enregistrer ce J'aime. Réessaie.")}finally{likeBusy=false}
  });
  comment.button.addEventListener("click",()=>{
   const message="Bonjour MIMIG, je commente votre "+label+" : "+title+"\n"+url;
