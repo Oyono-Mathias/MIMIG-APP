@@ -563,3 +563,11 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - site/styles.css : .mimig-engagement n'a qu'une bordure supérieure dorée; boutons sans bordure ni fond, trois flex-items égaux, icône au-dessus du compteur et du libellé; hauteur tactile minimale 64 px et focus visible. Règles limitées aux classes d'engagement.
 - site/guides.html, site/photos.html, site/index.html chargent styles.css?v=52. Aucun changement du header sticky, de la barre basse, de espace-client.html, ni des autres pages.
 - Aucun accès aux données Firestore n'a été utilisé pour cette modification; aucun compteur existant n'a été touché. Tests statiques à compléter et test Android réel à faire par le propriétaire.
+
+
+## Version 53 — structure et styles des boutons d'engagement
+
+- site/engagement.js : chaque bouton contient maintenant .mimig-engagement-top (SVG et compteur en ligne) puis .mimig-engagement-word sous le groupe. Les SVG ont un path explicitement défini avec fill=none, stroke=currentColor, épaisseur 1.7 et terminaisons arrondies. Icônes 26 × 26 px. Le cœur passe à fill=currentColor uniquement si liked est vrai.
+- site/styles.css : boutons en trois colonnes flex égales, centrés, fond et bordure absents, ligne supérieure dorée conservée, groupe icône/compteur compact et libellé directement dessous. Hauteur minimale 68 px. Les règles mobile obsolètes qui surchargeaient l'espacement sont supprimées.
+- Les écouteurs click, changeCount, runTransaction, onSnapshot, la clé localStorage, le texte/lien WhatsApp et le partage natif/copie sont inchangés.
+- site/guides.html, site/photos.html et site/index.html chargent styles.css?v=53. Aucun changement du header sticky, de la navigation basse, de site/espace-client.html ou des autres pages.
