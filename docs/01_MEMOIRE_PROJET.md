@@ -295,3 +295,9 @@ Aucune logique de comptage ou d'action n'est changée : compteurs Firestore exis
 ## Version 54 — galerie Photos, présentation des interactions façon Facebook (21 décembre 2026)
 
 La galerie publique `site/photos.html` présente chaque photo dans une carte noire à bordure dorée arrondie. Le titre et la catégorie sont centrés sous l'image; la barre J'aime / Commenter / Partager est intégrée dans la même carte, sous une ligne dorée, avec icônes agrandies, compteurs et libellés. Le rendu reprend la maquette fournie par le propriétaire. Les images restent affichées sans recadrage et ouvrent la visionneuse au toucher. Les fonctions d'interaction et compteurs existants ne changent pas. Version de cache portée à 54. Aucun changement à Firestore, aux données, aux règles, aux annonces, aux guides, à l'espace client ou à Flutter.
+
+## Version 55 — boutons d'interaction sur une seule ligne (21 décembre 2026)
+
+Les boutons J'aime, Commenter et Partager des guides, photos et annonces affichent maintenant uniquement l'icône et son compteur côte à côte, répartis sur une seule ligne. Les mots sous les icônes sont supprimés. Le cœur actif reste rempli en doré; la bulle et la flèche de partage sont en trait fin. L'icône Partager est une flèche courbée vers la droite sans carré.
+
+Les opérations et données ne changent pas : transactions Firestore, compteurs en direct, like réversible et clé localStorage, ouverture WhatsApp et partage natif/copie. Aucun document ni compteur Firestore n'a été lu, réinitialisé ou modifié. Les changements concernent les pages publiques Guides, Photos et Accueil/Annonces; espace client, header, navigation basse, pied de page et autres pages restent préservés. Cache CSS et import du module d'interaction en version 55. Test Android et publication Pages à confirmer.
