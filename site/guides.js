@@ -25,7 +25,7 @@ function renderGuides(snap){
   article.append(orderLink(g.title));
   const details=make("details","guide-presentation"),body=make("div","guide-text"),toggle=make("summary","","Voir la présentation");
   details.append(toggle);
-  String(g.content||"").split(/\\n{2,}/).forEach(p=>body.append(make("p","",p)));
+  String(g.content||"").split(/\n{2,}/).forEach(p=>body.append(make("p","",p)));
   body.append(orderLink(g.title));details.append(body);
   details.addEventListener("toggle",()=>{toggle.textContent=details.open?"Fermer la présentation":"Voir la présentation"});
   article.append(details);article.append(addEngagementBar({type:"guide",id:g.id,title:g.title||"Guide de méditation",url:directUrl("guide",g.id)}));list.append(article);
