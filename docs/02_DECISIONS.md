@@ -252,3 +252,13 @@ Décision appliquée : la page publique Guides est noir et doré de haut en bas,
 - Un document de compteur porte `likes`, `comments`, `shares`; une transaction Firestore ajoute ou retire une unité selon l'action. Les règles limitent une écriture publique à un seul compteur et un seul pas par opération.
 - Les liens partagés portent l'identifiant Firestore. Les visiteurs n'ont pas de compte; le contrôle anti-like repose donc sur localStorage et n'est pas inviolable contre un utilisateur qui efface ses données ou automatise des requêtes.
 - Les règles Firestore ne sont jamais publiées par le code GitHub : le propriétaire doit les coller dans Firebase Console et cliquer sur Publier.
+
+## Décision — PWA et actions hors ligne (version 56)
+
+- Le site HTML/CSS/JS reste le site public; aucune migration Flutter ni modification de l'espace client.
+- Utiliser un manifest PWA et un service worker sans bibliothèque externe. Pages publiques en réseau prioritaire, cache de secours hors ligne, images Cloudinary mises en cache après consultation.
+- Firestore utilise le cache local persistant pour conserver les contenus déjà chargés. Les pages affichent d'abord les résultats cache puis actualisent depuis le serveur.
+- Les transactions Firestore ne sont pas utilisables hors connexion. Les clics Like/Commenter/Partager sont donc conservés individuellement dans localStorage, affichés immédiatement, puis synchronisés avec une transaction en ligne.
+- Chaque clic possède un identifiant unique et un reçu immuable dans publicEngagementEvents; la transaction vérifie le reçu avant d'incrémenter/décrémenter le compteur. Cette approche protège contre les doublons lors des reprises.
+- Les règles Firestore doivent autoriser la lecture/création des reçus; le fichier complet est fourni dans docs/REGLES_FIRESTORE_ACTUELLES.txt et doit être publié manuellement par le propriétaire.
+- L'espace client et Firebase Auth sont exclus du service worker; les actions admin restent réseau uniquement.
