@@ -1,4 +1,4 @@
-const VERSION = "mimig-pwa-v56";
+const VERSION = "mimig-pwa-v59";
 const SHELL = [
   "./",
   "./index.html",
@@ -16,7 +16,11 @@ const SHELL = [
   "./assets/logo-mimig-officiel.webp",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-512-maskable.png"
+  "./icons/icon-512-maskable.png",
+  "./espace-client.html",
+  "./client.css?v=59",
+  "./client.js?v=59",
+  "./styles.css?v=40"
 ];
 const STATIC_CACHE = VERSION + "-static";
 const IMAGE_CACHE = VERSION + "-images";
@@ -47,8 +51,24 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  // L'espace administrateur et Firebase Auth restent en accès réseau uniquement.
-  if (url.origin === self.location.origin && /\/espace-client\.html$/.test(url.pathname)) return;
+  // L'espace administrateur est servi depuis le réseau puis conservé localement.
+  if (url.origin === self.location.origin && /\/espace-client\.html$/.test(url.pathname) && request.mode === "navigate") {
+    event.respondWith((async () => {
+      const key = new Request(url.origin + url.pathname);
+      try {
+        const fresh = await fetch(request);
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(PAGE_CACHE);
+          await cache.put(key, fresh.clone());
+        }
+        return fresh;
+      } catch {
+        const cached = await caches.match(key);
+        return cached || new Response("Ouvre d'abord l'espace client avec Internet sur ce téléphone.", {status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
+      }
+    })());
+    return;
+  }
   if (/firestore\.googleapis\.com|identitytoolkit\.googleapis\.com|securetoken\.googleapis\.com/.test(url.hostname)) return;
 
   // Les modules Firebase nécessaires aux pages publiques sont conservés localement.
