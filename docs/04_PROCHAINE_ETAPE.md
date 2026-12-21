@@ -142,3 +142,8 @@ Vérifier sur Android que chaque carte affiche une seule ligne avec cœur + nomb
 
 Lien public à tester après publication : https://oyono-mathias.github.io/MIMIG-APP/?v=56
 Pages secondaires : guides.html?v=56, photos.html?v=56.
+
+
+## Après le diagnostic connexion v57
+
+Tester sur Android avec `https://oyono-mathias.github.io/MIMIG-APP/espace-client.html?v=57`. Saisir l'adresse client (les majuscules éventuelles sont normalisées automatiquement) et le mot de passe exact, sans le modifier. Si Firebase affiche encore le message combiné d'identifiants non vérifiés, vérifier directement dans Firebase Authentication que le compte est activé et réinitialiser son mot de passe depuis Firebase Console si nécessaire. Ne jamais transmettre le mot de passe à l'assistant. Vérifier GitHub Actions et Pages avant de conclure que v57 est publiée.
