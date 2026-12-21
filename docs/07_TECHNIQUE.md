@@ -571,3 +571,13 @@ Fichiers concernés : `site/espace-client.html`, `site/client.css`, `site/client
 - site/styles.css : boutons en trois colonnes flex égales, centrés, fond et bordure absents, ligne supérieure dorée conservée, groupe icône/compteur compact et libellé directement dessous. Hauteur minimale 68 px. Les règles mobile obsolètes qui surchargeaient l'espacement sont supprimées.
 - Les écouteurs click, changeCount, runTransaction, onSnapshot, la clé localStorage, le texte/lien WhatsApp et le partage natif/copie sont inchangés.
 - site/guides.html, site/photos.html et site/index.html chargent styles.css?v=53. Aucun changement du header sticky, de la navigation basse, de site/espace-client.html ou des autres pages.
+
+
+## Version 54 — présentation des cartes de la galerie Photos
+
+- Fichier modifié : `site/photos.html` uniquement pour l'interface de galerie.
+- Cache-busters : `styles.css?v=54`, `photos.js?v=54`.
+- Les cartes `.public-photo-card` sont en colonne, fond noir, bordure dorée de 2 px et rayon 30 px. L'image conserve `width:100%`, `height:auto` et `object-fit:contain` défini par la galerie; aucun recadrage ajouté.
+- Le bloc `.public-photo-body` centre la catégorie et le titre. La barre `.mimig-engagement` reste dans la carte, sous une ligne dorée, avec largeur intérieure et boutons/icônes agrandis; ajustements sous 360 px.
+- `site/photos.js`, `site/engagement.js`, `site/styles.css`, les transactions Firestore, `onSnapshot`, localStorage, WhatsApp et le partage natif ne sont pas modifiés.
+- Aucun compteur ni document Firestore n'a été consulté, migré ou modifié par ce changement visuel.
