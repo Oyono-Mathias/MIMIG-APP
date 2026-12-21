@@ -320,3 +320,12 @@ Complément icônes Android v56 : les fichiers PNG 192×192, 512×512 et 512×51
 ## 21 décembre 2026 — Diagnostic de connexion administrateur version 57
 
 Le code de `site/client.js` contient exactement les deux administrateurs autorisés : `oyonomathias@gmail.com` et `mimigmission@gmail.com`. L'e-mail saisi est maintenant nettoyé des espaces extérieurs et converti en minuscules avant l'appel Firebase Auth; le mot de passe est transmis sans modification. Le contrôle d'autorisation reste après l'authentification. Les erreurs Firebase explicites sont traduites séparément; `auth/invalid-credential` reste volontairement un message combiné, car Firebase peut l'utiliser pour un mot de passe incorrect ou un compte introuvable. Le code de connexion n'appelle pas signInAnonymously et le module d'engagement utilise une autre application Firebase sans Auth. Le Worker source et le Worker déployé ont tous deux été lus : les deux e-mails sont présents exactement. Les règles Firestore version 56 contiennent aussi les deux adresses. Aucun mot de passe, secret, contenu publié, compteur ou règle n'a été modifié.
+
+
+## 21 décembre 2026 — Icônes PWA et favicon MIMIG, version 58
+
+- Image source identifiée dans le dépôt : `site/assets/logo-mimig-officiel.webp`. C'est le logo officiel complet noir et doré utilisé comme source; le logo affiché dans le header n'a pas été modifié.
+- Le workflow `.github/workflows/publish-site.yml` génère les fichiers PNG dans `site/icons/` au moment de la publication : `icon-192.png` (192×192), `icon-512.png` (512×512) et `icon-512-maskable.png` (512×512).
+- Les images sont redimensionnées en conservant leurs proportions, puis centrées sur un carré noir (#090909). Les icônes standard gardent une marge de 8 % autour du dessin; l'icône maskable limite le dessin aux 80 % centraux afin de respecter la zone de sécurité Android. Aucun recadrage ni étirement n'est appliqué.
+- `site/manifest.webmanifest` pointe vers les trois PNG versionnés avec `?v=58`. Les huit pages publiques utilisent désormais `icons/icon-192.png?v=58` comme favicon. L'espace client est volontairement exclu.
+- Aucun changement aux pages, aux contenus, aux compteurs, aux règles Firestore, au logo du header ou au code de fonctionnement hors ligne. Les PNG sont produits dans l'artefact Pages par GitHub Actions; ils ne sont pas ajoutés comme binaires au dépôt source.
